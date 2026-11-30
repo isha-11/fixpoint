@@ -1,0 +1,61 @@
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+
+# --- Build output ---
+dist/
+build/
+out/
+.next/
+.turbo/
+.vercel/
+*.tsbuildinfo
+storybook-static/
+
+# --- Env & secrets (keep .env.example committed) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Tests ---
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+# Playwright snapshot baselines ARE committed; only diffs/actuals are ignored
+**/__screenshots__/**/*-actual.png
+**/__screenshots__/**/*-diff.png
+
+# --- Evals ---
+# evals/results/ and evals/reports/ are COMMITTED (every claim traces to a results file).
+# Only scratch / in-progress runs are ignored.
+evals/results/**/*.partial.jsonl
+evals/.cache/
+evals/tmp/
+
+# --- Local services & sandbox ---
+.docker-data/
+*.sqlite
+*.db
+.ollama/
+
+# --- Claude Code: commands are shared, local settings are not ---
+.claude/settings.local.json
+.claude/*.local.*
+
+# --- Logs ---
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

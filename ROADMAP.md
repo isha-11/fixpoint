@@ -17,7 +17,7 @@
 
 ## Milestones log
 (append: `A1-M1 done YYYY-MM-DD <commit>`)
-- A1-M1 done 2026-12-03 tag `A1-M1-done`: monorepo (pnpm 12 / Turborepo / TS 7 / Vitest 5 / Biome 2.6) + `@fixpoint/ds-adapter` (shadcn/ui: 331 components from 61 modules, 122 DTCG tokens; DTCG 2025.10 export validates). Acceptance: `pnpm build && pnpm test` green (121 tests), `pnpm ds:inspect` prints counts.
+- A1-M1 done 2026-12-04 0be6c2a: monorepo (pnpm 12 / Turborepo / TS 7 / Vitest 5 / Biome 2.6) + `@fixpoint/ds-adapter` (shadcn/ui: 331 components from 61 modules, 122 DTCG tokens; DTCG 2025.10 export validates). Acceptance: `pnpm build && pnpm test` green (122 tests), `pnpm ds:inspect` prints counts. Milestone review failed first on licensing (vendored shadcn/ui shipped without its MIT notice; no root LICENSE); fixed in 0be6c2a.
 
 ## Decided
 - Names: Fixpoint / FixpointBench / @fixpoint · Design system: shadcn/ui, with Carbon added in dataset v0.2

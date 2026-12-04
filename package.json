@@ -1,0 +1,27 @@
+{
+  "name": "fixpoint",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "ds:inspect": "pnpm --filter @fixpoint/ds-adapter run inspect",
+    "ds:sync": "pnpm --filter @fixpoint/ds-adapter run sync"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,4959 @@
+{
+  "source": "vendor/shadcn/registry/ui (extracted by scripts/catalog-extract.ts)",
+  "snapshotVersion": "4.24.0+new-york-v4.theme-neutral.e6bf8a1d",
+  "files": [
+    {
+      "file": "ui/accordion.tsx",
+      "components": [
+        {
+          "name": "Accordion",
+          "importPath": "@/components/ui/accordion",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AccordionPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AccordionItem",
+          "importPath": "@/components/ui/accordion",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AccordionPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AccordionTrigger",
+          "importPath": "@/components/ui/accordion",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AccordionPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AccordionContent",
+          "importPath": "@/components/ui/accordion",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AccordionPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/alert-dialog.tsx",
+      "components": [
+        {
+          "name": "AlertDialog",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogAction",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "variant",
+              "type": "React.ComponentProps<typeof Button>[\"variant\"]",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "size",
+              "type": "React.ComponentProps<typeof Button>[\"size\"]",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Action>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogCancel",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "variant",
+              "type": "React.ComponentProps<typeof Button>[\"variant\"]",
+              "required": false,
+              "description": "default \"outline\""
+            },
+            {
+              "name": "size",
+              "type": "React.ComponentProps<typeof Button>[\"size\"]",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Cancel>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogContent",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogDescription",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Description>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogFooter",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogHeader",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogMedia",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogOverlay",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Overlay>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogPortal",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogTitle",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Title>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDialogTrigger",
+          "importPath": "@/components/ui/alert-dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AlertDialogPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/alert.tsx",
+      "components": [
+        {
+          "name": "Alert",
+          "importPath": "@/components/ui/alert",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertTitle",
+          "importPath": "@/components/ui/alert",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AlertDescription",
+          "importPath": "@/components/ui/alert",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/aspect-ratio.tsx",
+      "components": [
+        {
+          "name": "AspectRatio",
+          "importPath": "@/components/ui/aspect-ratio",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AspectRatioPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/attachment.tsx",
+      "components": [
+        {
+          "name": "Attachment",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"xs\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "required": false,
+              "description": "cva variant; default \"horizontal\""
+            },
+            {
+              "name": "state",
+              "type": "\"idle\" | \"uploading\" | \"processing\" | \"error\" | \"done\"",
+              "required": false,
+              "description": "default \"done\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentGroup",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentMedia",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"icon\" | \"image\"",
+              "required": false,
+              "description": "cva variant; default \"icon\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentContent",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentTitle",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentDescription",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentActions",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentAction",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Button>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AttachmentTrigger",
+          "importPath": "@/components/ui/attachment",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/avatar.tsx",
+      "components": [
+        {
+          "name": "Avatar",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AvatarPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AvatarImage",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AvatarPrimitive.Image>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AvatarFallback",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof AvatarPrimitive.Fallback>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AvatarBadge",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AvatarGroup",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "AvatarGroupCount",
+          "importPath": "@/components/ui/avatar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/badge.tsx",
+      "components": [
+        {
+          "name": "Badge",
+          "importPath": "@/components/ui/badge",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"secondary\" | \"destructive\" | \"outline\" | \"ghost\" | \"link\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/breadcrumb.tsx",
+      "components": [
+        {
+          "name": "Breadcrumb",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"nav\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbList",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"ol\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbItem",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"li\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbLink",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"a\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbPage",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbSeparator",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"li\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BreadcrumbEllipsis",
+          "importPath": "@/components/ui/breadcrumb",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/bubble.tsx",
+      "components": [
+        {
+          "name": "BubbleGroup",
+          "importPath": "@/components/ui/bubble",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "Bubble",
+          "importPath": "@/components/ui/bubble",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"secondary\" | \"muted\" | \"tinted\" | \"outline\" | \"ghost\" | \"destructive\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\"",
+              "required": false,
+              "description": "default \"start\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BubbleContent",
+          "importPath": "@/components/ui/bubble",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "BubbleReactions",
+          "importPath": "@/components/ui/bubble",
+          "props": [
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\"",
+              "required": false,
+              "description": "default \"end\""
+            },
+            {
+              "name": "side",
+              "type": "\"top\" | \"bottom\"",
+              "required": false,
+              "description": "default \"bottom\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/button-group.tsx",
+      "components": [
+        {
+          "name": "ButtonGroup",
+          "importPath": "@/components/ui/button-group",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "required": false,
+              "description": "cva variant; default \"horizontal\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ButtonGroupSeparator",
+          "importPath": "@/components/ui/button-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ButtonGroupText",
+          "importPath": "@/components/ui/button-group",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/button.tsx",
+      "components": [
+        {
+          "name": "Button",
+          "importPath": "@/components/ui/button",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\" | \"outline\" | \"secondary\" | \"ghost\" | \"link\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/calendar.tsx",
+      "components": [
+        {
+          "name": "Calendar",
+          "importPath": "@/components/ui/calendar",
+          "props": [
+            {
+              "name": "buttonVariant",
+              "type": "React.ComponentProps<typeof Button>[\"variant\"]",
+              "required": false,
+              "description": "default \"ghost\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DayPicker>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CalendarDayButton",
+          "importPath": "@/components/ui/calendar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DayButton>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/card.tsx",
+      "components": [
+        {
+          "name": "Card",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardHeader",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardFooter",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardTitle",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardAction",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardDescription",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CardContent",
+          "importPath": "@/components/ui/card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/carousel.tsx",
+      "components": [
+        {
+          "name": "Carousel",
+          "importPath": "@/components/ui/carousel",
+          "props": [
+            {
+              "name": "opts",
+              "type": "CarouselOptions",
+              "required": false
+            },
+            {
+              "name": "plugins",
+              "type": "CarouselPlugin",
+              "required": false
+            },
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "required": false,
+              "description": "default \"horizontal\""
+            },
+            {
+              "name": "setApi",
+              "type": "(api: CarouselApi) => void",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CarouselContent",
+          "importPath": "@/components/ui/carousel",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CarouselItem",
+          "importPath": "@/components/ui/carousel",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CarouselPrevious",
+          "importPath": "@/components/ui/carousel",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Button>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CarouselNext",
+          "importPath": "@/components/ui/carousel",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Button>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/chart.tsx",
+      "components": [
+        {
+          "name": "ChartContainer",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "config",
+              "type": "ChartConfig",
+              "required": true
+            },
+            {
+              "name": "children",
+              "type": "React.ComponentProps<\n    typeof RechartsPrimitive.ResponsiveContainer\n  >[\"children\"]",
+              "required": true
+            },
+            {
+              "name": "initialDimension",
+              "type": "{\n    width: number\n    height: number\n  }",
+              "required": false,
+              "description": "default INITIAL_DIMENSION"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ChartTooltip",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof RechartsPrimitive.Tooltip>",
+              "required": false,
+              "description": "Alias of RechartsPrimitive.Tooltip; all props are forwarded."
+            }
+          ]
+        },
+        {
+          "name": "ChartTooltipContent",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "hideLabel",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "hideIndicator",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "indicator",
+              "type": "\"line\" | \"dot\" | \"dashed\"",
+              "required": false,
+              "description": "default \"dot\""
+            },
+            {
+              "name": "nameKey",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "labelKey",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof RechartsPrimitive.Tooltip> & React.ComponentProps<\"div\"> & Omit<RechartsPrimitive.DefaultTooltipContentProps<\n      TooltipValueType,\n      TooltipNameType\n    >, \"accessibilityLayer\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ChartLegend",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof RechartsPrimitive.Legend>",
+              "required": false,
+              "description": "Alias of RechartsPrimitive.Legend; all props are forwarded."
+            }
+          ]
+        },
+        {
+          "name": "ChartLegendContent",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "hideIcon",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "nameKey",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\"> & RechartsPrimitive.DefaultLegendContentProps",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ChartStyle",
+          "importPath": "@/components/ui/chart",
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "config",
+              "type": "ChartConfig",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/checkbox.tsx",
+      "components": [
+        {
+          "name": "Checkbox",
+          "importPath": "@/components/ui/checkbox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CheckboxPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/collapsible.tsx",
+      "components": [
+        {
+          "name": "Collapsible",
+          "importPath": "@/components/ui/collapsible",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CollapsiblePrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CollapsibleTrigger",
+          "importPath": "@/components/ui/collapsible",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CollapsibleContent",
+          "importPath": "@/components/ui/collapsible",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/combobox.tsx",
+      "components": [
+        {
+          "name": "Combobox",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ComboboxPrimitive.Root>",
+              "required": false,
+              "description": "Alias of ComboboxPrimitive.Root; all props are forwarded."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxInput",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "showTrigger",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "showClear",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Input.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxContent",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "side",
+              "type": "ComboboxPrimitive.Positioner.Props[\"side\"]",
+              "required": false,
+              "description": "default \"bottom\""
+            },
+            {
+              "name": "align",
+              "type": "ComboboxPrimitive.Positioner.Props[\"align\"]",
+              "required": false,
+              "description": "default \"start\""
+            },
+            {
+              "name": "sideOffset",
+              "type": "ComboboxPrimitive.Positioner.Props[\"sideOffset\"]",
+              "required": false,
+              "description": "default 6"
+            },
+            {
+              "name": "alignOffset",
+              "type": "ComboboxPrimitive.Positioner.Props[\"alignOffset\"]",
+              "required": false,
+              "description": "default 0"
+            },
+            {
+              "name": "anchor",
+              "type": "ComboboxPrimitive.Positioner.Props[\"anchor\"]",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Popup.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxList",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.List.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxItem",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Item.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxGroup",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Group.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxLabel",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.GroupLabel.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxCollection",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Collection.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxEmpty",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Empty.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxSeparator",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Separator.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxChips",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> & ComboboxPrimitive.Chips.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxChip",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "showRemove",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Chip.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxChipsInput",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Input.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxTrigger",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Trigger.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ComboboxValue",
+          "importPath": "@/components/ui/combobox",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ComboboxPrimitive.Value.Props",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/command.tsx",
+      "components": [
+        {
+          "name": "Command",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandDialog",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": false,
+              "description": "default \"Command Palette\""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "description": "default \"Search for a command to run...\""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "showCloseButton",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Dialog>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandInput",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.Input>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandList",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.List>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandEmpty",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.Empty>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandGroup",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.Group>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandItem",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandShortcut",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "CommandSeparator",
+          "importPath": "@/components/ui/command",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof CommandPrimitive.Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/context-menu.tsx",
+      "components": [
+        {
+          "name": "ContextMenu",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuTrigger",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuContent",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuItem",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuCheckboxItem",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuRadioItem",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuLabel",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Label>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSeparator",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuShortcut",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuGroup",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Group>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuPortal",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSub",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.Sub>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSubContent",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.SubContent>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSubTrigger",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuRadioGroup",
+          "importPath": "@/components/ui/context-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/dialog.tsx",
+      "components": [
+        {
+          "name": "Dialog",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogClose",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Close>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogContent",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "showCloseButton",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogDescription",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Description>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogFooter",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "showCloseButton",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogHeader",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogOverlay",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Overlay>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogPortal",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogTitle",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Title>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DialogTrigger",
+          "importPath": "@/components/ui/dialog",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DialogPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/direction.tsx",
+      "components": [
+        {
+          "name": "DirectionProvider",
+          "importPath": "@/components/ui/direction",
+          "props": [
+            {
+              "name": "direction",
+              "type": "React.ComponentProps<typeof Direction.DirectionProvider>[\"dir\"]",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Direction.DirectionProvider>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/drawer.tsx",
+      "components": [
+        {
+          "name": "Drawer",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerPortal",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerOverlay",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Overlay>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerTrigger",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerClose",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Close>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerContent",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerHeader",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerFooter",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerTitle",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Title>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DrawerDescription",
+          "importPath": "@/components/ui/drawer",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DrawerPrimitive.Description>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/dropdown-menu.tsx",
+      "components": [
+        {
+          "name": "DropdownMenu",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuPortal",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuTrigger",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuContent",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuGroup",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Group>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuLabel",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Label>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuItem",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuCheckboxItem",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuRadioGroup",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuRadioItem",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuSeparator",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuShortcut",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuSub",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.Sub>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuSubTrigger",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenuSubContent",
+          "importPath": "@/components/ui/dropdown-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/empty.tsx",
+      "components": [
+        {
+          "name": "Empty",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "EmptyHeader",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "EmptyTitle",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "EmptyDescription",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "EmptyContent",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "EmptyMedia",
+          "importPath": "@/components/ui/empty",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"icon\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/field.tsx",
+      "components": [
+        {
+          "name": "Field",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+              "required": false,
+              "description": "cva variant; default \"vertical\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldLabel",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Label>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldDescription",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldError",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "errors",
+              "type": "Array<{ message?: string } | undefined>",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldGroup",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldLegend",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"legend\" | \"label\"",
+              "required": false,
+              "description": "default \"legend\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"legend\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldSeparator",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldSet",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"fieldset\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldContent",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FieldTitle",
+          "importPath": "@/components/ui/field",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/form.tsx",
+      "components": [
+        {
+          "name": "Form",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof FormProvider>",
+              "required": false,
+              "description": "Alias of FormProvider; all props are forwarded."
+            }
+          ]
+        },
+        {
+          "name": "FormItem",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FormLabel",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof LabelPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FormControl",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Slot.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FormDescription",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FormMessage",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "FormField",
+          "importPath": "@/components/ui/form",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ControllerProps<TFieldValues, TName>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/hover-card.tsx",
+      "components": [
+        {
+          "name": "HoverCard",
+          "importPath": "@/components/ui/hover-card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof HoverCardPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "HoverCardTrigger",
+          "importPath": "@/components/ui/hover-card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof HoverCardPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "HoverCardContent",
+          "importPath": "@/components/ui/hover-card",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof HoverCardPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/input-group.tsx",
+      "components": [
+        {
+          "name": "InputGroup",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputGroupAddon",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "align",
+              "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+              "required": false,
+              "description": "cva variant; default \"inline-start\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputGroupButton",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\"",
+              "required": false,
+              "description": "cva variant; default \"xs\""
+            },
+            {
+              "name": "...props",
+              "type": "Omit<React.ComponentProps<typeof Button>, \"size\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputGroupText",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputGroupInput",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"input\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputGroupTextarea",
+          "importPath": "@/components/ui/input-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"textarea\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/input-otp.tsx",
+      "components": [
+        {
+          "name": "InputOTP",
+          "importPath": "@/components/ui/input-otp",
+          "props": [
+            {
+              "name": "containerClassName",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof OTPInput>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputOTPGroup",
+          "importPath": "@/components/ui/input-otp",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputOTPSlot",
+          "importPath": "@/components/ui/input-otp",
+          "props": [
+            {
+              "name": "index",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "InputOTPSeparator",
+          "importPath": "@/components/ui/input-otp",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/input.tsx",
+      "components": [
+        {
+          "name": "Input",
+          "importPath": "@/components/ui/input",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"input\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/item.tsx",
+      "components": [
+        {
+          "name": "Item",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"outline\" | \"muted\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemMedia",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"icon\" | \"image\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemContent",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemActions",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemGroup",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemSeparator",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemTitle",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemDescription",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemHeader",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ItemFooter",
+          "importPath": "@/components/ui/item",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/kbd.tsx",
+      "components": [
+        {
+          "name": "Kbd",
+          "importPath": "@/components/ui/kbd",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"kbd\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "KbdGroup",
+          "importPath": "@/components/ui/kbd",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/label.tsx",
+      "components": [
+        {
+          "name": "Label",
+          "importPath": "@/components/ui/label",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof LabelPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/marker.tsx",
+      "components": [
+        {
+          "name": "Marker",
+          "importPath": "@/components/ui/marker",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"separator\" | \"border\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MarkerIcon",
+          "importPath": "@/components/ui/marker",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MarkerContent",
+          "importPath": "@/components/ui/marker",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/menubar.tsx",
+      "components": [
+        {
+          "name": "Menubar",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarPortal",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Portal>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarMenu",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Menu>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarTrigger",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarContent",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarGroup",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Group>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarSeparator",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarLabel",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Label>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarItem",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarShortcut",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarCheckboxItem",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarRadioGroup",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.RadioGroup>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarRadioItem",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.RadioItem>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarSub",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.Sub>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarSubTrigger",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.SubTrigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MenubarSubContent",
+          "importPath": "@/components/ui/menubar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MenubarPrimitive.SubContent>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/message-scroller.tsx",
+      "components": [
+        {
+          "name": "MessageScrollerProvider",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Provider>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageScroller",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageScrollerViewport",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Viewport>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageScrollerContent",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageScrollerItem",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageScrollerButton",
+          "importPath": "@/components/ui/message-scroller",
+          "props": [
+            {
+              "name": "variant",
+              "type": "React.ComponentProps<typeof Button>[\"variant\"]",
+              "required": false,
+              "description": "default \"secondary\""
+            },
+            {
+              "name": "size",
+              "type": "React.ComponentProps<typeof Button>[\"size\"]",
+              "required": false,
+              "description": "default \"icon-sm\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof MessageScrollerPrimitive.Button>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/message.tsx",
+      "components": [
+        {
+          "name": "MessageGroup",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "Message",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\"",
+              "required": false,
+              "description": "default \"start\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageAvatar",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageContent",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageFooter",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "MessageHeader",
+          "importPath": "@/components/ui/message",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/native-select.tsx",
+      "components": [
+        {
+          "name": "NativeSelect",
+          "importPath": "@/components/ui/native-select",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"sm\" | \"default\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "Omit<React.ComponentProps<\"select\">, \"size\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NativeSelectOptGroup",
+          "importPath": "@/components/ui/native-select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"optgroup\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NativeSelectOption",
+          "importPath": "@/components/ui/native-select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"option\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/navigation-menu.tsx",
+      "components": [
+        {
+          "name": "NavigationMenu",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "viewport",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuList",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.List>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuItem",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuContent",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuLink",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Link>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuIndicator",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuViewport",
+          "importPath": "@/components/ui/navigation-menu",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/pagination.tsx",
+      "components": [
+        {
+          "name": "Pagination",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"nav\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationContent",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"ul\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationLink",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "isActive",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "React.ComponentProps<typeof Button>[\"size\"]",
+              "required": false,
+              "description": "default \"icon\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"a\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationItem",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"li\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationPrevious",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PaginationLink>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationNext",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PaginationLink>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PaginationEllipsis",
+          "importPath": "@/components/ui/pagination",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"span\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/popover.tsx",
+      "components": [
+        {
+          "name": "Popover",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PopoverPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverTrigger",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PopoverPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverContent",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PopoverPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverAnchor",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof PopoverPrimitive.Anchor>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverHeader",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverTitle",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"h2\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "PopoverDescription",
+          "importPath": "@/components/ui/popover",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"p\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/progress.tsx",
+      "components": [
+        {
+          "name": "Progress",
+          "importPath": "@/components/ui/progress",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ProgressPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/radio-group.tsx",
+      "components": [
+        {
+          "name": "RadioGroup",
+          "importPath": "@/components/ui/radio-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof RadioGroupPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "RadioGroupItem",
+          "importPath": "@/components/ui/radio-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof RadioGroupPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/resizable.tsx",
+      "components": [
+        {
+          "name": "ResizableHandle",
+          "importPath": "@/components/ui/resizable",
+          "props": [
+            {
+              "name": "withHandle",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "ResizablePrimitive.SeparatorProps",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ResizablePanel",
+          "importPath": "@/components/ui/resizable",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ResizablePrimitive.PanelProps",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ResizablePanelGroup",
+          "importPath": "@/components/ui/resizable",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ResizablePrimitive.GroupProps",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/scroll-area.tsx",
+      "components": [
+        {
+          "name": "ScrollArea",
+          "importPath": "@/components/ui/scroll-area",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ScrollAreaPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ScrollBar",
+          "importPath": "@/components/ui/scroll-area",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/select.tsx",
+      "components": [
+        {
+          "name": "Select",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectContent",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectGroup",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Group>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectItem",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Item>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectLabel",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Label>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectScrollDownButton",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectScrollUpButton",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectSeparator",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectTrigger",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"sm\" | \"default\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SelectValue",
+          "importPath": "@/components/ui/select",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SelectPrimitive.Value>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/separator.tsx",
+      "components": [
+        {
+          "name": "Separator",
+          "importPath": "@/components/ui/separator",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SeparatorPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/sheet.tsx",
+      "components": [
+        {
+          "name": "Sheet",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetTrigger",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetClose",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Close>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetContent",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "side",
+              "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "required": false,
+              "description": "default \"right\""
+            },
+            {
+              "name": "showCloseButton",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetHeader",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetFooter",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetTitle",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Title>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SheetDescription",
+          "importPath": "@/components/ui/sheet",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SheetPrimitive.Description>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/sidebar.tsx",
+      "components": [
+        {
+          "name": "Sidebar",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "side",
+              "type": "\"left\" | \"right\"",
+              "required": false,
+              "description": "default \"left\""
+            },
+            {
+              "name": "variant",
+              "type": "\"sidebar\" | \"floating\" | \"inset\"",
+              "required": false,
+              "description": "default \"sidebar\""
+            },
+            {
+              "name": "collapsible",
+              "type": "\"offcanvas\" | \"icon\" | \"none\"",
+              "required": false,
+              "description": "default \"offcanvas\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarContent",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarFooter",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarGroup",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarGroupAction",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarGroupContent",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarGroupLabel",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarHeader",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarInput",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Input>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarInset",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"main\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenu",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"ul\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuAction",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "showOnHover",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuBadge",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuButton",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "isActive",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "tooltip",
+              "type": "string | React.ComponentProps<typeof TooltipContent>",
+              "required": false
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"outline\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuItem",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"li\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuSkeleton",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "showIcon",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuSub",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"ul\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuSubButton",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "asChild",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\"",
+              "required": false,
+              "description": "default \"md\""
+            },
+            {
+              "name": "isActive",
+              "type": "boolean",
+              "required": false,
+              "description": "default false"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"a\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarMenuSubItem",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"li\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarProvider",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "default true"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "required": false
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarRail",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"button\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarSeparator",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Separator>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "SidebarTrigger",
+          "importPath": "@/components/ui/sidebar",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof Button>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/skeleton.tsx",
+      "components": [
+        {
+          "name": "Skeleton",
+          "importPath": "@/components/ui/skeleton",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"div\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/slider.tsx",
+      "components": [
+        {
+          "name": "Slider",
+          "importPath": "@/components/ui/slider",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SliderPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/sonner.tsx",
+      "components": [
+        {
+          "name": "Toaster",
+          "importPath": "@/components/ui/sonner",
+          "props": [
+            {
+              "name": "...props",
+              "type": "ToasterProps",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/spinner.tsx",
+      "components": [
+        {
+          "name": "Spinner",
+          "importPath": "@/components/ui/spinner",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"svg\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/switch.tsx",
+      "components": [
+        {
+          "name": "Switch",
+          "importPath": "@/components/ui/switch",
+          "props": [
+            {
+              "name": "size",
+              "type": "\"sm\" | \"default\"",
+              "required": false,
+              "description": "default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof SwitchPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/table.tsx",
+      "components": [
+        {
+          "name": "Table",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"table\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableHeader",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"thead\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableBody",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"tbody\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableFooter",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"tfoot\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableHead",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"th\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableRow",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"tr\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableCell",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"td\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TableCaption",
+          "importPath": "@/components/ui/table",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"caption\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/tabs.tsx",
+      "components": [
+        {
+          "name": "Tabs",
+          "importPath": "@/components/ui/tabs",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TabsPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TabsList",
+          "importPath": "@/components/ui/tabs",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"line\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TabsPrimitive.List>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TabsTrigger",
+          "importPath": "@/components/ui/tabs",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TabsPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TabsContent",
+          "importPath": "@/components/ui/tabs",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TabsPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/textarea.tsx",
+      "components": [
+        {
+          "name": "Textarea",
+          "importPath": "@/components/ui/textarea",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<\"textarea\">",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/toggle-group.tsx",
+      "components": [
+        {
+          "name": "ToggleGroup",
+          "importPath": "@/components/ui/toggle-group",
+          "props": [
+            {
+              "name": "spacing",
+              "type": "number",
+              "required": false,
+              "description": "default 0"
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ToggleGroupPrimitive.Root> & VariantProps<typeof toggleVariants>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "ToggleGroupItem",
+          "importPath": "@/components/ui/toggle-group",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof ToggleGroupPrimitive.Item> & VariantProps<typeof toggleVariants>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/toggle.tsx",
+      "components": [
+        {
+          "name": "Toggle",
+          "importPath": "@/components/ui/toggle",
+          "props": [
+            {
+              "name": "variant",
+              "type": "\"default\" | \"outline\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "size",
+              "type": "\"default\" | \"sm\" | \"lg\"",
+              "required": false,
+              "description": "cva variant; default \"default\""
+            },
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TogglePrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ui/tooltip.tsx",
+      "components": [
+        {
+          "name": "Tooltip",
+          "importPath": "@/components/ui/tooltip",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TooltipPrimitive.Root>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TooltipTrigger",
+          "importPath": "@/components/ui/tooltip",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TooltipPrimitive.Trigger>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TooltipContent",
+          "importPath": "@/components/ui/tooltip",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TooltipPrimitive.Content>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        },
+        {
+          "name": "TooltipProvider",
+          "importPath": "@/components/ui/tooltip",
+          "props": [
+            {
+              "name": "...props",
+              "type": "React.ComponentProps<typeof TooltipPrimitive.Provider>",
+              "required": false,
+              "description": "Remaining props are forwarded to the underlying element or primitive."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

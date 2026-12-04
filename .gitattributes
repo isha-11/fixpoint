@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Vendored third-party sources are hashed byte-for-byte (snapshot.json); never normalize them.
+packages/ds-adapter/vendor/** -text

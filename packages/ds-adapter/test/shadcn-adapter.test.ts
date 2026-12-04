@@ -36,6 +36,16 @@ describe("vendored snapshot", () => {
     });
   });
 
+  it("ships the shadcn/ui MIT license text with the vendored code, unmodified", () => {
+    const { license } = readSnapshot();
+    const url = new URL(license.file, VENDOR_DIR);
+    expect(existsSync(url), license.file).toBe(true);
+    const text = readFileSync(url, "utf8");
+    expect(createHash("sha256").update(text).digest("hex")).toBe(license.sha256);
+    expect(text).toMatch(/^MIT License/);
+    expect(text).toContain("Copyright (c)");
+  });
+
   it("generated files are up to date with the snapshot (run `pnpm --filter @fixpoint/ds-adapter generate`)", async () => {
     const expected = await generateAll();
     for (const [name, content] of Object.entries(expected)) {

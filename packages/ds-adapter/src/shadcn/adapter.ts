@@ -19,7 +19,8 @@ export interface ShadcnSnapshot {
   style: string;
   theme: string;
   fetchedAt: string;
-  license: { spdx: string; source: string };
+  /** `file` is the vendored license text (relative to vendor/shadcn); `sha256` is its hash. */
+  license: { spdx: string; source: string; file: string; sha256: string };
   versions: Record<string, string>;
   items: { name: string; type: string; dependencies: string[]; files: string[] }[];
   files: Record<string, string>;

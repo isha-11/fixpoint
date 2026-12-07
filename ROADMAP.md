@@ -18,7 +18,7 @@
 ## Milestones log
 (append: `A1-M1 done YYYY-MM-DD <commit>`)
 - A1-M1 done 2026-12-04 0be6c2a: monorepo (pnpm 12 / Turborepo / TS 7 / Vitest 5 / Biome 2.6) + `@fixpoint/ds-adapter` (shadcn/ui: 331 components from 61 modules, 122 DTCG tokens; DTCG 2025.10 export validates). Acceptance: `pnpm build && pnpm test` green (122 tests), `pnpm ds:inspect` prints counts. Milestone review failed first on licensing (vendored shadcn/ui shipped without its MIT notice; no root LICENSE); fixed in 0be6c2a.
-- A1-M2 done 2026-12-04 (uncommitted): `@fixpoint/render-harness`, which mounts a TSX string with shadcn/ui via Vite 8 + Tailwind 4.3.5 and renders it in Playwright 1.65.2 / Chromium 159.0.8154.6. The Docker image (`fixpoint/render-harness:0.1.0`) uses a base pinned by digest, bundled fonts, `--network none`, a read-only FS, 1 GB memory, a 10 s timeout and a non-root user. Acceptance: `pnpm harness:acceptance` passed 12/12 in Docker (`packages/render-harness/acceptance/report.docker.json`):
+- A1-M2 done 2026-12-04 95dd1d5: `@fixpoint/render-harness`, which mounts a TSX string with shadcn/ui via Vite 8 + Tailwind 4.3.5 and renders it in Playwright 1.65.2 / Chromium 159.0.8154.6. The Docker image (`fixpoint/render-harness:0.1.0`) uses a base pinned by digest, bundled fonts, `--network none`, a read-only FS, 1 GB memory, a 10 s timeout and a non-root user. Acceptance: `pnpm harness:acceptance` passed 12/12 in Docker (`packages/render-harness/acceptance/report.docker.json`):
   - 3 references × 5 renders → pixel diff 0
   - `fetch()`, `sendBeacon` and an external `<img>` are blocked by CSP and logged; navigation is blocked by the router and logged
   - infinite loops in render and in an effect → `timeout` after about 11 s

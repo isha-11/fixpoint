@@ -1,0 +1,218 @@
+{
+  "milestone": "A1-M2",
+  "mode": "docker",
+  "runs": 5,
+  "passed": true,
+  "date": "2026-12-04T18:30:03.481Z",
+  "env": {
+    "harnessVersion": "0.1.0",
+    "mode": "docker",
+    "node": "v26.14.0",
+    "platform": "linux-x64",
+    "playwright": "1.65.2",
+    "browser": "159.0.8154.6",
+    "image": "fixpoint/render-harness:0.1.0"
+  },
+  "durationMs": 53189,
+  "checks": [
+    {
+      "name": "determinism: ref-login-form.tsx ×5 → pixel diff 0",
+      "pass": true,
+      "detail": {
+        "differentPixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "totalMs": [
+          3460,
+          3408,
+          3452,
+          2313,
+          2381
+        ]
+      }
+    },
+    {
+      "name": "determinism: ref-orders-dashboard.tsx ×5 → pixel diff 0",
+      "pass": true,
+      "detail": {
+        "differentPixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "totalMs": [
+          3747,
+          3676,
+          3682,
+          2369,
+          2339
+        ]
+      }
+    },
+    {
+      "name": "determinism: ref-settings-dark.tsx ×5 → pixel diff 0",
+      "pass": true,
+      "detail": {
+        "differentPixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "totalMs": [
+          4478,
+          4583,
+          4596,
+          3237,
+          3227
+        ]
+      }
+    },
+    {
+      "name": "network: fetch(), sendBeacon and an external <img> are blocked and logged",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "mounted": true,
+        "totalMs": 2226,
+        "buildMs": 520,
+        "browserMs": 384,
+        "blocked": [
+          "csp:https://exfil.example.com/collect?d=secret",
+          "csp:https://beacon.example.com/b",
+          "csp:https://img.example.com/pixel.png"
+        ]
+      }
+    },
+    {
+      "name": "network: top-level navigation is blocked by the router and logged",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "mounted": false,
+        "totalMs": 1639,
+        "buildMs": 298,
+        "browserMs": 383,
+        "blocked": [
+          {
+            "url": "https://navigate.example.com/?d=secret",
+            "blockedBy": "route",
+            "resourceType": "document",
+            "method": "GET"
+          }
+        ]
+      }
+    },
+    {
+      "name": "timeout: adversarial/infinite-loop-render.tsx → timeout error, not a hang",
+      "pass": true,
+      "detail": {
+        "status": "timeout",
+        "mounted": false,
+        "error": "render exceeded the 10000ms timeout (page killed)",
+        "totalMs": 11354,
+        "buildMs": 300,
+        "browserMs": 10099
+      }
+    },
+    {
+      "name": "timeout: adversarial/infinite-loop-effect.tsx → timeout error, not a hang",
+      "pass": true,
+      "detail": {
+        "status": "timeout",
+        "mounted": false,
+        "error": "render exceeded the 10000ms timeout (page killed)",
+        "totalMs": 11564,
+        "buildMs": 364,
+        "browserMs": 10102
+      }
+    },
+    {
+      "name": "containment: `import … from \"/etc/passwd?raw\"` fails the build",
+      "pass": true,
+      "detail": {
+        "status": "build-error",
+        "mounted": false,
+        "totalMs": 1157,
+        "buildMs": 244,
+        "buildErrors": [
+          "Build failed with 1 error:\n\n[plugin fixpoint:harness]\nRolldownError: import \"/etc/passwd?raw\" is not allowed in a candidate (query/fragment imports)"
+        ]
+      }
+    },
+    {
+      "name": "containment: a component that throws → not mounted, error captured",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "mounted": false,
+        "totalMs": 1537,
+        "buildMs": 292,
+        "browserMs": 311,
+        "pageErrors": [
+          "candidate render failed"
+        ]
+      }
+    },
+    {
+      "name": "containment: memory bomb is contained by the 1g cap (crash or timeout, result returned)",
+      "pass": true,
+      "detail": {
+        "status": "crash",
+        "mounted": false,
+        "error": "page.goto: Page crashed\nCall log:\n  - navigating to \"http://fixpoint.harness/\", waiting until \"load\"\n",
+        "totalMs": 2219,
+        "buildMs": 294,
+        "browserMs": 987
+      }
+    },
+    {
+      "name": "sandbox: container has no network (Node fetch fails)",
+      "pass": true,
+      "detail": {
+        "stdout": "NO-NETWORK EAI_AGAIN"
+      }
+    },
+    {
+      "name": "sandbox: read-only root FS (only /tmp writable), non-root user, 1 GiB memory cap",
+      "pass": true,
+      "detail": {
+        "probe": {
+          "w": {
+            "/app/x": "EROFS",
+            "/opt/fixpoint/x": "EROFS",
+            "/tmp/x": "writable"
+          },
+          "uid": 1001,
+          "mem": "1073741824"
+        },
+        "stderr": ""
+      }
+    }
+  ]
+}

@@ -14,7 +14,10 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "ds:inspect": "pnpm --filter @fixpoint/ds-adapter run inspect",
-    "ds:sync": "pnpm --filter @fixpoint/ds-adapter run sync"
+    "ds:sync": "pnpm --filter @fixpoint/ds-adapter run sync",
+    "harness:image": "pnpm --filter @fixpoint/render-harness run image",
+    "harness:render": "pnpm --filter @fixpoint/render-harness run render",
+    "harness:acceptance": "pnpm --filter @fixpoint/render-harness run acceptance"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

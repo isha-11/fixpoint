@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.turbo
+**/.scratch
+**/acceptance
+**/*.log
+.git
+.env*
+!.env.example
+evals
+experiments
+apps

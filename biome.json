@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/vendor", "!**/generated", "!**/*.md", "!pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!**/vendor",
+      "!**/generated",
+      "!**/acceptance",
+      "!**/*.md",
+      "!pnpm-lock.yaml"
+    ]
   },
   "formatter": {
     "enabled": true,

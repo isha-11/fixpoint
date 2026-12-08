@@ -77,11 +77,16 @@
   - **compile**: imports are checked against the harness allowlist before `tsc` runs (triple-slash directives are refused), so `tsc` only reads what the harness would accept. `tsc` runs on the host in strict mode, with `paths` mapping DS aliases to the vendored sources and bare packages to the harness's dependencies (`@types/*` first).
   - **tokens** counting scope: color, spacing/sizing, radius, font and shadow utilities, arbitrary values and literal `style` values. Layout utilities, border/ring widths and container sizes are not counted. React numbers in `style` are pixels.
   - **Harness failures** (`status: "harness-error"`) throw `HarnessError` and produce no report.
-  - **Dark cases**: `BenchmarkCase` has no colour-scheme field, so `bench:grade` renders `category: "dark"` cases with the dark scheme (open question D13 below).
+  - **Dark cases**: `BenchmarkCase` has no colour-scheme field, so `bench:grade` renders `category: "dark"` cases with the dark scheme until the D13 schema change lands (D13, decided above).
   - **Fixtures**: `evals/fixtures/<grader|composite>/{good,bad}/` with an expectation JSON each; the folder sets the default. `composite/limits/` pins known limitations with explicit expectations. `evals/fixtures/sample-dataset/` (case `syn-0000`, version `sample-0`) lets `bench:grade` run before dataset v0.1.0. It is not part of the benchmark.
   - **Bench CLI** (`scripts/bench`, workspace package `@fixpoint/bench`) runs from source: packages export a `fixpoint-source` condition (`src/index.ts`), which `tsx --conditions=fixpoint-source` selects, so `bench:*` never runs a stale `dist`.
   - **Biome** skips `evals/fixtures` (graded test data, some deliberately bad).
 - D14 (2026-12-07), borderline raw equivalents (A1 §10, revisited in M3): keep the 20 one-to-one `rawEquivalents` entries. `Collapsible` is an unstyled behaviour wrapper, not a drop-in for native `details`, which is already accessible; penalizing it would punish correct HTML.
+- D12, D13, D15, D16 (2026-12-07), applied to A1 §4, §5 and §10:
+  - D12: M5 decides the visual metric with filler/blank-vs-light-reference pairs in E02; the ADR 0007 minimum-structure rule is added before M6 only if the chosen metric still lets filler clear 0.95.
+  - D13 (contract change): `BenchmarkCase.input.colorScheme?: "light" | "dark"`, default light. `bench:grade` derives dark from `category` until the schema change lands (before M4).
+  - D15: each synthetic case carries a `drafted-by:<model>` tag; `bench:check-dataset` requires it.
+  - D16: the a11y Σw counts each violated rule once (as built in M3).
 
 ## Concerns recorded (proceeded with defaults)
 - **pnpm 12 supply-chain policy.**
@@ -97,7 +102,7 @@
   - In the fixtures, an empty page scores SSIM 0.941 against an h1/p hero, and one unstyled div of filler text scores 0.929 against the hero and 0.942 against a login card.
   - When tokens and components are also not applicable, the filler's composite reaches 0.96–0.97, above the 0.95 reference bar.
   - The M3 acceptance fixture `composite/bad/lorem-div` (< 0.95) is therefore graded against the dense pricing reference (SSIM 0.61, composite 0.77). The reference was chosen after seeing the light-reference results; both light results are pinned in `composite/limits/`.
-  - M4 is unaffected: each reference is graded against its own screenshot. E03 numbers would be affected. See D12 below.
+  - M4 is unaffected: each reference is graded against its own screenshot. E03 numbers would be affected. D12 (decided above) handles it in M5.
 - **shadcn neutral contrast (M3).** `text-muted-foreground` on `bg-muted` fails WCAG AA color-contrast (axe, serious). A fixture reference was fixed for this; M4 reference authors should avoid the pair.
 - **Single-grade time.** In the sequential run (`evals/fixtures/validate.report.docker.json`) grades take 2.7 s on average, with a maximum of 11.6 s (an infinite loop hitting the 10 s render budget). With 3 grades running in parallel, that worst case reached 16.6 s.
 - **Old image.** `fixpoint/render-harness:0.1.0` is still on the dev machine; nothing uses it now.
@@ -108,8 +113,6 @@ Each item is deferred until the point where work can't continue without it. "Dec
 | Item | Options | Decide by |
 |---|---|---|
 | CI Node version | CLAUDE.md says Node 22 LTS; the dev machine runs Node 26.13.0 and `engines` is `>=22`. (a) pin 22 LTS in `.nvmrc` · (b) pin the current LTS | before A7 (when CI lands) |
-| D12: visual metric on light, sparse pages | SSIM gives filler or empty pages 0.93–0.94 against light references (see Concerns). (a) leave it to M5 as planned, but put filler/blank-vs-light-reference pairs among the 30 E02 pairs · (b) add the ADR 0007 minimum-structure rule now · (c) both. Recommendation: (a), then (b) before M6 if the chosen metric still lets filler clear 0.95 | M5 (before any E03 number) |
-| D13: colour scheme of a case | `BenchmarkCase` has no colour-scheme field; `bench:grade` derives dark from `category: "dark"`. (a) keep deriving · (b) add optional `input.colorScheme` (contract change → ADR). Recommendation: (b), since a dark case in another category is otherwise impossible | before M4 (cases are written) |
 | Design-system wiring in the adapter contract | The render harness (`packages/render-harness/src/profile.ts`) and the compile grader (`compileEnvFor` in `packages/graders/src/compile.ts`) map shadcn's import aliases by adapter id, because the contract has no module-resolution field. `isTokenValue`'s `raw` is a Tailwind utility value, but Carbon styles through props, SCSS and `--cds-*` variables. Both need a contract change (ADR) | before dataset v0.2 (Carbon) |
 | Eval store | Braintrust vs Langfuse | after A2 |
 | Durable jobs | Inngest vs Trigger.dev | before A7 |

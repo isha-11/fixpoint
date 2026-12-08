@@ -51,6 +51,10 @@
     The CSP and router layers log each block in `blockedRequests`.
   - **Fonts**: `FONTCONFIG_FILE` restricts Chromium to fonts copied out of the pinned base image: Liberation Sans/Serif/Mono, Noto Color Emoji and WenQuanYi Zen Hei. Generic families and Arial/Helvetica/Times/Courier map to Liberation, and any family that isn't installed falls back to Liberation Sans.
   - **ds-adapter dependencies**: `shadcn`, `tailwindcss` and `tw-animate-css` moved to ds-adapter `dependencies`, because `generated/globals.css` (`harness.cssEntry`) imports them at runtime. The adapter interface is unchanged.
+- A1 composite rules (2026-12-07, ADR 0007), decided before M3:
+  - Tokens and components return not applicable (`applicable: false`, `score: null`) when there is nothing to count. Their weight is dropped and the rest renormalized; `GradeReport.weights` records the effective weights.
+  - Content gate: no visible text and no interactive elements → composite 0, `gatedBy: "content"`.
+  - E02 adds DreamSim as a candidate metric. E03 adds a do-nothing baseline row.
 
 ## Concerns recorded (proceeded with defaults)
 - **pnpm 12 supply-chain policy.**
@@ -89,6 +93,7 @@ Each item is deferred until the point where work can't continue without it. "Dec
 | 0004 | Fixed workflow before an autonomous agent | Accepted |
 | 0005 | Monorepo with pnpm + Turborepo; Vercel AI SDK | Accepted |
 | 0006 | Untrusted generated code runs only in a sandbox | Accepted |
+| 0007 | Composite scoring: not-applicable graders and the content gate | Accepted |
 
 ## Experiment index
 | ID | Component | Title | Status |

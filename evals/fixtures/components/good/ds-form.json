@@ -1,0 +1,10 @@
+{
+  "description": "Every form control is a DS component.",
+  "expect": {
+    "graders": {
+      "components": {
+        "score": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "A DS table through a namespace import (UI.Table…) counts as DS usage.",
+  "expect": {
+    "graders": {
+      "components": {
+        "score": 1
+      }
+    },
+    "checks": [
+      {
+        "path": "components.details.dsUsed",
+        "op": ">=",
+        "value": 10
+      }
+    ]
+  }
+}

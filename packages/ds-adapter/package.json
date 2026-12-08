@@ -8,6 +8,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "fixpoint-source": "./src/index.ts",
       "default": "./dist/index.js"
     },
     "./vendor/*": "./vendor/*",

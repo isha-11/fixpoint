@@ -17,7 +17,9 @@
     "ds:sync": "pnpm --filter @fixpoint/ds-adapter run sync",
     "harness:image": "pnpm --filter @fixpoint/render-harness run image",
     "harness:render": "pnpm --filter @fixpoint/render-harness run render",
-    "harness:acceptance": "pnpm --filter @fixpoint/render-harness run acceptance"
+    "harness:acceptance": "pnpm --filter @fixpoint/render-harness run acceptance",
+    "bench:grade": "tsx --conditions=fixpoint-source scripts/bench/src/grade.ts",
+    "bench:validate": "tsx --conditions=fixpoint-source scripts/bench/src/validate.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

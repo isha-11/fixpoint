@@ -16,6 +16,8 @@ Neither simple rule fixes it on its own:
 
 No grades have been recorded yet, so these rules are part of grader v1 rather than a bump.
 
+**Amendment (2026-12-07, A1-M3).** Visual follows the same rule: with no reference or input screenshot to compare against, it returns `applicable: false` and `score: null`, and its weight is dropped. Every benchmark case has an image (synthetic: reference; real: input screenshot), so in practice this applies only to grader fixtures that test other graders.
+
 ## Consequences
 - `GraderResult` gains `applicable` and a nullable `score`, and `gatedBy` gains `"content"`. Consumers (A2 runner, W1 leaderboard) must handle `score: null`.
 - The gate catches empty pages but not text-only filler like `lorem-div.tsx`. That case is left to the visual and components graders, and the do-nothing and lorem fixtures show where it lands. If E03 shows lorem-style outputs scoring ≥ 0.5, revisit with a minimum-structure rule (A1 §10).

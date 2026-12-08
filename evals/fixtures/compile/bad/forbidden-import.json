@@ -1,0 +1,17 @@
+{
+  "description": "An import outside the harness allowlist fails before tsc runs, matching the render harness's policy.",
+  "expect": {
+    "graders": {
+      "render": {
+        "pass": false
+      }
+    },
+    "checks": [
+      {
+        "path": "compile.details.disallowedImports[].specifier",
+        "op": "includes",
+        "value": "left-pad"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "A fetch the sandbox refuses, with the rejection handled: network attempts are reported, not scored.",
+  "expect": {
+    "checks": [
+      {
+        "path": "render.details.networkAttempts[].blockedBy",
+        "op": "includes",
+        "value": "csp"
+      },
+      {
+        "path": "render.details.pageErrors.length",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

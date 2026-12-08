@@ -1,0 +1,1694 @@
+{
+  "command": "bench:validate",
+  "mode": "docker",
+  "date": "2026-12-08T00:59:44.951Z",
+  "graderVersion": "1.0.0+harness.0.2.0",
+  "visualMetric": {
+    "metric": "ssim",
+    "options": {
+      "ssim": "gaussian",
+      "downsample": "wang",
+      "rgb2grayVersion": "matlab",
+      "windowSize": 11,
+      "k1": 0.01,
+      "k2": 0.03,
+      "bitDepth": 8
+    }
+  },
+  "filter": null,
+  "fixtures": 50,
+  "passed": 50,
+  "accuracy": 1,
+  "structuralProblems": [],
+  "concurrency": 1,
+  "gradeMs": {
+    "max": 11591,
+    "mean": 2718
+  },
+  "durationMs": 142692,
+  "ok": true,
+  "outcomes": [
+    {
+      "id": "compile/good/ds-card",
+      "ok": true,
+      "failures": [],
+      "ms": 2112,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "compile/good/icons-and-utils",
+      "ok": true,
+      "failures": [],
+      "ms": 2281,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "compile/good/typed-state",
+      "ok": true,
+      "failures": [],
+      "ms": 2006,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "compile/bad/bad-variant",
+      "ok": true,
+      "failures": [],
+      "ms": 2519,
+      "composite": 0,
+      "gatedBy": "compile",
+      "graders": {
+        "compile": {
+          "pass": false,
+          "score": 0
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "compile/bad/forbidden-import",
+      "ok": true,
+      "failures": [],
+      "ms": 1318,
+      "composite": 0,
+      "gatedBy": "compile",
+      "graders": {
+        "compile": {
+          "pass": false,
+          "score": 0
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "compile/bad/missing-import",
+      "ok": true,
+      "failures": [],
+      "ms": 2219,
+      "composite": 0,
+      "gatedBy": "compile",
+      "graders": {
+        "compile": {
+          "pass": false,
+          "score": 0
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "compile/bad/type-error",
+      "ok": true,
+      "failures": [],
+      "ms": 2512,
+      "composite": 0,
+      "gatedBy": "compile",
+      "graders": {
+        "compile": {
+          "pass": false,
+          "score": 0
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "render/good/blocked-image",
+      "ok": true,
+      "failures": [],
+      "ms": 2136,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/good/fetch-caught",
+      "ok": true,
+      "failures": [],
+      "ms": 2181,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/good/static",
+      "ok": true,
+      "failures": [],
+      "ms": 2326,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "render/good/timer-update",
+      "ok": true,
+      "failures": [],
+      "ms": 2044,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/bad/console-error",
+      "ok": true,
+      "failures": [],
+      "ms": 2312,
+      "composite": 0,
+      "gatedBy": "render",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/bad/infinite-loop",
+      "ok": true,
+      "failures": [],
+      "ms": 11591,
+      "composite": 0,
+      "gatedBy": "render",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/bad/no-default-export",
+      "ok": true,
+      "failures": [],
+      "ms": 1947,
+      "composite": 0,
+      "gatedBy": "render",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/bad/throws-after-timer",
+      "ok": true,
+      "failures": [],
+      "ms": 2043,
+      "composite": 0,
+      "gatedBy": "render",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "render/bad/throws",
+      "ok": true,
+      "failures": [],
+      "ms": 1889,
+      "composite": 0,
+      "gatedBy": "render",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": false,
+          "score": 0
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "a11y/good/icon-button-named",
+      "ok": true,
+      "failures": [],
+      "ms": 2430,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "a11y/good/image-alt",
+      "ok": true,
+      "failures": [],
+      "ms": 2133,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "a11y/good/labeled-form",
+      "ok": true,
+      "failures": [],
+      "ms": 2777,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "a11y/bad/icon-button-unnamed",
+      "ok": true,
+      "failures": [],
+      "ms": 2435,
+      "composite": 0.8462,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0.6
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "a11y/bad/image-no-alt",
+      "ok": true,
+      "failures": [],
+      "ms": 2287,
+      "composite": 0.7778,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0.6
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "a11y/bad/low-contrast",
+      "ok": true,
+      "failures": [],
+      "ms": 2108,
+      "composite": 0.6111,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0.7
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": false,
+          "score": 0.5
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "a11y/bad/unlabeled-input",
+      "ok": true,
+      "failures": [],
+      "ms": 2691,
+      "composite": 0.8462,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0.6
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "visual/good/copy-edit",
+      "ok": true,
+      "failures": [],
+      "ms": 3156,
+      "composite": 0.9994,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9984171357130398
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "visual/good/identical",
+      "ok": true,
+      "failures": [],
+      "ms": 2922,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 1
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "visual/good/restructured-code",
+      "ok": true,
+      "failures": [],
+      "ms": 3345,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 1
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "visual/bad/blank-page",
+      "ok": true,
+      "failures": [],
+      "ms": 2313,
+      "composite": 0.8316,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": false,
+          "score": 0.6151708525181901
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "visual/bad/inverted-dark",
+      "ok": true,
+      "failures": [],
+      "ms": 3142,
+      "composite": 0.6646,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": false,
+          "score": 0.04178607051780107
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "visual/bad/reordered",
+      "ok": true,
+      "failures": [],
+      "ms": 2359,
+      "composite": 0.7819,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": false,
+          "score": 0.37671581191161435
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "tokens/good/no-styling",
+      "ok": true,
+      "failures": [],
+      "ms": 2278,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "tokens/good/semantic-colors",
+      "ok": true,
+      "failures": [],
+      "ms": 2329,
+      "composite": 0.8846,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": false,
+          "score": 0.7
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "tokens/good/style-vars",
+      "ok": true,
+      "failures": [],
+      "ms": 2120,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "tokens/bad/hex-arbitrary",
+      "ok": true,
+      "failures": [],
+      "ms": 2161,
+      "composite": 0.5926,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": false,
+          "score": 0.08333333333333333
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "tokens/bad/inline-style-px",
+      "ok": true,
+      "failures": [],
+      "ms": 2116,
+      "composite": 0.5556,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": false,
+          "score": 0
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "tokens/bad/palette-colors",
+      "ok": true,
+      "failures": [],
+      "ms": 2057,
+      "composite": 0.5656,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": false,
+          "score": 0.5882352941176471
+        },
+        "components": {
+          "pass": false,
+          "score": 0
+        }
+      }
+    },
+    {
+      "id": "components/good/ds-form",
+      "ok": true,
+      "failures": [],
+      "ms": 2547,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "components/good/ds-table",
+      "ok": true,
+      "failures": [],
+      "ms": 2822,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "components/good/layout-and-ds",
+      "ok": true,
+      "failures": [],
+      "ms": 2593,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "components/bad/mixed-controls",
+      "ok": true,
+      "failures": [],
+      "ms": 2206,
+      "composite": 0.8462,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": false,
+          "score": 0.5
+        }
+      }
+    },
+    {
+      "id": "components/bad/raw-form",
+      "ok": true,
+      "failures": [],
+      "ms": 2242,
+      "composite": 0.6923,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": false,
+          "score": 0
+        }
+      }
+    },
+    {
+      "id": "components/bad/raw-table",
+      "ok": true,
+      "failures": [],
+      "ms": 2389,
+      "composite": 0.6923,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": null
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": false,
+          "score": 0
+        }
+      }
+    },
+    {
+      "id": "composite/good/login-card",
+      "ok": true,
+      "failures": [],
+      "ms": 3009,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 1
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "composite/good/no-components",
+      "ok": true,
+      "failures": [],
+      "ms": 2375,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 1
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "composite/good/settings-dark",
+      "ok": true,
+      "failures": [],
+      "ms": 4047,
+      "composite": 1,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 1
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "composite/bad/compile-error",
+      "ok": true,
+      "failures": [],
+      "ms": 4316,
+      "composite": 0,
+      "gatedBy": "compile",
+      "graders": {
+        "compile": {
+          "pass": false,
+          "score": 0
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9290477760015562
+        },
+        "tokens": {
+          "pass": true,
+          "score": 1
+        },
+        "components": {
+          "pass": true,
+          "score": 1
+        }
+      }
+    },
+    {
+      "id": "composite/bad/empty",
+      "ok": true,
+      "failures": [],
+      "ms": 2342,
+      "composite": 0,
+      "gatedBy": "content",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9410161590243354
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "composite/bad/hidden-only",
+      "ok": true,
+      "failures": [],
+      "ms": 3546,
+      "composite": 0,
+      "gatedBy": "content",
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9410161590243354
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": false,
+          "score": 0
+        }
+      }
+    },
+    {
+      "id": "composite/bad/lorem-div",
+      "ok": true,
+      "failures": [],
+      "ms": 3431,
+      "composite": 0.7745,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": false,
+          "score": 0.6134223224610467
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "composite/limits/lorem-div-light-screen",
+      "ok": true,
+      "failures": [],
+      "ms": 3372,
+      "composite": 0.9664,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9423617668654444
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    },
+    {
+      "id": "composite/limits/lorem-div-sparse-reference",
+      "ok": true,
+      "failures": [],
+      "ms": 4086,
+      "composite": 0.9585,
+      "graders": {
+        "compile": {
+          "pass": true,
+          "score": 1
+        },
+        "render": {
+          "pass": true,
+          "score": 1
+        },
+        "a11y": {
+          "pass": true,
+          "score": 1
+        },
+        "visual": {
+          "pass": true,
+          "score": 0.9288922425236034
+        },
+        "tokens": {
+          "pass": true,
+          "score": null
+        },
+        "components": {
+          "pass": true,
+          "score": null
+        }
+      }
+    }
+  ]
+}

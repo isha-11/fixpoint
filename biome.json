@@ -12,6 +12,7 @@
       "!**/vendor",
       "!**/generated",
       "!**/acceptance",
+      "!evals/fixtures",
       "!**/*.md",
       "!pnpm-lock.yaml"
     ]

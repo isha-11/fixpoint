@@ -1,0 +1,12 @@
+{
+  "description": "Assigning a string to a number is a type error.",
+  "expect": {
+    "checks": [
+      {
+        "path": "compile.details.diagnostics[].code",
+        "op": "includes",
+        "value": "TS2322"
+      }
+    ]
+  }
+}

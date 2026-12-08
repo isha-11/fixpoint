@@ -9,10 +9,19 @@
  * `Math.random`/`crypto.randomUUID`, fake timers advanced by `observeMs` of virtual time,
  * animations/transitions disabled, caret hidden.
  */
-import { type Browser, chromium } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
+import { type Browser, chromium, type Page } from "playwright";
 import type { PageBundle } from "./build.js";
-import type { BlockedRequest, ConsoleEntry, PageError, RenderJob } from "./types.js";
-import { FIXED_TIME_ISO } from "./types.js";
+import type {
+  AxeProbe,
+  BlockedRequest,
+  ConsoleEntry,
+  ContentProbe,
+  PageError,
+  ProbeResults,
+  RenderJob,
+} from "./types.js";
+import { FIXED_TIME_ISO, PROBE_TIMEOUT_MS } from "./types.js";
 
 export const HARNESS_ORIGIN = "http://fixpoint.harness";
 
@@ -90,6 +99,8 @@ export interface BrowserOutcome {
   blockedRequests: BlockedRequest[];
   screenshot?: Buffer;
   dom?: string;
+  probes?: ProbeResults;
+  probeMs?: number;
   browserVersion?: string;
 }
 
@@ -115,6 +126,7 @@ export async function renderBundle(
     blockedRequests: [],
   };
   let crashed = false;
+  let page: Page | undefined;
   // Launching is harness work (no candidate code yet), so it is outside the render budget.
   const browser: Browser = await chromium.launch({
     headless: true,
@@ -180,8 +192,9 @@ export async function renderBundle(
       void ws.close({ code: 1008, reason: "blocked by render harness" });
     });
 
-    const page = await context.newPage();
-    page.on("console", (msg) => {
+    page = await context.newPage();
+    const p = page;
+    p.on("console", (msg) => {
       const loc = msg.location();
       push(out.console, {
         type: msg.type(),
@@ -189,21 +202,21 @@ export async function renderBundle(
         ...(loc.url ? { url: clip(loc.url) } : {}),
       });
     });
-    page.on("pageerror", (err) => {
+    p.on("pageerror", (err) => {
       push(out.pageErrors, {
         message: clip(err.message),
         ...(err.stack ? { stack: clip(err.stack) } : {}),
       });
     });
-    page.on("crash", () => {
+    p.on("crash", () => {
       crashed = true;
     });
 
-    await page.goto(`${HARNESS_ORIGIN}/`, { waitUntil: "load", timeout: 0 });
+    await p.goto(`${HARNESS_ORIGIN}/`, { waitUntil: "load", timeout: 0 });
     // Let React flush passive effects scheduled at mount (real-time tasks), then run the
     // page's timers for `observeMs` of virtual time, then let the resulting work settle.
     const settle = () =>
-      page.evaluate(
+      p.evaluate(
         () =>
           new Promise<void>((resolve) => {
             const ch = new MessageChannel();
@@ -213,13 +226,12 @@ export async function renderBundle(
           }),
       );
     await settle();
-    if (job.observeMs > 0) await page.clock.runFor(job.observeMs);
+    if (job.observeMs > 0) await p.clock.runFor(job.observeMs);
     await settle();
     // String expressions: this file is compiled without DOM types.
-    await page.evaluate("document.fonts.ready.then(() => undefined)");
-    out.mounted =
-      (await page.evaluate("document.documentElement.dataset.fixpointMounted")) === "true";
-    out.screenshot = await page.screenshot({
+    await p.evaluate("document.fonts.ready.then(() => undefined)");
+    out.mounted = (await p.evaluate("document.documentElement.dataset.fixpointMounted")) === "true";
+    out.screenshot = await p.screenshot({
       type: "png",
       fullPage: false,
       animations: "disabled",
@@ -227,14 +239,20 @@ export async function renderBundle(
       scale: "css",
       timeout: 0,
     });
-    if (job.captureDom) out.dom = await page.content();
+    if (job.captureDom) out.dom = await p.content();
   };
 
   try {
     await withDeadline(run(), budgetMs, "render");
+    if (page && (job.probes.axe || job.probes.content)) {
+      const tProbe = performance.now();
+      out.probes = await runProbes(page, job);
+      out.probeMs = Math.round(performance.now() - tProbe);
+    }
   } catch (err) {
     delete out.screenshot;
     delete out.dom;
+    delete out.probes;
     if (err instanceof DeadlineError) {
       out.status = "timeout";
       out.error = `render exceeded the ${budgetMs}ms timeout (page killed)`;
@@ -248,6 +266,98 @@ export async function renderBundle(
   if (crashed && out.status === "ok") {
     out.status = "crash";
     out.error = "page crashed";
+    delete out.probes;
   }
   return out;
+}
+
+/**
+ * Visible text and visible interactive elements, measured in the page (layout-aware).
+ * A string expression: this file is compiled without DOM types.
+ */
+const CONTENT_PROBE = `(() => {
+  const text = (document.body ? document.body.innerText : "").replace(/\\s+/g, " ").trim();
+  const selector = [
+    "a[href]", "button", "input:not([type=hidden])", "select", "textarea", "summary",
+    "[role=button]", "[role=link]", "[role=checkbox]", "[role=radio]", "[role=switch]",
+    "[role=tab]", "[role=menuitem]", "[role=slider]", "[role=combobox]", "[role=textbox]",
+    "[contenteditable=''], [contenteditable=true]", "[tabindex]:not([tabindex='-1'])",
+  ].join(",");
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.visibility === "visible" && Number(cs.opacity) > 0;
+  };
+  const interactiveCount = Array.from(document.querySelectorAll(selector)).filter(visible).length;
+  return { visibleTextLength: text.length, interactiveCount };
+})()`;
+
+const MAX_TARGETS = 5;
+
+async function axeProbe(page: Page, tags: string[]): Promise<AxeProbe> {
+  const t0 = performance.now();
+  try {
+    const r = await new AxeBuilder({ page }).withTags(tags).analyze();
+    return {
+      ok: true,
+      engine: r.testEngine.version,
+      tags,
+      violations: r.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact ?? null,
+        tags: v.tags,
+        help: clip(v.help),
+        ...(v.helpUrl ? { helpUrl: v.helpUrl } : {}),
+        nodes: v.nodes.length,
+        targets: v.nodes.slice(0, MAX_TARGETS).map((n) => clip(n.target.join(" "))),
+      })),
+      passes: r.passes.length,
+      incomplete: r.incomplete.length,
+      durationMs: Math.round(performance.now() - t0),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error: clip(err instanceof Error ? err.message : String(err)),
+      durationMs: Math.round(performance.now() - t0),
+    };
+  }
+}
+
+async function contentProbe(page: Page): Promise<ContentProbe> {
+  try {
+    const r = (await page.evaluate(CONTENT_PROBE)) as {
+      visibleTextLength: number;
+      interactiveCount: number;
+    };
+    return {
+      ok: true,
+      visibleTextLength: r.visibleTextLength,
+      interactiveCount: r.interactiveCount,
+    };
+  } catch (err) {
+    return { ok: false, error: clip(err instanceof Error ? err.message : String(err)) };
+  }
+}
+
+/**
+ * The probe step: runs after the screenshot and DOM capture, in the same page, before the
+ * browser closes. Its own deadline; a probe that fails or overruns reports `ok: false`
+ * instead of changing the render status.
+ */
+async function runProbes(page: Page, job: RenderJob): Promise<ProbeResults> {
+  const probes: ProbeResults = {};
+  const work = async () => {
+    if (job.probes.content) probes.content = await contentProbe(page);
+    if (job.probes.axe) probes.axe = await axeProbe(page, job.probes.axe.tags);
+  };
+  try {
+    await withDeadline(work(), PROBE_TIMEOUT_MS, "probes");
+  } catch (err) {
+    const error = clip(err instanceof Error ? err.message : String(err));
+    if (job.probes.content && !probes.content) probes.content = { ok: false, error };
+    if (job.probes.axe && !probes.axe)
+      probes.axe = { ok: false, error, durationMs: PROBE_TIMEOUT_MS };
+  }
+  return probes;
 }

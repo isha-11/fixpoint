@@ -45,7 +45,7 @@ describe("parseResultLine", () => {
     colorScheme: "light",
     timings: { totalMs: 1 },
     env: {
-      harnessVersion: "0.1.0",
+      harnessVersion: "0.2.0",
       mode: "docker",
       node: "v26",
       platform: "linux-x64",

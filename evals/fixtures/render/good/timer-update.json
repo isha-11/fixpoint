@@ -1,0 +1,3 @@
+{
+  "description": "A timer inside the 3 s render window updates state without errors (fake clock advances it)."
+}

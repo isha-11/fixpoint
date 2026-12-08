@@ -1,0 +1,12 @@
+{
+  "description": "Tailwind palette colors (blue-600, gray-200, white) are hardcoded, not DS tokens.",
+  "expect": {
+    "checks": [
+      {
+        "path": "tokens.details.byKind.color.tokenized",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

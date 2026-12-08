@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { HARNESS_VERSION } from "./run-job.js";
 import {
+  PROBE_TIMEOUT_MS,
   RESULT_MARKER,
   type RenderEnv,
   type RenderJob,
@@ -126,7 +127,9 @@ export async function runJobInDocker(
   const bin = dockerBin(opts);
   const image = dockerImage(opts);
   const name = `fixpoint-render-${randomUUID()}`;
-  const hardLimitMs = buildBudgetMs + job.timeoutMs + (opts.startupSlackMs ?? 20_000);
+  const probeBudgetMs = job.probes.axe || job.probes.content ? PROBE_TIMEOUT_MS : 0;
+  const hardLimitMs =
+    buildBudgetMs + job.timeoutMs + probeBudgetMs + (opts.startupSlackMs ?? 20_000);
   const t0 = performance.now();
   const elapsed = () => Math.round(performance.now() - t0);
 

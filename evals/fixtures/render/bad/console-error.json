@@ -1,0 +1,17 @@
+{
+  "description": "Mounts, but logs console.error: the render grader fails.",
+  "expect": {
+    "checks": [
+      {
+        "path": "render.details.consoleErrors.length",
+        "op": "==",
+        "value": 1
+      },
+      {
+        "path": "render.details.mounted",
+        "op": "==",
+        "value": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@fixpoint/graders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FixpointBench graders (compile, render, a11y, visual, tokens, components), the gated composite and the GradeReport schema.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "fixpoint-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fixpoint/ds-adapter": "workspace:*",
+    "@fixpoint/render-harness": "workspace:*",
+    "pngjs": "7.0.0",
+    "ssim.js": "5.0.1",
+    "ts-morph": "28.0.0",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/pngjs": "6.0.5"
+  }
+}

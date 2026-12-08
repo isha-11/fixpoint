@@ -103,4 +103,33 @@ describe.each(modes)("render (%s)", (mode) => {
     expect(r.buildErrors[0]).toMatch(/"left-pad" is not available in the render harness/);
     expect(r.timings.browserMs).toBeUndefined();
   });
+
+  it("runs the axe and content probes in the rendered page", async () => {
+    const tsx = `export default function App() {
+      return <main><h1>Sign in</h1><button className="size-8"></button><img src="data:," /></main>;
+    }`;
+    const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
+    const r = await render({ tsx, probes: { axe: { tags }, content: true } }, { mode });
+    expect(r.status, r.error).toBe("ok");
+    const axe = r.probes?.axe;
+    expect(axe?.ok, JSON.stringify(axe)).toBe(true);
+    if (!axe?.ok) return;
+    expect(axe.engine).toBe("4.14.1");
+    expect(axe.violations.map((v) => v.id).sort()).toEqual(["button-name", "image-alt"]);
+    expect(axe.violations.every((v) => v.impact === "critical")).toBe(true);
+    expect(r.probes?.content).toEqual({ ok: true, visibleTextLength: 7, interactiveCount: 1 });
+    expect(r.timings.probeMs).toBeGreaterThan(0);
+  });
+
+  it("content probe ignores hidden text and counts nothing for an empty page", async () => {
+    const tsx = `export default () => <div><p style={{ display: "none" }}>hidden</p><span style={{ visibility: "hidden" }}>x</span></div>;`;
+    const r = await render({ tsx, probes: { content: true } }, { mode });
+    expect(r.probes?.content).toEqual({ ok: true, visibleTextLength: 0, interactiveCount: 0 });
+    expect(r.probes?.axe).toBeUndefined();
+  });
+
+  it("omits probes when none are requested", async () => {
+    const r = await render({ tsx: "export default () => <p>hi</p>;" }, { mode });
+    expect(r.probes).toBeUndefined();
+  });
 });

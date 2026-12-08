@@ -1,0 +1,17 @@
+{
+  "name": "@fixpoint/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FixpointBench CLI: grade, validate (later: new-case, render-refs, review, check-dataset, baseline, report).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fixpoint/graders": "workspace:*",
+    "@fixpoint/render-harness": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

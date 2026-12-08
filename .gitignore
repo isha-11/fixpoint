@@ -62,3 +62,6 @@ Thumbs.db
 
 # render-harness scratch output (acceptance/ is committed)
 packages/render-harness/.scratch/
+
+# bench:validate local-mode report (the Docker report is committed)
+evals/fixtures/validate.report.local.json

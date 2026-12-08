@@ -1,0 +1,11 @@
+{
+  "description": "No styling values at all: 0 ÷ 0 → tokens not applicable (ADR 0007).",
+  "expect": {
+    "graders": {
+      "tokens": {
+        "applicable": false,
+        "score": null
+      }
+    }
+  }
+}

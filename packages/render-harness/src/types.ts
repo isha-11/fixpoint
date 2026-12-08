@@ -28,6 +28,19 @@ export const RenderJobSchema = z.object({
   observeMs: z.number().int().min(0).max(10_000).default(DEFAULT_OBSERVE_MS),
   timeoutMs: z.number().int().min(1_000).max(60_000).default(DEFAULT_TIMEOUT_MS),
   captureDom: z.boolean().default(true),
+  /**
+   * Probe step: in-page checks that run after the screenshot and DOM capture, in the same page,
+   * before the browser closes. They have their own budget (`PROBE_TIMEOUT_MS`), separate from
+   * `timeoutMs`, so a slow probe never turns a good render into a timeout.
+   */
+  probes: z
+    .object({
+      /** Run axe-core with these rule tags (e.g. `wcag2a`). */
+      axe: z.object({ tags: z.array(z.string().regex(/^[\w.-]+$/)).min(1) }).optional(),
+      /** Count visible text and visible interactive elements (the composite's content gate). */
+      content: z.boolean().default(false),
+    })
+    .default({ content: false }),
 });
 export type RenderJobInput = z.input<typeof RenderJobSchema>;
 export type RenderJob = z.output<typeof RenderJobSchema>;
@@ -75,6 +88,54 @@ export const RenderEnvSchema = z.object({
 });
 export type RenderEnv = z.infer<typeof RenderEnvSchema>;
 
+/** Budget for the whole probe step, on top of the render budget. */
+export const PROBE_TIMEOUT_MS = 15_000;
+
+export const AxeViolationSchema = z.object({
+  id: z.string(),
+  impact: z.enum(["minor", "moderate", "serious", "critical"]).nullable(),
+  tags: z.array(z.string()),
+  help: z.string(),
+  helpUrl: z.string().optional(),
+  /** Number of offending nodes. */
+  nodes: z.number().int(),
+  /** CSS selectors of the first offending nodes (at most 5). */
+  targets: z.array(z.string()),
+});
+export type AxeViolation = z.infer<typeof AxeViolationSchema>;
+
+export const AxeProbeSchema = z.union([
+  z.object({
+    ok: z.literal(true),
+    engine: z.string(),
+    tags: z.array(z.string()),
+    violations: z.array(AxeViolationSchema),
+    passes: z.number().int(),
+    incomplete: z.number().int(),
+    durationMs: z.number(),
+  }),
+  z.object({ ok: z.literal(false), error: z.string(), durationMs: z.number() }),
+]);
+export type AxeProbe = z.infer<typeof AxeProbeSchema>;
+
+export const ContentProbeSchema = z.union([
+  z.object({
+    ok: z.literal(true),
+    /** Length of the page's visible text (`document.body.innerText`, whitespace collapsed). */
+    visibleTextLength: z.number().int(),
+    /** Visible interactive elements (links, buttons, form controls, focusable ARIA widgets). */
+    interactiveCount: z.number().int(),
+  }),
+  z.object({ ok: z.literal(false), error: z.string() }),
+]);
+export type ContentProbe = z.infer<typeof ContentProbeSchema>;
+
+export const ProbeResultsSchema = z.object({
+  axe: AxeProbeSchema.optional(),
+  content: ContentProbeSchema.optional(),
+});
+export type ProbeResults = z.infer<typeof ProbeResultsSchema>;
+
 export const RenderResultSchema = z.object({
   status: RenderStatusSchema,
   /** The candidate's tree committed (a layout effect placed after it ran). */
@@ -87,11 +148,14 @@ export const RenderResultSchema = z.object({
   /** Viewport screenshot, PNG, base64 (wire format only; the host API decodes it). */
   screenshotPng: z.string().optional(),
   dom: z.string().optional(),
+  /** Probe step results; present only for probes the job requested and only when status is ok. */
+  probes: ProbeResultsSchema.optional(),
   viewport: ViewportSchema,
   colorScheme: z.enum(["light", "dark"]),
   timings: z.object({
     buildMs: z.number().optional(),
     browserMs: z.number().optional(),
+    probeMs: z.number().optional(),
     totalMs: z.number(),
   }),
   env: RenderEnvSchema,

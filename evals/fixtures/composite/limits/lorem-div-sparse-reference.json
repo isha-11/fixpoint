@@ -1,0 +1,17 @@
+{
+  "description": "KNOWN LIMITATION (ADR 0007, E02). The same filler graded against a sparse reference (centred h1/p hero on white). Tokens and components are not applicable, so composite = (0.35·SSIM + 0.25)/0.6, and SSIM between two mostly-white pages is high: filler clears the 0.95 bar. Pinned so a change to the visual metric (M5) or a minimum-structure rule shows up here.",
+  "reference": "../good/no-components.tsx",
+  "expect": {
+    "composite": {
+      "min": 0.95
+    },
+    "gatedBy": null,
+    "graders": {
+      "visual": {
+        "score": {
+          "min": 0.9
+        }
+      }
+    }
+  }
+}

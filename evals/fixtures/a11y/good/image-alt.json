@@ -1,0 +1,12 @@
+{
+  "description": "An informative image with alt text passes image-alt.",
+  "expect": {
+    "checks": [
+      {
+        "path": "a11y.details.violations.length",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

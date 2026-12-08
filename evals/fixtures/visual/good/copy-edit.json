@@ -1,0 +1,13 @@
+{
+  "description": "One price and three words differ: visually near-identical.",
+  "reference": "../refs/pricing.tsx",
+  "expect": {
+    "graders": {
+      "visual": {
+        "score": {
+          "min": 0.95
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Arbitrary hex colors and pixel values everywhere.",
+  "expect": {
+    "graders": {
+      "tokens": {
+        "score": {
+          "max": 0.3
+        }
+      }
+    }
+  }
+}

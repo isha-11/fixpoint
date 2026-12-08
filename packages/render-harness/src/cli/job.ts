@@ -3,7 +3,7 @@
  * RenderResult line to stdout. All other output goes to stderr.
  */
 import { BUILD_TIMEOUT_MS, runJob } from "../run-job.js";
-import { RESULT_MARKER, RenderJobSchema, type RenderResult } from "../types.js";
+import { PROBE_TIMEOUT_MS, RESULT_MARKER, RenderJobSchema, type RenderResult } from "../types.js";
 
 async function readStdin(): Promise<string> {
   const chunks: Buffer[] = [];
@@ -33,7 +33,7 @@ const backstop = setTimeout(
     process.stderr.write("render-harness: backstop timeout\n");
     process.exit(124);
   },
-  BUILD_TIMEOUT_MS + job.timeoutMs + 15_000,
+  BUILD_TIMEOUT_MS + job.timeoutMs + PROBE_TIMEOUT_MS + 15_000,
 );
 backstop.unref();
 

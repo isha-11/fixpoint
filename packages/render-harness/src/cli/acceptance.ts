@@ -7,7 +7,7 @@
  *  4. sandbox probes (Docker only): no network, read-only FS, non-root, memory cap
  *  5. containment: a forbidden import fails the build; a memory bomb is contained
  *
- * Writes acceptance/report.json and one screenshot per reference to acceptance/.
+ * Writes acceptance/report.<mode>.json (docker or local) and one screenshot per reference to acceptance/.
  */
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";

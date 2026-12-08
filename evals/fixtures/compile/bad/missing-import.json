@@ -1,0 +1,12 @@
+{
+  "description": "Using a DS component without importing it is an unresolved name (TS2304).",
+  "expect": {
+    "checks": [
+      {
+        "path": "compile.details.diagnostics[].code",
+        "op": "includes",
+        "value": "TS2304"
+      }
+    ]
+  }
+}

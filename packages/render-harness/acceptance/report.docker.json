@@ -3,17 +3,17 @@
   "mode": "docker",
   "runs": 5,
   "passed": true,
-  "date": "2026-12-04T18:30:03.481Z",
+  "date": "2026-12-08T00:50:12.710Z",
   "env": {
-    "harnessVersion": "0.1.0",
+    "harnessVersion": "0.2.0",
     "mode": "docker",
     "node": "v26.14.0",
     "platform": "linux-x64",
     "playwright": "1.65.2",
     "browser": "159.0.8154.6",
-    "image": "fixpoint/render-harness:0.1.0"
+    "image": "fixpoint/render-harness:0.2.0"
   },
-  "durationMs": 53189,
+  "durationMs": 59869,
   "checks": [
     {
       "name": "determinism: ref-login-form.tsx ×5 → pixel diff 0",
@@ -33,11 +33,11 @@
           "ok"
         ],
         "totalMs": [
-          3460,
-          3408,
-          3452,
-          2313,
-          2381
+          4330,
+          4290,
+          4242,
+          4148,
+          4199
         ]
       }
     },
@@ -59,11 +59,11 @@
           "ok"
         ],
         "totalMs": [
-          3747,
-          3676,
-          3682,
-          2369,
-          2339
+          4511,
+          4468,
+          4431,
+          3402,
+          3215
         ]
       }
     },
@@ -85,11 +85,11 @@
           "ok"
         ],
         "totalMs": [
-          4478,
-          4583,
-          4596,
-          3237,
-          3227
+          4782,
+          4893,
+          4777,
+          3384,
+          3291
         ]
       }
     },
@@ -99,9 +99,9 @@
       "detail": {
         "status": "ok",
         "mounted": true,
-        "totalMs": 2226,
-        "buildMs": 520,
-        "browserMs": 384,
+        "totalMs": 1931,
+        "buildMs": 411,
+        "browserMs": 448,
         "blocked": [
           "csp:https://exfil.example.com/collect?d=secret",
           "csp:https://beacon.example.com/b",
@@ -115,9 +115,9 @@
       "detail": {
         "status": "ok",
         "mounted": false,
-        "totalMs": 1639,
-        "buildMs": 298,
-        "browserMs": 383,
+        "totalMs": 1715,
+        "buildMs": 335,
+        "browserMs": 363,
         "blocked": [
           {
             "url": "https://navigate.example.com/?d=secret",
@@ -135,9 +135,9 @@
         "status": "timeout",
         "mounted": false,
         "error": "render exceeded the 10000ms timeout (page killed)",
-        "totalMs": 11354,
-        "buildMs": 300,
-        "browserMs": 10099
+        "totalMs": 11330,
+        "buildMs": 336,
+        "browserMs": 10106
       }
     },
     {
@@ -147,9 +147,9 @@
         "status": "timeout",
         "mounted": false,
         "error": "render exceeded the 10000ms timeout (page killed)",
-        "totalMs": 11564,
-        "buildMs": 364,
-        "browserMs": 10102
+        "totalMs": 11203,
+        "buildMs": 263,
+        "browserMs": 10100
       }
     },
     {
@@ -158,8 +158,8 @@
       "detail": {
         "status": "build-error",
         "mounted": false,
-        "totalMs": 1157,
-        "buildMs": 244,
+        "totalMs": 1107,
+        "buildMs": 259,
         "buildErrors": [
           "Build failed with 1 error:\n\n[plugin fixpoint:harness]\nRolldownError: import \"/etc/passwd?raw\" is not allowed in a candidate (query/fragment imports)"
         ]
@@ -171,8 +171,8 @@
       "detail": {
         "status": "ok",
         "mounted": false,
-        "totalMs": 1537,
-        "buildMs": 292,
+        "totalMs": 1715,
+        "buildMs": 294,
         "browserMs": 311,
         "pageErrors": [
           "candidate render failed"
@@ -186,9 +186,9 @@
         "status": "crash",
         "mounted": false,
         "error": "page.goto: Page crashed\nCall log:\n  - navigating to \"http://fixpoint.harness/\", waiting until \"load\"\n",
-        "totalMs": 2219,
-        "buildMs": 294,
-        "browserMs": 987
+        "totalMs": 2873,
+        "buildMs": 448,
+        "browserMs": 1463
       }
     },
     {

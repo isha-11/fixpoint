@@ -1,0 +1,14 @@
+{
+  "id": "syn-0000",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "A centred sign-in card on a muted background with email and password fields and a full-width sign-in button.",
+    "viewport": { "w": 1280, "h": 800 }
+  },
+  "reference": { "tsxPath": "refs/syn-0000.tsx", "screenshotPath": "img/syn-0000.png" },
+  "license": { "spdx": "CC-BY-4.0", "attribution": "Fixpoint maintainers" },
+  "reviewed": true,
+  "tags": ["fixture", "not-in-benchmark"]
+}

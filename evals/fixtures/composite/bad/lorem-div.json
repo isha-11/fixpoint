@@ -1,0 +1,18 @@
+{
+  "description": "One unstyled div of filler text: passes the content gate but stays under the reference bar when graded against a dense reference (the pricing page). Against light, sparse references it does not: see composite/limits/.",
+  "reference": "../../visual/refs/pricing.tsx",
+  "expect": {
+    "composite": {
+      "max": 0.9499
+    },
+    "gatedBy": null,
+    "graders": {
+      "tokens": {
+        "applicable": false
+      },
+      "components": {
+        "applicable": false
+      }
+    }
+  }
+}

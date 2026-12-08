@@ -1,6 +1,6 @@
 {
   "name": "@fixpoint/render-harness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Renders an untrusted TSX string with the design system in a pinned, network-less Chromium (Docker) and returns a screenshot, DOM, console log and timings.",
   "license": "MIT",
@@ -8,6 +8,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "fixpoint-source": "./src/index.ts",
       "default": "./dist/index.js"
     }
   },
@@ -25,12 +26,14 @@
     "acceptance": "tsx src/cli/acceptance.ts"
   },
   "dependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@base-ui/react": "1.9.0",
     "@fixpoint/ds-adapter": "workspace:*",
     "@hookform/resolvers": "7.0.10",
     "@shadcn/react": "0.3.1",
     "@tailwindcss/vite": "4.3.5",
     "@vitejs/plugin-react": "6.3.1",
+    "axe-core": "4.14.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",

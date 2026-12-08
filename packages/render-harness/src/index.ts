@@ -23,7 +23,14 @@ export {
   SANDBOX_LIMITS,
 } from "./docker.js";
 export { comparePngs, type PixelDiff } from "./png.js";
-export { CANDIDATE_PACKAGES, type HarnessProfile, profileFor, shadcnProfile } from "./profile.js";
+export {
+  CANDIDATE_PACKAGES,
+  type HarnessProfile,
+  PACKAGE_DIR,
+  PAGE_DIR,
+  profileFor,
+  shadcnProfile,
+} from "./profile.js";
 export { BUILD_TIMEOUT_MS, HARNESS_VERSION, runJob } from "./run-job.js";
 export * from "./types.js";
 

@@ -1,0 +1,17 @@
+{
+  "description": "style values that reference theme variables count as tokenized.",
+  "expect": {
+    "graders": {
+      "tokens": {
+        "score": 1
+      }
+    },
+    "checks": [
+      {
+        "path": "tokens.details.tokenized",
+        "op": ">=",
+        "value": 8
+      }
+    ]
+  }
+}

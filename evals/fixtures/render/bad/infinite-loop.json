@@ -1,0 +1,12 @@
+{
+  "description": "An infinite loop in render becomes a timeout, not a hang.",
+  "expect": {
+    "checks": [
+      {
+        "path": "render.details.status",
+        "op": "==",
+        "value": "timeout"
+      }
+    ]
+  }
+}

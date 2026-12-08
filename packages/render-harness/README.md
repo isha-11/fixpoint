@@ -9,11 +9,13 @@ const r = await render({
   tsx,                              // module that default-exports a React component
   viewport: { w: 1280, h: 800 },    // default
   colorScheme: "light",             // "dark" adds class="dark" to <html>
+  probes: { axe: { tags: ["wcag2a", "wcag2aa"] }, content: true }, // optional probe step
 });
 r.status;          // "ok" | "build-error" | "timeout" | "crash" | "harness-error"
 r.mounted;         // the candidate's tree committed
 r.screenshot;      // PNG Buffer (viewport-sized, deviceScaleFactor 1)
 r.dom;             // serialized DOM after rendering
+r.probes;          // { axe?, content? } when requested and the render was ok
 r.console; r.pageErrors; r.blockedRequests; r.buildErrors; r.timings; r.env;
 ```
 
@@ -34,7 +36,8 @@ The Docker CLI is `$FIXPOINT_DOCKER`, or `docker` if that is unset. The image is
 
 1. **Bundle** (Vite 8 + `@vitejs/plugin-react` + `@tailwindcss/vite`, in memory). The candidate is written to a temp work dir, next to a copy of `page/main.tsx`. Tailwind scans the candidate and the vendored DS sources, and generates CSS on top of the adapter's `globals.css`. Bundling never runs candidate code.
 2. **Render** (Playwright 1.65.2, a fresh headless Chromium per render). The bundle is served from memory at `http://fixpoint.harness/` through Playwright routing. `main.tsx` mounts `<Provider><Candidate/></Provider>` with `flushSync`, so the first render finishes, or fails, before the `load` event. The page's fake timers then advance `observeMs` (3 s) of virtual time, and the harness takes a viewport screenshot.
-3. **Result**: one JSON line on stdout (in Docker), or a returned object (locally).
+3. **Probe step** (optional, `job.probes`): after the screenshot and DOM capture, in the same page, before the browser closes. `axe` runs axe-core 4.14.1 (`@axe-core/playwright`) with the given rule tags, and `content` counts visible text and visible interactive elements (the composite's content gate). Probes have their own 15 s budget (`PROBE_TIMEOUT_MS`), so a slow probe reports `ok: false` instead of turning a good render into a timeout. Probe results are dropped when the render did not finish `ok`.
+4. **Result**: one JSON line on stdout (in Docker), or a returned object (locally).
 
 ## What a candidate may import
 
@@ -51,7 +54,7 @@ The module must default-export a React component.
 | Container | `docker run --network none --read-only --tmpfs /tmp:size=256m --memory 1g --memory-swap 1g --pids-limit 512 --cap-drop ALL --security-opt no-new-privileges --user pwuser` (`src/docker.ts`) | acceptance probes: Node `fetch` fails with `EAI_AGAIN`; `/app` and `/opt` are `EROFS`; uid 1001; `memory.max` = 1 GiB |
 | Page CSP | `default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' data: blob:; …` (`PAGE_CSP`) | `fetch()`, `sendBeacon`, and an external `<img>` are logged as `blockedBy: "csp"` |
 | Router | Every request outside the harness origin is aborted and logged. WebSockets are closed. Chromium also runs with `--host-resolver-rules=MAP * ~NOTFOUND` | top-level navigation is logged as `blockedBy: "route"` |
-| Timeout | The browser phase (where candidate code runs) has a 10 s wall-clock budget. Bundling is capped at 30 s. The host kills the container at budget + 20 s. An in-container backstop exits at budget + 15 s | infinite loops in render and in an effect → `status: "timeout"` in about 11 s |
+| Timeout | The browser phase (where candidate code runs) has a 10 s wall-clock budget. Bundling is capped at 30 s, and the probe step at 15 s. The host kills the container at the sum of these budgets + 20 s. An in-container backstop exits at that sum + 15 s | infinite loops in render and in an effect → `status: "timeout"` in about 11 s |
 | Memory | The cgroup limit (1 GB) | a memory bomb → `status: "crash"` (the page crashes) and the result still comes back |
 | Bundler | Candidate import allowlist (above) | `import x from "/etc/passwd?raw"` → `build-error` |
 
@@ -73,7 +76,7 @@ The module must default-export a React component.
 - **Local mode** (`mode: "local"`) gives no isolation and uses host fonts, so it is not byte-identical to Docker. Never use it for results.
 - **Viewport-only screenshot**: content below the fold is not captured. The DOM is complete.
 - **Text coverage**: the font set covers Latin, Greek, Cyrillic, CJK and emoji. Other scripts (e.g. Arabic, Devanagari) render as fallback boxes.
-- **Network errors in the console**: a blocked request also produces a Chromium `console.error` ("…violates the following Content Security Policy directive…"). The M3 render grader has to decide whether those count against a candidate.
+- **Network errors in the console**: a blocked request also produces a Chromium `console.error` ("…violates the following Content Security Policy directive…"). The render grader (`@fixpoint/graders`) ignores console errors that match a `blockedRequests` entry and reports the attempts separately.
 - **Production React**: the page is bundled in production mode, so React development warnings (missing `key`, etc.) do not appear in `console`.
 - **Design-system wiring**: how DS imports resolve is hardcoded per design system in `src/profile.ts`, because the adapter contract has no field for module resolution. See ROADMAP concerns.
 

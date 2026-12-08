@@ -1,0 +1,12 @@
+{
+  "description": "A variant the DS Button does not define fails against the DS types (cva variant union).",
+  "expect": {
+    "checks": [
+      {
+        "path": "compile.details.errors",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  }
+}

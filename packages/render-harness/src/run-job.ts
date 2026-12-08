@@ -105,9 +105,11 @@ export async function runJob(
       blockedRequests: outcome.blockedRequests,
       ...(outcome.screenshot ? { screenshotPng: outcome.screenshot.toString("base64") } : {}),
       ...(outcome.dom !== undefined ? { dom: outcome.dom } : {}),
+      ...(outcome.probes ? { probes: outcome.probes } : {}),
       timings: {
         ...base.timings,
         browserMs: Math.round(performance.now() - tBrowser),
+        ...(outcome.probeMs !== undefined ? { probeMs: outcome.probeMs } : {}),
         totalMs: elapsed(),
       },
     };

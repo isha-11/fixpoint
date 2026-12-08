@@ -1,0 +1,10 @@
+{
+  "description": "An icon-only button with an aria-label has an accessible name.",
+  "expect": {
+    "graders": {
+      "a11y": {
+        "score": 1
+      }
+    }
+  }
+}

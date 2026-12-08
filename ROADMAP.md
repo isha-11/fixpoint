@@ -55,6 +55,14 @@
   - Tokens and components return not applicable (`applicable: false`, `score: null`) when there is nothing to count. Their weight is dropped and the rest renormalized; `GradeReport.weights` records the effective weights.
   - Content gate: no visible text and no interactive elements → composite 0, `gatedBy: "content"`.
   - E02 adds DreamSim as a candidate metric. E03 adds a do-nothing baseline row.
+- A1 grader and harness decisions (2026-12-07), before M3/M4:
+  - Render grader: CSP `console.error` messages that match a `blockedRequests` entry are ignored; network attempts are reported in `details.networkAttempts`, outside the composite.
+  - axe runs through a probe step in the render job, in the same page, before the browser closes. This changes the render job contract.
+  - `graderVersion` includes `HARNESS_VERSION`: any harness change is a grader change.
+  - The compile grader uses TypeScript 7 `tsc`; ts-morph only parses.
+  - Stabilization steps are added only when a reference drifts in `bench:render-refs` (5 renders each).
+  - Screenshots stay viewport-only; `bench:check-dataset` warns on references taller than their viewport.
+  - The M6 baseline prompt gives "use shadcn/ui" plus component names and import paths (no props), identical for every model. A3 measures what more context adds.
 
 ## Concerns recorded (proceeded with defaults)
 - **pnpm 12 supply-chain policy.**
@@ -72,18 +80,10 @@ Each item is deferred until the point where work can't continue without it. "Dec
 
 | Item | Options | Decide by |
 |---|---|---|
-| CSP console noise in the render grader | A request blocked by CSP also logs a Chromium `console.error` ("…violates the following Content Security Policy directive…"). The render grader rule is "no console.error". (a) count it like any other error · (b) ignore CSP messages that match an entry in `blockedRequests`, and report network attempts as a separate signal · (c) ignore them and don't penalize network attempts | before A1-M3 render grader |
-| How axe reaches the live page | The a11y grader has to run axe inside the sandboxed page, but M2 returns only DOM and screenshot. (a) add a probe step to the job protocol that runs axe before the browser closes · (b) load the serialized DOM in a second sandboxed page and run axe there (loses runtime state). Either one changes the job contract | before A1-M3 a11y grader |
-| Harness version vs `graderVersion` | Changing the image, fonts, Chromium or the determinism settings changes screenshots, and so it changes visual scores. Every result already records `env`. (a) fold the harness version into `graderVersion` · (b) keep it as a separate field and treat a change as a grader change in comparisons | before A1-M3 (GradeReport schema) |
-| TypeScript version for the compile grader | `typescript@7.0.2` (native compiler) is used for build and typecheck. ts-morph 28 bundles its own TS 5.x compiler API, which only parses here. (a) TS 7 `tsc` · (b) TS 5.x through ts-morph · (c) both, with one as the scoring source | before A1-M3 compile grader |
-| Screenshot stabilization gaps | Cross-checked against Argos's stabilization defaults. M2 does not wait for `aria-busy`, pause GIFs or looping SVGs, or hide scrollbars. None of these caused drift in the 3 M2 references. (a) add all three now · (b) add each one when a dataset reference drifts | before A1-M4 `bench:render-refs` |
-| Screenshot extent | Screenshots are viewport-only, so content below the fold is not captured (the DOM is complete). (a) viewport only · (b) full page · (c) both. This affects the visual metric | before A1-M4 `bench:render-refs` (references are frozen there) |
 | CI Node version | CLAUDE.md says Node 22 LTS; the dev machine runs Node 26.13.0 and `engines` is `>=22`. (a) pin 22 LTS in `.nvmrc` · (b) pin the current LTS | before A7 (when CI lands) |
 | Design-system wiring in the adapter contract | The render harness maps shadcn's import aliases by adapter id in `packages/render-harness/src/profile.ts`, because the contract has no module-resolution field. `isTokenValue`'s `raw` is a Tailwind utility value, but Carbon styles through props, SCSS and `--cds-*` variables. Both need a contract change (ADR) | before dataset v0.2 (Carbon) |
 | Eval store | Braintrust vs Langfuse | after A2 |
 | Durable jobs | Inngest vs Trigger.dev | before A7 |
-| Baseline DS context (A1-M6) | what the one-shot prompt tells the model about the design system: (a) "use shadcn/ui" only · (b) + component names and import paths · (c) + full catalog with props. Identical for every model; stated in E03; A3 later measures the effect of adding more | before A1-M6 |
-
 ## ADR index
 | # | Title | Status |
 |---|---|---|

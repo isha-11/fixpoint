@@ -3,7 +3,7 @@
 ## Phases
 | Phase | Component | Design doc | Status |
 |---|---|---|---|
-| 1 | A1 Benchmark: dataset + graders | docs/design/A1.md | in progress (M1, M2 done) |
+| 1 | A1 Benchmark: dataset + graders | docs/design/A1.md | in progress (M1, M2, M3 done) |
 | 2 | A2 Agent loop, providers, runner | docs/design/A2.md | not started |
 | 3 | W1 Site: leaderboard + hub | docs/design/W1.md | not started |
 | 4 | A4 Agent UX | docs/design/A4.md | not started |
@@ -25,6 +25,12 @@
   - container probes: no network, `EROFS`, uid 1001, 1 GiB cap; a memory bomb → `crash`; `/etc/passwd?raw` import → `build-error`
 
   `pnpm build && pnpm typecheck && pnpm test && pnpm lint` green (ds-adapter 122 tests, render-harness 42; 16 more with `FIXPOINT_DOCKER_TESTS=1`).
+- A1-M3 done 2026-12-07 6bee60e: `@fixpoint/graders` (compile, render, a11y, visual, tokens, components + gated composite, ADR 0007), harness 0.2.0 probe step (axe + content in-page), `bench:validate`, `bench:grade`. Acceptance (Docker):
+  - `pnpm bench:validate` → 50/50 fixture expectations, 0 structural problems (`evals/fixtures/validate.report.docker.json`); empty 0 (content gate), lorem-div 0.7745, no-components 1.0
+  - GradeReport parsed by zod in `grade()`, `bench:grade` and `bench:validate`
+  - single `bench:grade` wall time: reference 5.0 s, worst case (infinite loop) 14.2 s < 15 s
+
+  `pnpm build && pnpm typecheck && pnpm test && pnpm lint` green (ds-adapter 122, graders 60, render-harness 45, bench 6; harness 56 with `FIXPOINT_DOCKER_TESTS=1`); `harness:acceptance` 12/12. Milestone review failed first on records (visual not-applicable outside ADR 0007, D14 unrecorded, work uncommitted); fixed in 6bee60e.
 
 ## Decided
 - Names: Fixpoint / FixpointBench / @fixpoint · Design system: shadcn/ui, with Carbon added in dataset v0.2

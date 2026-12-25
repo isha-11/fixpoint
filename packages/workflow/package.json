@@ -1,0 +1,30 @@
+{
+  "name": "@fixpoint/workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixpoint core fixed generate -> render -> grade -> repair workflow loop.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "fixpoint-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fixpoint/ds-adapter": "workspace:*",
+    "@fixpoint/graders": "workspace:*",
+    "@fixpoint/render-harness": "workspace:*",
+    "ai": "^7.1.20",
+    "zod": "4.6.7"
+  }
+}

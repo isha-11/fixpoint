@@ -23,7 +23,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
-evals/results/**/*.partial.jsonl
+evals/results/
 evals/.cache/
 evals/tmp/
 evals/fixtures/validate.report.*.json

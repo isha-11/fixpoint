@@ -23,6 +23,12 @@ evals/
   fixtures/         known-good / known-bad grader test fixtures
 ```
 
+## Results & Key Findings
+
+- **Repair loop vs. 1-shot:** Across free-tier `gemini:gemini-3.5-flash-lite` slices, the 3-step `generate -> render -> grade -> repair` loop improved composite scores by `+0.20` to `+0.29` over 1-shot generation (e.g., `0.550 -> 0.843` on real screens, `0.754 -> 0.954` on synthetic forms).
+- **Fixed workflow vs. autonomous agent (`budget=3`, `ssim-fg-v1`):** The fixed workflow beat the autonomous tool-calling agent (`0.7392` vs. `0.6450` mean composite, 3/4 wins, 31% faster: `155.4s` vs. `226.8s`) because tool turns consume repair budget and lack candidate-screenshot visual feedback.
+- **Visual grader (`ssim-fg-v1`, `v1.1.0`):** Foreground-aware 16×16 tile SSIM + layout IoU closed raw SSIM's sparse-light-page loophole (blank/filler scores dropped from `0.94 -> 0.28`, `50/50` grader fixtures passing).
+
 ## Quick start
 
 Requires Node >= 22, pnpm 12, and Docker (for sandboxed renders).

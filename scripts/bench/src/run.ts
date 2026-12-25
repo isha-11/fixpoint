@@ -24,9 +24,11 @@ import {
   BudgetExceededError,
   createProviderRegistry,
   PaidReferenceDisabledError,
+  type ProviderRegistry,
 } from "@fixpoint/providers";
 import {
   createProviderCaller,
+  type ModelCaller,
   runWorkflow,
   type StoppedReason,
   type WorkflowInput,
@@ -45,7 +47,7 @@ import {
   runPairedBenchmark,
 } from "./paired.js";
 import { loadCase, REPO_ROOT, repoRelative, resolveDatasetDir, userPath } from "./paths.js";
-import { collectRunProvenance } from "./provenance.js";
+import { collectRunProvenance, requireDockerDigest } from "./provenance.js";
 
 const DEFAULT_SPLIT = "dev" as const;
 const DEFAULT_MAX_ITERATIONS = 3;
@@ -87,6 +89,7 @@ export interface BenchRunMeta {
   paidSpendUsd?: number;
   gitCommit?: string;
   gitDirty?: boolean;
+  gitDirtyFiles?: string[];
   dockerImage?: string | null;
   dockerImageDigest?: string | null;
   repeats?: number;
@@ -199,7 +202,7 @@ Options:
   --bootstrap-seed <N>         Seed for the paired case bootstrap (default: 20261225)
   --bootstrap-samples <N>      Paired bootstrap resamples (default: 2000)
   --target-score <0..1>        Early-stop target composite score (default: 0.98)
-  --delay-ms <N>               Pause in milliseconds between cases >= 0 (default: 0)
+  --delay-ms <N>               Pause in milliseconds between cases and repeats >= 0 (default: 0)
   --local                      Use local host Chromium render mode instead of Docker (dev only: results are marked unofficial)
   --no-vision                  Disable image inputs for text-only models
   --out <dir>                  Output directory (default: evals/results/<timestamp>-<model>)
@@ -297,6 +300,19 @@ function parseCaseIds(raw: string): string[] {
     throw new Error(`Invalid --cases "${raw}": provide at least one case ID.`);
   }
   return ids;
+}
+
+/** Caller used by the bench CLI. Temperature comes from parsed `--temperature` / paired defaults. */
+export function createCallerForBenchRun(
+  args: BenchRunArgs,
+  registry: ProviderRegistry,
+): ModelCaller {
+  return createProviderCaller({
+    specs: [args.model],
+    mode: "benchmark",
+    registry,
+    ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
+  });
 }
 
 export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
@@ -696,14 +712,11 @@ async function main(argv: string[]): Promise<void> {
   assertDoesNotExist(join(outDir, "summary.json"));
 
   const renderMode = args.local ? "local" : "docker";
+  const provenance = collectRunProvenance(renderMode);
+  requireDockerDigest(renderMode, provenance.dockerImageDigest);
   const registry = createProviderRegistry();
   const grader = await createGrader({ render: { mode: renderMode } });
-  const caller = createProviderCaller({
-    specs: [args.model],
-    mode: "benchmark",
-    registry,
-    ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
-  });
+  const caller = createCallerForBenchRun(args, registry);
 
   if (args.paired) {
     await runPairedBenchmark({
@@ -722,7 +735,15 @@ async function main(argv: string[]): Promise<void> {
 
   let datasetVersion = datasetDir.split(/[\\/]/).filter(Boolean).pop() ?? "unknown";
   const outcomes: BenchCaseOutcome[] = [];
-  const provenance = collectRunProvenance(renderMode);
+  for (const selected of selectedCases) {
+    for (let repeat = 1; repeat <= args.repeats; repeat++) {
+      const caseOutDir =
+        args.repeats === 1
+          ? join(outDir, "cases", selected.id)
+          : join(outDir, "cases", selected.id, repeatDirName(repeat));
+      assertDoesNotExist(caseOutDir);
+    }
+  }
 
   console.log(
     `Running FixpointBench: model=${args.model} | cases=${selectedCases.length} | split=${args.split} | maxIterations=${args.maxIterations} | strategy=${args.strategy} | render=${renderMode}`,
@@ -745,7 +766,6 @@ async function main(argv: string[]): Promise<void> {
           : join(outDir, "cases", c.id, repeatDirName(repeat));
 
       try {
-        assertDoesNotExist(caseOutDir);
         const loaded = loadCase(datasetDir, c.id);
         datasetVersion = loaded.datasetVersion;
 
@@ -880,10 +900,11 @@ async function main(argv: string[]): Promise<void> {
           `[${i + 1}/${selectedCases.length}${args.repeats > 1 ? ` r${repeat}` : ""}] ${c.id} (${c.category}) | ERROR: ${message} | ${(durationMs / 1000).toFixed(1)}s`,
         );
       }
-    }
 
-    if (args.delayMs > 0 && i < selectedCases.length - 1) {
-      await delay(args.delayMs);
+      const lastSlot = i === selectedCases.length - 1 && repeat === args.repeats;
+      if (args.delayMs > 0 && !lastSlot) {
+        await delay(args.delayMs);
+      }
     }
   }
 
@@ -906,6 +927,7 @@ async function main(argv: string[]): Promise<void> {
     finishedAt: finishedAtDate.toISOString(),
     gitCommit: provenance.gitCommit,
     gitDirty: provenance.gitDirty,
+    gitDirtyFiles: provenance.gitDirtyFiles,
     dockerImage: provenance.dockerImage,
     dockerImageDigest: provenance.dockerImageDigest,
     repeats: args.repeats,

@@ -27,6 +27,7 @@ import {
   type BootstrapInterval,
   DEFAULT_BOOTSTRAP_SAMPLES,
   DEFAULT_BOOTSTRAP_SEED,
+  type ExclusionReasonCount,
   emptyPassSnapshot,
   type GraderChangeReport,
   type PassRates,
@@ -37,7 +38,7 @@ import {
   summarizePassRates,
 } from "./metrics.js";
 import { loadCase, repoRelative } from "./paths.js";
-import { collectRunProvenance, type RunProvenance } from "./provenance.js";
+import { collectRunProvenance, type RunProvenance, requireDockerDigest } from "./provenance.js";
 
 const UNOFFICIAL_WARNING =
   "Warning: --local renders use host fonts and no sandbox; results are marked official=false and are not benchmark results.";
@@ -60,6 +61,9 @@ export interface PairedEvalOptions {
   targetScore: number;
   supportsVision: boolean;
   gradeFn?: PairedGradeFn;
+  onSharedStep?: (step: WorkflowStep) => void | Promise<void>;
+  onRepairStep?: (step: WorkflowStep) => void | Promise<void>;
+  onResampleStep?: (step: WorkflowStep) => void | Promise<void>;
 }
 
 export interface ArmCandidateRecord {
@@ -70,6 +74,7 @@ export interface ArmCandidateRecord {
   usage?: WorkflowTokenUsage;
   durationMs: number;
   pass: PassSnapshot;
+  screenshotPath: string;
 }
 
 export interface ArmResult {
@@ -100,6 +105,8 @@ export interface PairedCaseRepeatResult {
   sharedDraft?: ArmCandidateRecord;
   repair?: ArmResult;
   resample?: ArmResult;
+  /** Tokens spent on this pair, including unfinished calls after a harness/API error. */
+  spentUsage?: WorkflowTokenUsage;
   durationMs: number;
 }
 
@@ -122,11 +129,19 @@ export interface CompositeSecondary {
   meanLast: number;
 }
 
+export interface InfrastructureErrorSummary {
+  count: number;
+  reasons: ExclusionReasonCount[];
+}
+
 export interface PairedSummary {
   meta: PairedRunMeta;
   casesTotal: number;
   repeats: number;
   observations: number;
+  observationsIncluded: number;
+  incomplete: boolean;
+  infrastructureErrors: InfrastructureErrorSummary;
   passRates: Record<PairedArm, ArmPassSummary>;
   composite: Record<
     PairedArm,
@@ -191,6 +206,12 @@ function subtractUsage(a: WorkflowTokenUsage, b: WorkflowTokenUsage): WorkflowTo
   };
 }
 
+function usageFromSteps(steps: readonly { usage?: WorkflowTokenUsage }[]): WorkflowTokenUsage {
+  const total = emptyUsage();
+  for (const step of steps) addUsage(total, step.usage);
+  return total;
+}
+
 export function appFromTags(tags: readonly string[]): string | undefined {
   const tag = tags.find((t) => t.startsWith("app:"));
   return tag ? tag.slice("app:".length) : undefined;
@@ -211,6 +232,40 @@ function writeNewFile(path: string, data: string | Buffer): void {
   writeFileSync(path, data);
 }
 
+export function pairedCaseRepeatDir(outDir: string, caseId: string, repeat: number): string {
+  return join(outDir, "cases", caseId, repeatDirName(repeat));
+}
+
+/** Stop before any model call if this run would reuse an existing output. */
+export function assertPairedOutputsAvailable(
+  outDir: string,
+  caseIds: readonly string[],
+  repeats: number,
+): void {
+  assertDoesNotExist(join(outDir, "summary.json"));
+  for (const caseId of caseIds) {
+    for (let repeat = 1; repeat <= repeats; repeat++) {
+      assertDoesNotExist(pairedCaseRepeatDir(outDir, caseId, repeat));
+    }
+  }
+}
+
+export function candidateScreenshotPath(
+  caseOutDir: string,
+  arm: "shared" | PairedArm,
+  iteration: number,
+): string {
+  return repoRelative(join(caseOutDir, arm, `iter-${iteration}.png`));
+}
+
+export function retargetStepScreenshot(step: WorkflowStep, screenshotPath: string): WorkflowStep {
+  const path = step.screenshot ? screenshotPath : "";
+  return {
+    ...step,
+    report: { ...step.report, screenshotPath: path },
+  };
+}
+
 function candidateRecord(step: WorkflowStep): ArmCandidateRecord {
   return {
     iteration: step.iteration,
@@ -220,6 +275,34 @@ function candidateRecord(step: WorkflowStep): ArmCandidateRecord {
     ...(step.usage ? { usage: step.usage } : {}),
     durationMs: step.durationMs,
     pass: passSnapshot(step.report),
+    screenshotPath: step.report.screenshotPath,
+  };
+}
+
+function armFromSteps(
+  arm: PairedArm,
+  temperature: number,
+  steps: readonly WorkflowStep[],
+  best: WorkflowStep,
+  stoppedReason: string,
+  usage: WorkflowTokenUsage,
+): ArmResult {
+  const last = steps[steps.length - 1];
+  const initial = steps[0];
+  return {
+    arm,
+    temperature,
+    iterationsUsed: steps.length,
+    stoppedReason,
+    bestIteration: best.iteration,
+    usage,
+    initial: passSnapshot(initial?.report),
+    best: passSnapshot(best.report),
+    last: passSnapshot(last?.report),
+    initialComposite: initial?.report.composite ?? 0,
+    bestComposite: best.report.composite,
+    lastComposite: last?.report.composite ?? 0,
+    steps: steps.map(candidateRecord),
   };
 }
 
@@ -228,23 +311,14 @@ function armFromWorkflow(
   temperature: number,
   result: Awaited<ReturnType<typeof runWorkflow>>,
 ): ArmResult {
-  const last = result.steps[result.steps.length - 1];
-  const initial = result.steps[0];
-  return {
+  return armFromSteps(
     arm,
     temperature,
-    iterationsUsed: result.steps.length,
-    stoppedReason: result.stoppedReason,
-    bestIteration: result.best.iteration,
-    usage: result.totalUsage,
-    initial: passSnapshot(initial?.report),
-    best: passSnapshot(result.best.report),
-    last: passSnapshot(last?.report),
-    initialComposite: initial?.report.composite ?? 0,
-    bestComposite: result.best.report.composite,
-    lastComposite: last?.report.composite ?? 0,
-    steps: result.steps.map(candidateRecord),
-  };
+    result.steps,
+    result.best,
+    result.stoppedReason,
+    result.totalUsage,
+  );
 }
 
 function workflowOpts(
@@ -253,6 +327,7 @@ function workflowOpts(
     maxIterations?: number;
     strategy?: WorkflowOptions["strategy"];
     seedStep?: WorkflowOptions["seedStep"];
+    onStep?: WorkflowOptions["onStep"];
   },
 ): WorkflowOptions {
   return {
@@ -264,6 +339,7 @@ function workflowOpts(
     temperature: opts.temperature,
     ...(extra.strategy ? { strategy: extra.strategy } : {}),
     ...(extra.seedStep ? { seedStep: extra.seedStep } : {}),
+    ...(extra.onStep ? { onStep: extra.onStep } : {}),
     ...(opts.gradeFn ? { gradeFn: opts.gradeFn } : {}),
   };
 }
@@ -271,41 +347,79 @@ function workflowOpts(
 export async function evaluatePairedCase(
   input: WorkflowInput,
   opts: PairedEvalOptions,
-): Promise<{ shared: WorkflowStep; repair: ArmResult; resample: ArmResult }> {
+): Promise<{
+  shared: WorkflowStep;
+  repair: ArmResult;
+  resample: ArmResult;
+  repairSteps: WorkflowStep[];
+  resampleSteps: WorkflowStep[];
+}> {
   const first = await runWorkflow(
     input,
-    workflowOpts(opts, { maxIterations: 1, strategy: "repair" }),
+    workflowOpts(opts, {
+      maxIterations: 1,
+      strategy: "repair",
+      ...(opts.onSharedStep ? { onStep: opts.onSharedStep } : {}),
+    }),
   );
   const shared = first.best;
   const repair = await runWorkflow(
     input,
-    workflowOpts(opts, { strategy: "repair", seedStep: shared }),
+    workflowOpts(opts, {
+      strategy: "repair",
+      seedStep: shared,
+      ...(opts.onRepairStep ? { onStep: opts.onRepairStep } : {}),
+    }),
   );
   const resample = await runWorkflow(
     input,
-    workflowOpts(opts, { strategy: "resample", seedStep: shared }),
+    workflowOpts(opts, {
+      strategy: "resample",
+      seedStep: shared,
+      ...(opts.onResampleStep ? { onStep: opts.onResampleStep } : {}),
+    }),
   );
   return {
     shared,
     repair: armFromWorkflow("repair", opts.temperature, repair),
     resample: armFromWorkflow("resample", opts.temperature, resample),
+    repairSteps: repair.steps,
+    resampleSteps: resample.steps,
   };
 }
 
-function saveArmArtifacts(dir: string, arm: ArmResult): void {
+function saveCandidateFiles(dir: string, step: WorkflowStep): void {
   mkdirSync(dir, { recursive: true });
+  const tsxPath = join(dir, `iter-${step.iteration}.tsx`);
+  if (!existsSync(tsxPath)) {
+    writeNewFile(tsxPath, step.tsx);
+  }
+  const reportPath = join(dir, `iter-${step.iteration}.report.json`);
+  if (!existsSync(reportPath)) {
+    writeNewFile(reportPath, `${JSON.stringify(step.report, null, 2)}\n`);
+  }
+  if (step.screenshot) {
+    const pngPath = join(dir, `iter-${step.iteration}.png`);
+    if (!existsSync(pngPath)) {
+      writeNewFile(pngPath, step.screenshot);
+    }
+  }
+}
+
+function saveArmArtifacts(dir: string, arm: ArmResult, steps: readonly WorkflowStep[]): void {
+  mkdirSync(dir, { recursive: true });
+  for (const step of steps) {
+    saveCandidateFiles(dir, step);
+  }
   writeNewFile(
     join(dir, "best.tsx"),
     arm.steps.find((s) => s.iteration === arm.bestIteration)?.tsx ?? "",
   );
-  for (const step of arm.steps) {
-    writeNewFile(join(dir, `iter-${step.iteration}.tsx`), step.tsx);
-    writeNewFile(
-      join(dir, `iter-${step.iteration}.report.json`),
-      `${JSON.stringify(step.report, null, 2)}\n`,
-    );
-  }
   writeNewFile(join(dir, "trace.json"), `${JSON.stringify(arm, null, 2)}\n`);
+}
+
+function completedRows(rows: readonly PairedCaseRepeatResult[]): PairedCaseRepeatResult[] {
+  return rows.filter((row) => row.status === "ok");
 }
 
 function snapshotsFor(
@@ -313,10 +427,7 @@ function snapshotsFor(
   arm: PairedArm,
   which: "initial" | "best" | "last",
 ): PassSnapshot[] {
-  return rows.map((row) => {
-    if (row.status !== "ok") return emptyPassSnapshot();
-    return row[arm]?.[which] ?? emptyPassSnapshot();
-  });
+  return completedRows(rows).map((row) => row[arm]?.[which] ?? emptyPassSnapshot());
 }
 
 function sourceBlock(rows: readonly PairedCaseRepeatResult[], arm: PairedArm): SourcePassBlock {
@@ -331,7 +442,7 @@ function meanComposite(
   rows: readonly PairedCaseRepeatResult[],
   arm: PairedArm,
 ): CompositeSecondary {
-  const ok = rows.filter((r) => r.status === "ok" && r[arm]);
+  const ok = completedRows(rows).filter((r) => r[arm]);
   if (ok.length === 0) return { meanInitial: 0, meanBest: 0, meanLast: 0 };
   return {
     meanInitial: ok.reduce((s, r) => s + (r[arm]?.initialComposite ?? 0), 0) / ok.length,
@@ -345,13 +456,13 @@ function bootstrapCases(
   which: "initial" | "best" | "last",
 ): BootstrapCase[] {
   const byCase = new Map<string, BootstrapCase>();
-  for (const row of rows) {
+  for (const row of completedRows(rows)) {
     const current = byCase.get(row.caseId) ?? { caseId: row.caseId, repeats: [] };
     const repeats = [
       ...current.repeats,
       {
-        repairPrimary: row.status === "ok" ? (row.repair?.[which].primary ?? false) : false,
-        resamplePrimary: row.status === "ok" ? (row.resample?.[which].primary ?? false) : false,
+        repairPrimary: row.repair?.[which].primary ?? false,
+        resamplePrimary: row.resample?.[which].primary ?? false,
       },
     ];
     byCase.set(row.caseId, { caseId: row.caseId, repeats });
@@ -360,7 +471,7 @@ function bootstrapCases(
 }
 
 function graderRows(rows: readonly PairedCaseRepeatResult[], arm: PairedArm) {
-  return rows.map((row) => {
+  return completedRows(rows).map((row) => {
     const result = row[arm];
     const initialStep = result?.steps[0];
     const bestStep = result?.steps.find((s) => s.iteration === result.bestIteration);
@@ -371,13 +482,48 @@ function graderRows(rows: readonly PairedCaseRepeatResult[], arm: PairedArm) {
   });
 }
 
+function infrastructureErrors(rows: readonly PairedCaseRepeatResult[]): InfrastructureErrorSummary {
+  const counts = new Map<string, number>();
+  let count = 0;
+  for (const row of rows) {
+    if (row.status !== "error") continue;
+    count++;
+    const reason = row.error ?? "unknown";
+    counts.set(reason, (counts.get(reason) ?? 0) + 1);
+  }
+  return {
+    count,
+    reasons: [...counts.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([reason, n]) => ({ reason, count: n })),
+  };
+}
+
+/** Tokens actually spent on a pair, without double-counting a shared first draft. */
+export function pairSpentUsage(row: PairedCaseRepeatResult): WorkflowTokenUsage {
+  const shared = row.sharedDraft?.usage;
+  if (row.repair && row.resample) {
+    const total = emptyUsage();
+    addUsage(total, row.repair.usage);
+    addUsage(total, subtractUsage(row.resample.usage, shared ?? emptyUsage()));
+    return total;
+  }
+  if (row.spentUsage) return { ...row.spentUsage };
+  if (row.repair) return { ...row.repair.usage };
+  if (row.resample) return { ...row.resample.usage };
+  if (shared) return { ...shared };
+  return emptyUsage();
+}
+
 export function summarizePairedRun(
   meta: PairedRunMeta,
   rows: readonly PairedCaseRepeatResult[],
 ): PairedSummary {
-  const synthetic = rows.filter((r) => r.source === "synthetic");
-  const real = rows.filter((r) => r.source === "real");
+  const included = completedRows(rows);
+  const synthetic = included.filter((r) => r.source === "synthetic");
+  const real = included.filter((r) => r.source === "real");
   const apps = [...new Set(real.map((r) => r.app ?? "unknown"))].sort();
+  const errors = infrastructureErrors(rows);
 
   const passRates = {} as Record<PairedArm, ArmPassSummary>;
   const composite = {} as PairedSummary["composite"];
@@ -393,49 +539,51 @@ export function summarizePairedRun(
       };
     }
     passRates[arm] = {
-      overall: sourceBlock(rows, arm),
+      overall: sourceBlock(included, arm),
       synthetic: sourceBlock(synthetic, arm),
       real: sourceBlock(real, arm),
       realByApp,
     };
     composite[arm] = {
-      overall: meanComposite(rows, arm),
+      overall: meanComposite(included, arm),
       synthetic: meanComposite(synthetic, arm),
       real: meanComposite(real, arm),
     };
-    graderChanges[arm] = summarizeGraderChanges(graderRows(rows, arm));
+    graderChanges[arm] = summarizeGraderChanges(graderRows(included, arm));
   }
 
   const sharedFirstDraft = emptyUsage();
   const repairArm = emptyUsage();
   const resampleArm = emptyUsage();
+  const runTotal = emptyUsage();
   for (const row of rows) {
     addUsage(sharedFirstDraft, row.sharedDraft?.usage);
     addUsage(repairArm, row.repair?.usage);
     addUsage(resampleArm, row.resample?.usage);
+    addUsage(runTotal, pairSpentUsage(row));
   }
-  const runTotal = emptyUsage();
-  addUsage(runTotal, repairArm);
-  addUsage(runTotal, subtractUsage(resampleArm, sharedFirstDraft));
 
   return {
     meta,
     casesTotal: new Set(rows.map((r) => r.caseId)).size,
     repeats: meta.repeats,
     observations: rows.length,
+    observationsIncluded: included.length,
+    incomplete: errors.count > 0,
+    infrastructureErrors: errors,
     passRates,
     composite,
     graderChanges,
     primaryDelta: {
-      best: pairedCaseBootstrap(bootstrapCases(rows, "best"), {
+      best: pairedCaseBootstrap(bootstrapCases(included, "best"), {
         seed: meta.bootstrapSeed,
         samples: meta.bootstrapSamples,
       }),
-      iteration1: pairedCaseBootstrap(bootstrapCases(rows, "initial"), {
+      iteration1: pairedCaseBootstrap(bootstrapCases(included, "initial"), {
         seed: meta.bootstrapSeed,
         samples: meta.bootstrapSamples,
       }),
-      last: pairedCaseBootstrap(bootstrapCases(rows, "last"), {
+      last: pairedCaseBootstrap(bootstrapCases(included, "last"), {
         seed: meta.bootstrapSeed,
         samples: meta.bootstrapSamples,
       }),
@@ -462,6 +610,14 @@ function printPassBlock(label: string, block: SourcePassBlock): void {
 export function printPairedSummary(summary: PairedSummary): void {
   console.log("");
   console.log("=== Paired repair vs resample ===");
+  if (summary.incomplete) {
+    console.error(
+      `INCOMPLETE: ${summary.infrastructureErrors.count} case/repeat pair(s) stopped by infrastructure errors and were excluded from pass rates, the bootstrap, composite means, and per-grader changes.`,
+    );
+    for (const reason of summary.infrastructureErrors.reasons) {
+      console.error(`  ${reason.reason}: ${reason.count}`);
+    }
+  }
   console.log(
     `Temperature: ${summary.meta.temperature} (repair=${summary.meta.repairTemperature}, resample=${summary.meta.resampleTemperature}) | repeats=${summary.meta.repeats}`,
   );
@@ -495,6 +651,18 @@ export function printPairedSummary(summary: PairedSummary): void {
   );
 }
 
+function partialArm(
+  arm: PairedArm,
+  temperature: number,
+  steps: readonly WorkflowStep[],
+): ArmResult | undefined {
+  if (steps.length === 0) return undefined;
+  const best = steps.reduce((current, step) =>
+    step.report.composite > current.report.composite ? step : current,
+  );
+  return armFromSteps(arm, temperature, steps, best, "error", usageFromSteps(steps));
+}
+
 export interface RunPairedBenchmarkParams {
   args: BenchRunArgs;
   selectedCases: readonly BenchmarkCase[];
@@ -506,13 +674,21 @@ export interface RunPairedBenchmarkParams {
   registry: ProviderRegistry;
   startedAt: Date;
   gradeFn?: PairedGradeFn;
+  provenance?: RunProvenance;
 }
 
 export async function runPairedBenchmark(params: RunPairedBenchmarkParams): Promise<PairedSummary> {
   const { args, selectedCases, datasetDir, outDir, renderMode, grader, caller, registry } = params;
   const temperature = args.temperature ?? DEFAULT_PAIRED_TEMPERATURE;
   const repeats = args.repeats;
-  const provenance = collectRunProvenance(renderMode);
+  const provenance = params.provenance ?? collectRunProvenance(renderMode);
+  requireDockerDigest(renderMode, provenance.dockerImageDigest);
+  assertPairedOutputsAvailable(
+    outDir,
+    selectedCases.map((c) => c.id),
+    repeats,
+  );
+
   const rows: PairedCaseRepeatResult[] = [];
   let datasetVersion = datasetDir.split(/[\\/]/).filter(Boolean).pop() ?? "unknown";
 
@@ -527,13 +703,45 @@ export async function runPairedBenchmark(params: RunPairedBenchmarkParams): Prom
   }
   console.log(`Output: ${repoRelative(outDir)}`);
 
+  const totalSlots = selectedCases.length * repeats;
+  let slot = 0;
+
   for (let i = 0; i < selectedCases.length; i++) {
     const c = selectedCases[i] as BenchmarkCase;
     for (let repeat = 1; repeat <= repeats; repeat++) {
+      slot++;
       const tCase = performance.now();
-      const caseOutDir = join(outDir, "cases", c.id, repeatDirName(repeat));
+      const caseOutDir = pairedCaseRepeatDir(outDir, c.id, repeat);
+      const spentUsage = emptyUsage();
+      const trackingCaller: ModelCaller = async (call) => {
+        const output = await caller(call);
+        addUsage(spentUsage, output.usage);
+        return output;
+      };
+      let sharedStep: WorkflowStep | undefined;
+      const repairSteps: WorkflowStep[] = [];
+      const resampleSteps: WorkflowStep[] = [];
+
+      const persistShared = async (step: WorkflowStep) => {
+        const retargeted = retargetStepScreenshot(
+          step,
+          candidateScreenshotPath(caseOutDir, "shared", step.iteration),
+        );
+        sharedStep = retargeted;
+        mkdirSync(caseOutDir, { recursive: true });
+        saveCandidateFiles(join(caseOutDir, "shared"), retargeted);
+      };
+      const persistArm = (arm: PairedArm, bucket: WorkflowStep[]) => async (step: WorkflowStep) => {
+        const retargeted = retargetStepScreenshot(
+          step,
+          candidateScreenshotPath(caseOutDir, arm, step.iteration),
+        );
+        bucket.push(retargeted);
+        mkdirSync(caseOutDir, { recursive: true });
+        saveCandidateFiles(join(caseOutDir, arm), retargeted);
+      };
+
       try {
-        assertDoesNotExist(caseOutDir);
         const loaded = loadCase(datasetDir, c.id);
         datasetVersion = loaded.datasetVersion;
         const input: WorkflowInput = {
@@ -543,32 +751,65 @@ export async function runPairedBenchmark(params: RunPairedBenchmarkParams): Prom
           colorScheme: loaded.colorScheme,
           ...(loaded.case.input.description ? { description: loaded.case.input.description } : {}),
           ...(loaded.referencePng ? { screenshot: loaded.referencePng } : {}),
-          screenshotPath: repoRelative(join(caseOutDir, "shared", "iter-1.png")),
+          screenshotPath: candidateScreenshotPath(caseOutDir, "shared", 1),
         };
 
         const evaluated = await evaluatePairedCase(input, {
           grader,
-          caller,
+          caller: trackingCaller,
           temperature,
           maxIterations: args.maxIterations,
           targetScore: args.targetScore,
           supportsVision: args.supportsVision,
           ...(params.gradeFn ? { gradeFn: params.gradeFn } : {}),
+          onSharedStep: persistShared,
+          onRepairStep: persistArm("repair", repairSteps),
+          onResampleStep: persistArm("resample", resampleSteps),
         });
 
-        mkdirSync(caseOutDir, { recursive: true });
-        const sharedRecord = candidateRecord(evaluated.shared);
-        mkdirSync(join(caseOutDir, "shared"), { recursive: true });
-        writeNewFile(join(caseOutDir, "shared", "iter-1.tsx"), evaluated.shared.tsx);
-        writeNewFile(
-          join(caseOutDir, "shared", "iter-1.report.json"),
-          `${JSON.stringify(evaluated.shared.report, null, 2)}\n`,
+        const shared = retargetStepScreenshot(
+          evaluated.shared,
+          candidateScreenshotPath(caseOutDir, "shared", 1),
         );
-        if (evaluated.shared.screenshot) {
-          writeNewFile(join(caseOutDir, "shared", "iter-1.png"), evaluated.shared.screenshot);
-        }
-        saveArmArtifacts(join(caseOutDir, "repair"), evaluated.repair);
-        saveArmArtifacts(join(caseOutDir, "resample"), evaluated.resample);
+        const repairStepsFinal = evaluated.repairSteps.map((step) =>
+          retargetStepScreenshot(
+            step,
+            candidateScreenshotPath(caseOutDir, "repair", step.iteration),
+          ),
+        );
+        const resampleStepsFinal = evaluated.resampleSteps.map((step) =>
+          retargetStepScreenshot(
+            step,
+            candidateScreenshotPath(caseOutDir, "resample", step.iteration),
+          ),
+        );
+        const repairBest =
+          repairStepsFinal.find((s) => s.iteration === evaluated.repair.bestIteration) ??
+          (repairStepsFinal[0] as WorkflowStep);
+        const resampleBest =
+          resampleStepsFinal.find((s) => s.iteration === evaluated.resample.bestIteration) ??
+          (resampleStepsFinal[0] as WorkflowStep);
+        const repair = armFromSteps(
+          "repair",
+          temperature,
+          repairStepsFinal,
+          repairBest,
+          evaluated.repair.stoppedReason,
+          evaluated.repair.usage,
+        );
+        const resample = armFromSteps(
+          "resample",
+          temperature,
+          resampleStepsFinal,
+          resampleBest,
+          evaluated.resample.stoppedReason,
+          evaluated.resample.usage,
+        );
+
+        mkdirSync(caseOutDir, { recursive: true });
+        saveCandidateFiles(join(caseOutDir, "shared"), shared);
+        saveArmArtifacts(join(caseOutDir, "repair"), repair, repairStepsFinal);
+        saveArmArtifacts(join(caseOutDir, "resample"), resample, resampleStepsFinal);
 
         const app = appFromTags(c.tags);
         const row: PairedCaseRepeatResult = {
@@ -579,22 +820,28 @@ export async function runPairedBenchmark(params: RunPairedBenchmarkParams): Prom
           split: c.split,
           ...(app ? { app } : {}),
           status: "ok",
-          sharedDraft: sharedRecord,
-          repair: evaluated.repair,
-          resample: evaluated.resample,
+          sharedDraft: candidateRecord(shared),
+          repair,
+          resample,
+          spentUsage: { ...spentUsage },
           durationMs: Math.round(performance.now() - tCase),
         };
         rows.push(row);
         console.log(
-          `[${i + 1}/${selectedCases.length} r${repeat}] ${c.id} | repair primary=${evaluated.repair.best.primary} iters=${evaluated.repair.iterationsUsed} | resample primary=${evaluated.resample.best.primary} iters=${evaluated.resample.iterationsUsed}`,
+          `[${i + 1}/${selectedCases.length} r${repeat}] ${c.id} | repair primary=${repair.best.primary} iters=${repair.iterationsUsed} | resample primary=${resample.best.primary} iters=${resample.iterationsUsed}`,
         );
       } catch (err) {
-        if (err instanceof BudgetExceededError || err instanceof PaidReferenceDisabledError) {
-          throw err;
-        }
         const durationMs = Math.round(performance.now() - tCase);
         const message = err instanceof Error ? err.message : String(err);
         const app = appFromTags(c.tags);
+        mkdirSync(caseOutDir, { recursive: true });
+        if (sharedStep) {
+          saveCandidateFiles(join(caseOutDir, "shared"), sharedStep);
+        }
+        for (const step of repairSteps) saveCandidateFiles(join(caseOutDir, "repair"), step);
+        for (const step of resampleSteps) saveCandidateFiles(join(caseOutDir, "resample"), step);
+        const repair = partialArm("repair", temperature, repairSteps);
+        const resample = partialArm("resample", temperature, resampleSteps);
         rows.push({
           caseId: c.id,
           repeat,
@@ -604,14 +851,21 @@ export async function runPairedBenchmark(params: RunPairedBenchmarkParams): Prom
           ...(app ? { app } : {}),
           status: "error",
           error: message,
+          ...(sharedStep ? { sharedDraft: candidateRecord(sharedStep) } : {}),
+          ...(repair ? { repair } : {}),
+          ...(resample ? { resample } : {}),
+          spentUsage: { ...spentUsage },
           durationMs,
         });
         console.error(`[${i + 1}/${selectedCases.length} r${repeat}] ${c.id} | ERROR: ${message}`);
+        if (err instanceof BudgetExceededError || err instanceof PaidReferenceDisabledError) {
+          throw err;
+        }
       }
-    }
 
-    if (args.delayMs > 0 && i < selectedCases.length - 1) {
-      await delay(args.delayMs);
+      if (args.delayMs > 0 && slot < totalSlots) {
+        await delay(args.delayMs);
+      }
     }
   }
 

@@ -84,12 +84,14 @@ export function graderPass(
 export function passSnapshot(report: GradeReport | undefined): PassSnapshot {
   const compiles = graderPass(report, "compile");
   const renders = graderPass(report, "render");
-  const a11yClean = graderPass(report, "a11y");
+  // A page that did not render cannot be a11y-clean, even if the a11y grader recorded a pass.
+  const a11yClean = renders && graderPass(report, "a11y");
   return {
     compiles,
     renders,
     a11yClean,
-    primary: compiles && renders && a11yClean,
+    // Empty pages compile, render, and can be a11y-clean, but the content gate still closes.
+    primary: compiles && renders && a11yClean && report?.gatedBy === undefined,
   };
 }
 

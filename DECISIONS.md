@@ -21,6 +21,6 @@ Load-bearing choices and gotchas carried forward so we don't re-litigate or re-d
 
 ## Known gotchas
 
-- **SSIM is weak on sparse/light pages.** Empty or plain-filler outputs can score >0.92 SSIM against sparse light references. Evaluate a stronger perceptual metric (e.g., DreamSim) before relying heavily on visual scores.
+- **Sparse/light page visual grading (`ssim-fg-v1`).** Raw global SSIM was weak on sparse/light pages (empty or plain-filler outputs could score >0.92 against sparse light references). In `GRADERS_VERSION 1.1.0`, the visual grader was upgraded to `ssim-fg-v1`, combining global SSIM (0.30) with foreground-aware 16×16 tile SSIM (0.50) and foreground layout IoU (0.20) to close the sparse-light-page loophole deterministically on CPU.
 - **shadcn neutral contrast.** `text-muted-foreground` on `bg-muted` fails WCAG AA color-contrast in axe.
 - **Dataset v0.1.0 status.** Contains 100 synthetic cases (verified 0 pixel drift over 5 Docker renders, composite 1.0) and 20 real cases (MIT-licensed open-source app screenshots). Not yet frozen — run `pnpm bench:freeze` to generate `manifest.json` and the stratified 80/40 dev/heldout split.

@@ -1,0 +1,24 @@
+{
+  "description": "Formerly a known SSIM limitation (composite/limits/). Plain filler text graded against a light DS screen (login card on bg-muted). With ssim-fg-v1 (GRADERS_VERSION 1.1.0), visual fails firmly and composite stays well below the 0.95 bar.",
+  "reference": "../good/login-card.tsx",
+  "expect": {
+    "composite": {
+      "max": 0.85
+    },
+    "gatedBy": null,
+    "graders": {
+      "visual": {
+        "pass": false,
+        "score": {
+          "max": 0.6
+        }
+      },
+      "tokens": {
+        "applicable": false
+      },
+      "components": {
+        "applicable": false
+      }
+    }
+  }
+}

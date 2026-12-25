@@ -1,0 +1,29 @@
+{
+  "name": "@fixpoint/providers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixpoint LLM provider layer built on the Vercel AI SDK with free/local defaults, paid-reference gating, budget tracking, and benchmark/app execution policies.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "fixpoint-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "ai": "^7.1.20",
+    "zod": "4.6.7"
+  }
+}

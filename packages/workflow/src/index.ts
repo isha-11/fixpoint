@@ -7,4 +7,5 @@ export {
   buildRepairMessages,
   buildSystemPrompt,
 } from "./prompt.js";
+export { createProviderCaller, type ProviderCallerOptions } from "./provider-caller.js";
 export * from "./types.js";

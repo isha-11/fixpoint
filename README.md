@@ -12,6 +12,8 @@ packages/
   ds-adapter/       shadcn/ui registry snapshot, DTCG tokens, CSS/theme adapter
   render-harness/   TSX bundler + Playwright/Docker sandbox renderer
   graders/          compile, render, a11y, components, tokens, visual, composite
+  providers/        provider registry, fallback policy, paid-reference budget cap
+  workflow/         fixed generate -> render -> grade -> repair loop + CLI
 scripts/
   bench/            CLI: grade, validate, freeze
 evals/
@@ -40,6 +42,7 @@ pnpm harness:acceptance                                  # verify sandbox isolat
 pnpm bench:validate --local                              # run grader fixtures (omit --local for Docker)
 pnpm bench:grade --case syn-0001 --file candidate.tsx    # grade one candidate TSX file
 pnpm bench:freeze                                        # create dev/heldout split + sha256 manifest
+pnpm workflow:run --model gemini:gemini-2.5-flash --description "Login card" --out ./out  # run the generate-grade-repair loop
 ```
 
 See [DECISIONS.md](./DECISIONS.md) for architecture constraints, grader contracts, and known gotchas.

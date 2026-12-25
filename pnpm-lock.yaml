@@ -377,6 +377,9 @@ importers:
       '@fixpoint/graders':
         specifier: workspace:*
         version: link:../graders
+      '@fixpoint/providers':
+        specifier: workspace:*
+        version: link:../providers
       '@fixpoint/render-harness':
         specifier: workspace:*
         version: link:../render-harness

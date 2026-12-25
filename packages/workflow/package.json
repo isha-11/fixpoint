@@ -23,6 +23,7 @@
   "dependencies": {
     "@fixpoint/ds-adapter": "workspace:*",
     "@fixpoint/graders": "workspace:*",
+    "@fixpoint/providers": "workspace:*",
     "@fixpoint/render-harness": "workspace:*",
     "ai": "^7.1.20",
     "zod": "4.6.7"

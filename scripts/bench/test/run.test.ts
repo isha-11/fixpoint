@@ -37,6 +37,10 @@ describe("parseBenchRunArgs", () => {
       delayMs: 0,
       local: false,
       supportsVision: true,
+      paired: false,
+      repeats: 1,
+      bootstrapSeed: 20261225,
+      bootstrapSamples: 2000,
     });
   });
 
@@ -58,6 +62,28 @@ describe("parseBenchRunArgs", () => {
     expect(() =>
       parseBenchRunArgs(["--model", "gemini:gemini-2.5-flash", "--temperature", "3"]),
     ).toThrow(/Invalid --temperature/i);
+  });
+
+  it("defaults paired temperature to 0.8 and parses --repeats", () => {
+    const args = parseBenchRunArgs([
+      "--model",
+      "gemini:gemini-2.5-flash",
+      "--paired",
+      "--repeats",
+      "3",
+    ]);
+    expect(args.paired).toBe(true);
+    expect(args.repeats).toBe(3);
+    expect(args.temperature).toBe(0.8);
+
+    const custom = parseBenchRunArgs([
+      "--model",
+      "gemini:gemini-2.5-flash",
+      "--paired",
+      "--temperature",
+      "0.4",
+    ]);
+    expect(custom.temperature).toBe(0.4);
   });
 
   it("parses all flags", () => {
@@ -106,6 +132,10 @@ describe("parseBenchRunArgs", () => {
       delayMs: 4000,
       local: true,
       supportsVision: false,
+      paired: false,
+      repeats: 1,
+      bootstrapSeed: 20261225,
+      bootstrapSamples: 2000,
       out: "evals/results/custom",
     });
   });
@@ -421,6 +451,58 @@ describe("summarizeRun", () => {
     expect(summary.graderDeltas.a11y?.count).toBe(2);
     expect(summary.graderDeltas.a11y?.meanDelta).toBeCloseTo(0.5, 6);
     expect(summary.graderDeltas.tokens?.meanDelta).toBeCloseTo(0.05, 6);
+  });
+
+  it("excludes failed drafts from per-grader changes and records why", () => {
+    const base = {
+      category: "form" as const,
+      source: "synthetic" as const,
+      split: "dev" as const,
+      status: "ok" as const,
+      delta: 0,
+      bestIteration: 2,
+      iterations: 3,
+      stoppedReason: "max_iterations" as const,
+      usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0 },
+      durationMs: 0,
+    };
+    const summary = summarizeRun(meta, [
+      {
+        ...base,
+        caseId: "syn-0001",
+        initialComposite: 0,
+        bestComposite: 0.8,
+        initialGraders: { visual: 0, a11y: 0, tokens: 0, components: 0 },
+        bestGraders: { visual: 0.4, a11y: 1, tokens: 1, components: 1 },
+        initialCompiled: false,
+        initialRendered: false,
+        bestCompiled: true,
+        bestRendered: true,
+      },
+      {
+        ...base,
+        caseId: "syn-0002",
+        initialComposite: 0.6,
+        bestComposite: 0.8,
+        initialGraders: { visual: 0.3, a11y: 0.3, tokens: 1, components: 1 },
+        bestGraders: { visual: 0.31, a11y: 1, tokens: 1, components: 1 },
+        initialCompiled: true,
+        initialRendered: true,
+        bestCompiled: true,
+        bestRendered: true,
+      },
+    ]);
+    expect(summary.graderDeltas.visual).toEqual({
+      count: 1,
+      meanInitial: 0.3,
+      meanBest: 0.31,
+      meanDelta: expect.closeTo(0.01, 6),
+    });
+    expect(summary.graderDeltaExclusions).toEqual({
+      included: 1,
+      excluded: 1,
+      excludedByReason: [{ reason: "initial_compile_failed+initial_render_failed", count: 1 }],
+    });
   });
 
   it("omits last-iteration mean and grader deltas for legacy outcomes", () => {

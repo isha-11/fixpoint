@@ -1,4 +1,4 @@
-import type { GradeReport, Grader } from "@fixpoint/graders";
+import type { GradeInput, GradeReport, Grader } from "@fixpoint/graders";
 import type { Viewport } from "@fixpoint/render-harness";
 import type { LanguageModel, ModelMessage } from "ai";
 
@@ -90,6 +90,18 @@ export interface WorkflowOptions {
   temperature?: number;
   /** Maximum output tokens passed to `createAiSdkCaller`. */
   maxOutputTokens?: number;
+  /**
+   * Reuse a previously generated and graded first draft as iteration 1. The loop does not
+   * call the model for iteration 1 and does not re-grade this step.
+   */
+  seedStep?: WorkflowStep;
+  /**
+   * Override candidate grading. Tests inject a fake grader; production uses `grade()`.
+   */
+  gradeFn?: (
+    grader: Grader,
+    input: GradeInput,
+  ) => Promise<{ report: GradeReport; screenshot?: Buffer }>;
   /** Optional hook invoked after each iteration finishes grading. */
   onStep?: (step: WorkflowStep) => void | Promise<void>;
 }

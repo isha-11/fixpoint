@@ -183,6 +183,94 @@ describe("runWorkflow", () => {
     expect(result.stoppedReason).toBe("max_iterations");
   });
 
+  it("reuses a seeded first draft without generating iteration 1 again", async () => {
+    const calls: GenerateCallInput[] = [];
+    const caller: ModelCaller = async (call) => {
+      calls.push(call);
+      return { text: CLEAN_TSX, usage: { inputTokens: 2, outputTokens: 1, totalTokens: 3 } };
+    };
+    const seedReport = {
+      caseId: "seed",
+      datasetVersion: "workflow",
+      graderVersion: "test",
+      results: [
+        {
+          grader: "compile" as const,
+          applicable: true,
+          pass: true,
+          score: 1,
+          details: {},
+          durationMs: 1,
+        },
+        {
+          grader: "render" as const,
+          applicable: true,
+          pass: true,
+          score: 1,
+          details: {},
+          durationMs: 1,
+        },
+        {
+          grader: "a11y" as const,
+          applicable: true,
+          pass: true,
+          score: 1,
+          details: {},
+          durationMs: 1,
+        },
+        {
+          grader: "visual" as const,
+          applicable: true,
+          pass: false,
+          score: 0.2,
+          details: {},
+          durationMs: 1,
+        },
+        {
+          grader: "tokens" as const,
+          applicable: true,
+          pass: true,
+          score: 1,
+          details: {},
+          durationMs: 1,
+        },
+        {
+          grader: "components" as const,
+          applicable: true,
+          pass: true,
+          score: 1,
+          details: {},
+          durationMs: 1,
+        },
+      ],
+      composite: 0.5,
+      screenshotPath: "",
+      weights: { visual: 0.35, a11y: 0.25, tokens: 0.2, components: 0.2 },
+    };
+    const result = await runWorkflow(
+      { description: "A welcome card with a Continue button.", viewport: VIEWPORT },
+      {
+        grader,
+        caller,
+        maxIterations: 2,
+        targetScore: 0.99,
+        seedStep: {
+          iteration: 1,
+          phase: "generate",
+          rawResponse: FLAWED_TSX,
+          tsx: "SEEDED_FIRST_DRAFT",
+          report: seedReport,
+          usage: { inputTokens: 9, outputTokens: 4, totalTokens: 13 },
+          durationMs: 1,
+        },
+        gradeFn: async () => ({ report: { ...seedReport, composite: 0.6 } }),
+      },
+    );
+    expect(calls).toHaveLength(1);
+    expect(result.steps[0]?.tsx).toBe("SEEDED_FIRST_DRAFT");
+    expect(result.totalUsage.totalTokens).toBe(16);
+  });
+
   it("resample strategy regenerates from scratch without grader feedback", async () => {
     const calls: GenerateCallInput[] = [];
     const caller: ModelCaller = async (call) => {

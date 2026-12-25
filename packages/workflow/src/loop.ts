@@ -55,6 +55,26 @@ export function createAiSdkCaller(
   };
 }
 
+function addUsage(total: WorkflowTokenUsage, usage: WorkflowTokenUsage | undefined): void {
+  if (!usage) return;
+  total.inputTokens += usage.inputTokens;
+  total.outputTokens += usage.outputTokens;
+  total.totalTokens += usage.totalTokens;
+}
+
+function cloneStep(step: WorkflowStep, iteration: number): WorkflowStep {
+  return {
+    iteration,
+    phase: step.phase,
+    rawResponse: step.rawResponse,
+    tsx: step.tsx,
+    report: step.report,
+    durationMs: step.durationMs,
+    ...(step.screenshot ? { screenshot: step.screenshot } : {}),
+    ...(step.usage ? { usage: step.usage } : {}),
+  };
+}
+
 function isBetterStep(candidate: WorkflowStep, currentBest: WorkflowStep): boolean {
   if (candidate.report.composite > currentBest.report.composite) return true;
   if (
@@ -112,6 +132,7 @@ export async function runWorkflow(
       ...(opts.maxOutputTokens !== undefined ? { maxOutputTokens: opts.maxOutputTokens } : {}),
     });
 
+  const gradeCandidate = opts.gradeFn ?? grade;
   const tStart = performance.now();
   const system = await buildSystemPrompt(opts.grader.adapter);
 
@@ -124,66 +145,79 @@ export async function runWorkflow(
     totalTokens: 0,
   };
 
-  for (let iteration = 1; iteration <= maxIterations; iteration++) {
-    const tStep = performance.now();
-    const phase = iteration === 1 || strategy === "resample" ? "generate" : "repair";
-    const previous = steps[steps.length - 1];
-
-    const messages =
-      phase === "generate" || !previous
-        ? buildGenerateMessages(input, { supportsVision })
-        : buildRepairMessages({
-            input,
-            previousTsx: previous.tsx,
-            report: previous.report,
-            ...(previous.screenshot ? { candidateScreenshot: previous.screenshot } : {}),
-            iteration,
-            supportsVision,
-            sendCandidateScreenshot,
-          });
-
-    const response = await caller({ system, messages });
-    const tsx = extractTsx(response.text);
-
-    const graded = await grade(opts.grader, {
-      caseId,
-      datasetVersion,
-      tsx,
-      viewport: input.viewport,
-      ...(input.colorScheme ? { colorScheme: input.colorScheme } : {}),
-      ...(input.screenshot ? { referencePng: input.screenshot } : {}),
-      screenshotPath,
-    });
-
-    if (response.usage) {
-      totalUsage.inputTokens += response.usage.inputTokens;
-      totalUsage.outputTokens += response.usage.outputTokens;
-      totalUsage.totalTokens += response.usage.totalTokens;
-    }
-
-    const step: WorkflowStep = {
-      iteration,
-      phase,
-      rawResponse: response.text,
-      tsx,
-      report: graded.report,
-      ...(graded.screenshot ? { screenshot: graded.screenshot } : {}),
-      ...(response.usage ? { usage: response.usage } : {}),
-      durationMs: Math.round(performance.now() - tStep),
-    };
-
-    steps.push(step);
-    if (!best || isBetterStep(step, best)) {
-      best = step;
-    }
-
+  let startIteration = 1;
+  if (opts.seedStep) {
+    const seeded = cloneStep(opts.seedStep, 1);
+    steps.push(seeded);
+    best = seeded;
+    addUsage(totalUsage, seeded.usage);
     if (opts.onStep) {
-      await opts.onStep(step);
+      await opts.onStep(seeded);
     }
-
-    if (!step.report.gatedBy && step.report.composite >= targetScore) {
+    if (!seeded.report.gatedBy && seeded.report.composite >= targetScore) {
       stoppedReason = "target_reached";
-      break;
+    }
+    startIteration = 2;
+  }
+
+  if (stoppedReason !== "target_reached") {
+    for (let iteration = startIteration; iteration <= maxIterations; iteration++) {
+      const tStep = performance.now();
+      const phase = iteration === 1 || strategy === "resample" ? "generate" : "repair";
+      const previous = steps[steps.length - 1];
+
+      const messages =
+        phase === "generate" || !previous
+          ? buildGenerateMessages(input, { supportsVision })
+          : buildRepairMessages({
+              input,
+              previousTsx: previous.tsx,
+              report: previous.report,
+              ...(previous.screenshot ? { candidateScreenshot: previous.screenshot } : {}),
+              iteration,
+              supportsVision,
+              sendCandidateScreenshot,
+            });
+
+      const response = await caller({ system, messages });
+      const tsx = extractTsx(response.text);
+
+      const graded = await gradeCandidate(opts.grader, {
+        caseId,
+        datasetVersion,
+        tsx,
+        viewport: input.viewport,
+        ...(input.colorScheme ? { colorScheme: input.colorScheme } : {}),
+        ...(input.screenshot ? { referencePng: input.screenshot } : {}),
+        screenshotPath,
+      });
+
+      addUsage(totalUsage, response.usage);
+
+      const step: WorkflowStep = {
+        iteration,
+        phase,
+        rawResponse: response.text,
+        tsx,
+        report: graded.report,
+        ...(graded.screenshot ? { screenshot: graded.screenshot } : {}),
+        ...(response.usage ? { usage: response.usage } : {}),
+        durationMs: Math.round(performance.now() - tStep),
+      };
+
+      steps.push(step);
+      if (!best || isBetterStep(step, best)) {
+        best = step;
+      }
+
+      if (opts.onStep) {
+        await opts.onStep(step);
+      }
+
+      if (!step.report.gatedBy && step.report.composite >= targetScore) {
+        stoppedReason = "target_reached";
+        break;
+      }
     }
   }
 

@@ -33,8 +33,19 @@ import {
   type WorkflowStrategy,
   type WorkflowTokenUsage,
 } from "@fixpoint/workflow";
+import type { BenchRunArgs, BenchSource, BenchSplit } from "./bench-types.js";
 import { CATEGORIES, type Category, loadCases, loadSmokeDevIds } from "./dataset.js";
+import { compiledAndRendered, exclusionReason, graderPass } from "./metrics.js";
+import {
+  assertDoesNotExist,
+  DEFAULT_BOOTSTRAP_SAMPLES,
+  DEFAULT_BOOTSTRAP_SEED,
+  DEFAULT_PAIRED_TEMPERATURE,
+  repeatDirName,
+  runPairedBenchmark,
+} from "./paired.js";
 import { loadCase, REPO_ROOT, repoRelative, resolveDatasetDir, userPath } from "./paths.js";
+import { collectRunProvenance } from "./provenance.js";
 
 const DEFAULT_SPLIT = "dev" as const;
 const DEFAULT_MAX_ITERATIONS = 3;
@@ -45,29 +56,7 @@ const DEFAULT_DELAY_MS = 0;
 export const UNOFFICIAL_WARNING =
   "Warning: --local renders use host fonts and no sandbox; results are marked official=false and are not benchmark results.";
 
-export type BenchSplit = "dev" | "heldout" | "all";
-export type BenchSource = "synthetic" | "real";
-
-export interface BenchRunArgs {
-  help: boolean;
-  model: string;
-  dataset?: string;
-  split: BenchSplit;
-  final: boolean;
-  category?: Category;
-  source?: BenchSource;
-  caseIds?: string[];
-  smoke: boolean;
-  limit?: number;
-  maxIterations: number;
-  strategy: WorkflowStrategy;
-  temperature?: number;
-  targetScore: number;
-  delayMs: number;
-  local: boolean;
-  supportsVision: boolean;
-  out?: string;
-}
+export type { BenchRunArgs, BenchSource, BenchSplit } from "./bench-types.js";
 
 export interface SelectCasesOptions {
   split: BenchSplit;
@@ -96,6 +85,11 @@ export interface BenchRunMeta {
   startedAt: string;
   finishedAt: string;
   paidSpendUsd?: number;
+  gitCommit?: string;
+  gitDirty?: boolean;
+  dockerImage?: string | null;
+  dockerImageDigest?: string | null;
+  repeats?: number;
 }
 
 export type GraderScores = Partial<Record<WeightedGrader, number | null>>;
@@ -106,6 +100,12 @@ export interface GraderDelta {
   meanInitial: number;
   meanBest: number;
   meanDelta: number;
+}
+
+export interface GraderDeltaExclusion {
+  included: number;
+  excluded: number;
+  excludedByReason: { reason: string; count: number }[];
 }
 
 export interface BenchCaseSuccess {
@@ -126,8 +126,13 @@ export interface BenchCaseSuccess {
   bestGatedBy?: string;
   initialGraders?: GraderScores;
   bestGraders?: GraderScores;
+  initialCompiled?: boolean;
+  initialRendered?: boolean;
+  bestCompiled?: boolean;
+  bestRendered?: boolean;
   usage: WorkflowTokenUsage;
   durationMs: number;
+  repeat?: number;
 }
 
 export interface BenchCaseError {
@@ -138,6 +143,7 @@ export interface BenchCaseError {
   status: "error";
   error: string;
   durationMs: number;
+  repeat?: number;
 }
 
 export type BenchCaseOutcome = BenchCaseSuccess | BenchCaseError;
@@ -165,6 +171,8 @@ export interface BenchRunSummary {
   targetReachedCount: number;
   /** Initial-vs-best change per weighted grader, so composite gains can be attributed. */
   graderDeltas: Partial<Record<WeightedGrader, GraderDelta>>;
+  /** Failed drafts are excluded from per-grader changes; this records how many and why. */
+  graderDeltaExclusions?: GraderDeltaExclusion;
   byCategory: Partial<Record<Category, CategorySummary>>;
   totalUsage: WorkflowTokenUsage;
   totalDurationMs: number;
@@ -185,7 +193,11 @@ Options:
   --limit <N>                  Positive integer cap on number of cases to run
   --max-iterations <N>         Maximum iterations >= 1 (default: 3)
   --strategy <repair|resample> repair = grader feedback loop; resample = no-feedback best-of-N control (default: repair)
-  --temperature <0..2>         Sampling temperature (default: 0; use > 0 with --strategy resample)
+  --temperature <0..2>         Sampling temperature (default: 0; paired mode defaults to 0.8 for both arms)
+  --paired                     Run repair and resample from one shared first draft
+  --repeats <N>                Independent repeats per case (default: 1); each repeat is stored separately
+  --bootstrap-seed <N>         Seed for the paired case bootstrap (default: 20261225)
+  --bootstrap-samples <N>      Paired bootstrap resamples (default: 2000)
   --target-score <0..1>        Early-stop target composite score (default: 0.98)
   --delay-ms <N>               Pause in milliseconds between cases >= 0 (default: 0)
   --local                      Use local host Chromium render mode instead of Docker (dev only: results are marked unofficial)
@@ -305,6 +317,10 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
       "max-iterations": { type: "string", default: String(DEFAULT_MAX_ITERATIONS) },
       strategy: { type: "string", default: DEFAULT_STRATEGY },
       temperature: { type: "string" },
+      paired: { type: "boolean", default: false },
+      repeats: { type: "string", default: "1" },
+      "bootstrap-seed": { type: "string", default: String(DEFAULT_BOOTSTRAP_SEED) },
+      "bootstrap-samples": { type: "string", default: String(DEFAULT_BOOTSTRAP_SAMPLES) },
       "target-score": { type: "string", default: String(DEFAULT_TARGET_SCORE) },
       "delay-ms": { type: "string", default: String(DEFAULT_DELAY_MS) },
       local: { type: "boolean", default: false },
@@ -327,6 +343,10 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
       delayMs: DEFAULT_DELAY_MS,
       local: false,
       supportsVision: true,
+      paired: false,
+      repeats: 1,
+      bootstrapSeed: DEFAULT_BOOTSTRAP_SEED,
+      bootstrapSamples: DEFAULT_BOOTSTRAP_SAMPLES,
     };
   }
 
@@ -345,8 +365,16 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
   const limit = values.limit !== undefined ? parsePositiveInt("--limit", values.limit) : undefined;
   const maxIterations = parsePositiveInt("--max-iterations", values["max-iterations"]);
   const strategy = parseStrategy(values.strategy);
+  const paired = values.paired;
+  const repeats = parsePositiveInt("--repeats", values.repeats);
+  const bootstrapSeed = parseNonNegativeInt("--bootstrap-seed", values["bootstrap-seed"]);
+  const bootstrapSamples = parsePositiveInt("--bootstrap-samples", values["bootstrap-samples"]);
   const temperature =
-    values.temperature !== undefined ? parseTemperature(values.temperature) : undefined;
+    values.temperature !== undefined
+      ? parseTemperature(values.temperature)
+      : paired
+        ? DEFAULT_PAIRED_TEMPERATURE
+        : undefined;
   const targetScore = parseTargetScore(values["target-score"]);
   const delayMs = parseNonNegativeInt("--delay-ms", values["delay-ms"]);
   const dataset = values.dataset?.trim();
@@ -370,6 +398,10 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
     delayMs,
     local: values.local,
     supportsVision: !values["no-vision"],
+    paired,
+    repeats,
+    bootstrapSeed,
+    bootstrapSamples,
     ...(out ? { out } : {}),
   };
 }
@@ -446,11 +478,49 @@ export function summarizeRun(
   const improvedCount = succeeded.filter((r) => r.bestComposite > r.initialComposite).length;
 
   const graderDeltas: Partial<Record<WeightedGrader, GraderDelta>> = {};
+  const excludedByReason = new Map<string, number>();
+  let graderIncluded = 0;
+  let graderExcluded = 0;
+  const eligibilityKnown = succeeded.some(
+    (r) => r.initialCompiled !== undefined || r.bestCompiled !== undefined,
+  );
+  for (const r of succeeded) {
+    if (eligibilityKnown) {
+      const reason = exclusionReason(
+        {
+          compiled: r.initialCompiled === true,
+          rendered: r.initialRendered === true,
+        },
+        {
+          compiled: r.bestCompiled === true,
+          rendered: r.bestRendered === true,
+        },
+      );
+      if (reason) {
+        graderExcluded++;
+        excludedByReason.set(reason, (excludedByReason.get(reason) ?? 0) + 1);
+        continue;
+      }
+    }
+    graderIncluded++;
+  }
   for (const id of WEIGHTED_GRADERS) {
     let count = 0;
     let sumInitial = 0;
     let sumBest = 0;
     for (const r of succeeded) {
+      if (eligibilityKnown) {
+        const eligible =
+          compiledAndRendered({
+            compiled: r.initialCompiled === true,
+            rendered: r.initialRendered === true,
+          }) &&
+          compiledAndRendered({
+            compiled: r.bestCompiled === true,
+            rendered: r.bestRendered === true,
+          });
+        if (!eligible) continue;
+      }
       const initial = r.initialGraders?.[id];
       const best = r.bestGraders?.[id];
       if (typeof initial !== "number" || typeof best !== "number") continue;
@@ -466,6 +536,15 @@ export function summarizeRun(
       meanDelta: (sumBest - sumInitial) / count,
     };
   }
+  const graderDeltaExclusions: GraderDeltaExclusion | undefined = eligibilityKnown
+    ? {
+        included: graderIncluded,
+        excluded: graderExcluded,
+        excludedByReason: [...excludedByReason.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([reason, count]) => ({ reason, count })),
+      }
+    : undefined;
   const targetReachedCount = succeeded.filter((r) => r.stoppedReason === "target_reached").length;
 
   const totalUsage: WorkflowTokenUsage = {
@@ -522,6 +601,7 @@ export function summarizeRun(
     improvedCount,
     targetReachedCount,
     graderDeltas,
+    ...(graderDeltaExclusions ? { graderDeltaExclusions } : {}),
     byCategory,
     totalUsage,
     totalDurationMs,
@@ -613,6 +693,7 @@ async function main(argv: string[]): Promise<void> {
         `${formatTimestamp(startedAtDate)}-${sanitizeModelSpec(args.model)}`,
       );
   mkdirSync(outDir, { recursive: true });
+  assertDoesNotExist(join(outDir, "summary.json"));
 
   const renderMode = args.local ? "local" : "docker";
   const registry = createProviderRegistry();
@@ -624,8 +705,24 @@ async function main(argv: string[]): Promise<void> {
     ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
   });
 
+  if (args.paired) {
+    await runPairedBenchmark({
+      args,
+      selectedCases,
+      datasetDir,
+      outDir,
+      renderMode,
+      grader,
+      caller,
+      registry,
+      startedAt: startedAtDate,
+    });
+    return;
+  }
+
   let datasetVersion = datasetDir.split(/[\\/]/).filter(Boolean).pop() ?? "unknown";
   const outcomes: BenchCaseOutcome[] = [];
+  const provenance = collectRunProvenance(renderMode);
 
   console.log(
     `Running FixpointBench: model=${args.model} | cases=${selectedCases.length} | split=${args.split} | maxIterations=${args.maxIterations} | strategy=${args.strategy} | render=${renderMode}`,
@@ -640,121 +737,149 @@ async function main(argv: string[]): Promise<void> {
 
   for (let i = 0; i < selectedCases.length; i++) {
     const c = selectedCases[i] as BenchmarkCase;
-    const tCase = performance.now();
-    const caseOutDir = join(outDir, "cases", c.id);
+    for (let repeat = 1; repeat <= args.repeats; repeat++) {
+      const tCase = performance.now();
+      const caseOutDir =
+        args.repeats === 1
+          ? join(outDir, "cases", c.id)
+          : join(outDir, "cases", c.id, repeatDirName(repeat));
 
-    try {
-      const loaded = loadCase(datasetDir, c.id);
-      datasetVersion = loaded.datasetVersion;
+      try {
+        assertDoesNotExist(caseOutDir);
+        const loaded = loadCase(datasetDir, c.id);
+        datasetVersion = loaded.datasetVersion;
 
-      const input: WorkflowInput = {
-        caseId: loaded.case.id,
-        datasetVersion: loaded.datasetVersion,
-        viewport: loaded.case.input.viewport,
-        colorScheme: loaded.colorScheme,
-        ...(loaded.case.input.description ? { description: loaded.case.input.description } : {}),
-        ...(loaded.referencePng ? { screenshot: loaded.referencePng } : {}),
-        screenshotPath: repoRelative(join(caseOutDir, "best.png")),
-      };
-
-      const result = await runWorkflow(input, {
-        grader,
-        caller,
-        maxIterations: args.maxIterations,
-        strategy: args.strategy,
-        targetScore: args.targetScore,
-        supportsVision: args.supportsVision,
-      });
-
-      mkdirSync(caseOutDir, { recursive: true });
-      writeFileSync(join(caseOutDir, "best.tsx"), result.best.tsx, "utf8");
-      if (result.best.screenshot) {
-        writeFileSync(join(caseOutDir, "best.png"), result.best.screenshot);
-      }
-
-      const traceSteps = result.steps.map((step) => {
-        let screenshotFile: string | undefined;
-        if (step.screenshot) {
-          screenshotFile = `iter-${step.iteration}.png`;
-          writeFileSync(join(caseOutDir, screenshotFile), step.screenshot);
-        }
-        return {
-          iteration: step.iteration,
-          phase: step.phase,
-          tsx: step.tsx,
-          report: step.report,
-          ...(step.usage ? { usage: step.usage } : {}),
-          durationMs: step.durationMs,
-          ...(screenshotFile ? { screenshotFile } : {}),
+        const input: WorkflowInput = {
+          caseId: loaded.case.id,
+          datasetVersion: loaded.datasetVersion,
+          viewport: loaded.case.input.viewport,
+          colorScheme: loaded.colorScheme,
+          ...(loaded.case.input.description ? { description: loaded.case.input.description } : {}),
+          ...(loaded.referencePng ? { screenshot: loaded.referencePng } : {}),
+          screenshotPath: repoRelative(join(caseOutDir, "best.png")),
         };
-      });
 
-      const trace = {
-        caseId: c.id,
-        datasetVersion: loaded.datasetVersion,
-        model: args.model,
-        category: c.category,
-        source: c.source,
-        split: c.split,
-        viewport: loaded.case.input.viewport,
-        colorScheme: loaded.colorScheme,
-        stoppedReason: result.stoppedReason,
-        bestIteration: result.best.iteration,
-        totalUsage: result.totalUsage,
-        totalDurationMs: result.totalDurationMs,
-        steps: traceSteps,
-      };
-      writeFileSync(join(caseOutDir, "trace.json"), `${JSON.stringify(trace, null, 2)}\n`, "utf8");
+        const result = await runWorkflow(input, {
+          grader,
+          caller,
+          maxIterations: args.maxIterations,
+          strategy: args.strategy,
+          targetScore: args.targetScore,
+          supportsVision: args.supportsVision,
+          ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
+        });
 
-      const initialStep = result.steps[0];
-      const lastStep = result.steps[result.steps.length - 1];
-      const initialComposite = initialStep?.report.composite ?? 0;
-      const bestComposite = result.best.report.composite;
-      const delta = bestComposite - initialComposite;
+        mkdirSync(caseOutDir, { recursive: true });
+        writeFileSync(join(caseOutDir, "best.tsx"), result.best.tsx, "utf8");
+        if (result.best.screenshot) {
+          writeFileSync(join(caseOutDir, "best.png"), result.best.screenshot);
+        }
 
-      const outcome: BenchCaseSuccess = {
-        caseId: c.id,
-        category: c.category,
-        source: c.source,
-        split: c.split,
-        status: "ok",
-        initialComposite,
-        bestComposite,
-        ...(lastStep ? { lastComposite: lastStep.report.composite } : {}),
-        delta,
-        bestIteration: result.best.iteration,
-        iterations: result.steps.length,
-        stoppedReason: result.stoppedReason,
-        ...(initialStep?.report.gatedBy ? { initialGatedBy: initialStep.report.gatedBy } : {}),
-        ...(result.best.report.gatedBy ? { bestGatedBy: result.best.report.gatedBy } : {}),
-        ...(initialStep ? { initialGraders: graderScores(initialStep.report) } : {}),
-        bestGraders: graderScores(result.best.report),
-        usage: result.totalUsage,
-        durationMs: result.totalDurationMs,
-      };
-      outcomes.push(outcome);
+        const traceSteps = result.steps.map((step) => {
+          let screenshotFile: string | undefined;
+          if (step.screenshot) {
+            screenshotFile = `iter-${step.iteration}.png`;
+            writeFileSync(join(caseOutDir, screenshotFile), step.screenshot);
+          }
+          writeFileSync(join(caseOutDir, `iter-${step.iteration}.tsx`), step.tsx, "utf8");
+          writeFileSync(
+            join(caseOutDir, `iter-${step.iteration}.report.json`),
+            `${JSON.stringify(step.report, null, 2)}\n`,
+            "utf8",
+          );
+          return {
+            iteration: step.iteration,
+            phase: step.phase,
+            tsx: step.tsx,
+            report: step.report,
+            ...(step.usage ? { usage: step.usage } : {}),
+            durationMs: step.durationMs,
+            ...(screenshotFile ? { screenshotFile } : {}),
+          };
+        });
 
-      console.log(
-        `[${i + 1}/${selectedCases.length}] ${c.id} (${c.category}) | iter1=${initialComposite.toFixed(3)} -> best=${bestComposite.toFixed(3)} (${formatDelta(delta)}) | iters=${result.steps.length} | ${(result.totalDurationMs / 1000).toFixed(1)}s`,
-      );
-    } catch (err) {
-      if (err instanceof BudgetExceededError || err instanceof PaidReferenceDisabledError) {
-        throw err;
+        const trace = {
+          caseId: c.id,
+          datasetVersion: loaded.datasetVersion,
+          model: args.model,
+          category: c.category,
+          source: c.source,
+          split: c.split,
+          repeat,
+          viewport: loaded.case.input.viewport,
+          colorScheme: loaded.colorScheme,
+          stoppedReason: result.stoppedReason,
+          bestIteration: result.best.iteration,
+          totalUsage: result.totalUsage,
+          totalDurationMs: result.totalDurationMs,
+          steps: traceSteps,
+        };
+        writeFileSync(
+          join(caseOutDir, "trace.json"),
+          `${JSON.stringify(trace, null, 2)}\n`,
+          "utf8",
+        );
+
+        const initialStep = result.steps[0];
+        const lastStep = result.steps[result.steps.length - 1];
+        const initialComposite = initialStep?.report.composite ?? 0;
+        const bestComposite = result.best.report.composite;
+        const delta = bestComposite - initialComposite;
+
+        const outcome: BenchCaseSuccess = {
+          caseId: c.id,
+          category: c.category,
+          source: c.source,
+          split: c.split,
+          status: "ok",
+          initialComposite,
+          bestComposite,
+          ...(lastStep ? { lastComposite: lastStep.report.composite } : {}),
+          delta,
+          bestIteration: result.best.iteration,
+          iterations: result.steps.length,
+          stoppedReason: result.stoppedReason,
+          ...(initialStep?.report.gatedBy ? { initialGatedBy: initialStep.report.gatedBy } : {}),
+          ...(result.best.report.gatedBy ? { bestGatedBy: result.best.report.gatedBy } : {}),
+          ...(initialStep ? { initialGraders: graderScores(initialStep.report) } : {}),
+          bestGraders: graderScores(result.best.report),
+          ...(initialStep
+            ? {
+                initialCompiled: graderPass(initialStep.report, "compile"),
+                initialRendered: graderPass(initialStep.report, "render"),
+              }
+            : {}),
+          bestCompiled: graderPass(result.best.report, "compile"),
+          bestRendered: graderPass(result.best.report, "render"),
+          usage: result.totalUsage,
+          durationMs: result.totalDurationMs,
+          ...(args.repeats > 1 ? { repeat } : {}),
+        };
+        outcomes.push(outcome);
+
+        console.log(
+          `[${i + 1}/${selectedCases.length}${args.repeats > 1 ? ` r${repeat}` : ""}] ${c.id} (${c.category}) | iter1=${initialComposite.toFixed(3)} -> best=${bestComposite.toFixed(3)} (${formatDelta(delta)}) | iters=${result.steps.length} | ${(result.totalDurationMs / 1000).toFixed(1)}s`,
+        );
+      } catch (err) {
+        if (err instanceof BudgetExceededError || err instanceof PaidReferenceDisabledError) {
+          throw err;
+        }
+        const durationMs = Math.round(performance.now() - tCase);
+        const message = err instanceof Error ? err.message : String(err);
+        outcomes.push({
+          caseId: c.id,
+          category: c.category,
+          source: c.source,
+          split: c.split,
+          status: "error",
+          error: message,
+          durationMs,
+          ...(args.repeats > 1 ? { repeat } : {}),
+        });
+        console.error(
+          `[${i + 1}/${selectedCases.length}${args.repeats > 1 ? ` r${repeat}` : ""}] ${c.id} (${c.category}) | ERROR: ${message} | ${(durationMs / 1000).toFixed(1)}s`,
+        );
       }
-      const durationMs = Math.round(performance.now() - tCase);
-      const message = err instanceof Error ? err.message : String(err);
-      outcomes.push({
-        caseId: c.id,
-        category: c.category,
-        source: c.source,
-        split: c.split,
-        status: "error",
-        error: message,
-        durationMs,
-      });
-      console.error(
-        `[${i + 1}/${selectedCases.length}] ${c.id} (${c.category}) | ERROR: ${message} | ${(durationMs / 1000).toFixed(1)}s`,
-      );
     }
 
     if (args.delayMs > 0 && i < selectedCases.length - 1) {
@@ -779,6 +904,11 @@ async function main(argv: string[]): Promise<void> {
     delayMs: args.delayMs,
     startedAt: startedAtDate.toISOString(),
     finishedAt: finishedAtDate.toISOString(),
+    gitCommit: provenance.gitCommit,
+    gitDirty: provenance.gitDirty,
+    dockerImage: provenance.dockerImage,
+    dockerImageDigest: provenance.dockerImageDigest,
+    repeats: args.repeats,
     ...(registry.budgetTracker.spentUsd > 0
       ? { paidSpendUsd: registry.budgetTracker.spentUsd }
       : {}),
@@ -808,6 +938,14 @@ async function main(argv: string[]): Promise<void> {
     ];
   });
   console.log(`Per-grader change (iter 1 -> best): ${graderChanges.join(" | ")}`);
+  if (summary.graderDeltaExclusions) {
+    const reasons = summary.graderDeltaExclusions.excludedByReason
+      .map((e) => `${e.reason}=${e.count}`)
+      .join(", ");
+    console.log(
+      `Per-grader exclusions: included=${summary.graderDeltaExclusions.included} excluded=${summary.graderDeltaExclusions.excluded}${reasons ? ` (${reasons})` : ""}`,
+    );
+  }
   console.log(
     `Improved: ${summary.improvedCount}/${summary.casesSucceeded} | Target reached: ${summary.targetReachedCount}/${summary.casesSucceeded}`,
   );

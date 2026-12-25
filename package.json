@@ -22,6 +22,7 @@
     "bench:validate": "tsx --conditions=fixpoint-source scripts/bench/src/validate.ts",
     "bench:freeze": "tsx --conditions=fixpoint-source scripts/bench/src/freeze.ts",
     "bench:run": "tsx --conditions=fixpoint-source scripts/bench/src/run.ts",
+    "bench:compare": "tsx --conditions=fixpoint-source scripts/bench/src/compare.ts",
     "workflow:run": "tsx --conditions=fixpoint-source packages/workflow/src/cli.ts",
     "web:sync": "pnpm --filter @fixpoint/web run sync",
     "web:dev": "pnpm --filter @fixpoint/web run dev",

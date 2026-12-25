@@ -5,7 +5,7 @@ Load-bearing choices and gotchas carried forward so we don't re-litigate or re-d
 ## Architecture
 
 - **Deterministic graders first.** Primary graders (`compile`, `render`, `a11y`, `components`, `tokens`, `visual`) are deterministic and tested against known-good/known-bad fixtures. Any LLM judge must be calibrated against human labels and is never the sole gate.
-- **Workflow before agent.** Build a fixed `generate → render → grade → repair` loop first. Only adopt an autonomous agentic loop if it beats the fixed workflow on the same call budget.
+- **Workflow before agent.** Build a fixed `generate → render → grade → repair` loop first. Only adopt an autonomous agentic loop if it beats the fixed workflow on the same call budget. Tested on `gemini:gemini-3.5-flash-lite` with `budget=3` (`pnpm bench:compare`, `ssim-fg-v1`): the fixed workflow beat the autonomous tool-calling agent (`0.7392` vs. `0.6450` mean composite, `3-1` record, `155.4s` vs. `226.8s`), so the fixed loop remains the default.
 - **Free/local models by default.** Product and benchmark run on free tiers and local models. Paid frontier reference models are opt-in behind `PAID_REFERENCE=1` with a budget cap. Benchmarks pin exact model IDs (no fallback chains); fallback chains are app-mode only.
 - **Sandboxed execution.** Generated TSX is untrusted and renders in Docker (`--network none`, read-only FS, 1 GiB RAM, 10 s browser timeout, non-root, CSP `connect-src 'none'`). `render({ mode: "local" })` is unsandboxed and for dev/tests only.
 - **Provider layer.** Vercel AI SDK for LLM providers and streaming.

@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { createGrader } from "@fixpoint/graders";
 import { createProviderRegistry, type ExecutionMode } from "@fixpoint/providers";
 import type { Viewport } from "@fixpoint/render-harness";
+import { loadEnvFiles } from "./env.js";
 import { runWorkflow } from "./loop.js";
 import { createProviderCaller } from "./provider-caller.js";
 import type { WorkflowInput } from "./types.js";
@@ -167,6 +168,7 @@ export function parseWorkflowCliArgs(argv: string[]): WorkflowCliArgs {
 }
 
 async function main(argv: string[]): Promise<void> {
+  loadEnvFiles();
   const args = parseWorkflowCliArgs(argv);
   if (args.help) {
     process.stdout.write(WORKFLOW_CLI_USAGE);

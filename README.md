@@ -14,6 +14,8 @@ packages/
   graders/          compile, render, a11y, components, tokens, visual, composite
   providers/        provider registry, fallback policy, paid-reference budget cap
   workflow/         fixed generate -> render -> grade -> repair loop + CLI
+apps/
+  web/              static FixpointBench showcase & repair playback UI
 scripts/
   bench/            CLI: grade, validate, freeze
 evals/
@@ -44,6 +46,9 @@ pnpm bench:grade --case syn-0001 --file candidate.tsx    # grade one candidate T
 pnpm bench:freeze                                        # create dev/heldout split + sha256 manifest
 pnpm bench:run --model gemini:gemini-3.5-flash-lite --limit 5 --delay-ms 4000 --local  # run FixpointBench slice
 pnpm workflow:run --model gemini:gemini-3.5-flash-lite --description "Login card" --out ./out  # run the generate-grade-repair loop
+pnpm web:sync                                            # bundle evals/results + ref PNGs into apps/web/public/data
+pnpm web:dev                                             # start the local FixpointBench showcase dev server
+pnpm web:build                                           # build the static FixpointBench showcase into apps/web/dist
 ```
 
 See [DECISIONS.md](./DECISIONS.md) for architecture constraints, grader contracts, and known gotchas.

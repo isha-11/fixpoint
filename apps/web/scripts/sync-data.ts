@@ -10,6 +10,8 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+export type CompareVerdict = "agent_wins" | "fixed_wins" | "tie";
+
 export interface SyncRunEntry {
   id: string;
   label: string;
@@ -27,9 +29,28 @@ export interface SyncRunEntry {
   improvedCount: number;
 }
 
+export interface SyncComparisonEntry {
+  id: string;
+  label: string;
+  model: string;
+  datasetVersion: string;
+  split: string;
+  budget: number;
+  startedAt: string;
+  casesCompared: number;
+  fixedMeanComposite: number;
+  agentMeanComposite: number;
+  agentMinusFixed: number;
+  agentWins: number;
+  fixedWins: number;
+  ties: number;
+  verdict: CompareVerdict;
+}
+
 export interface SyncManifest {
   generatedAt: string;
   runs: SyncRunEntry[];
+  comparisons: SyncComparisonEntry[];
 }
 
 export interface SyncOptions {
@@ -55,11 +76,36 @@ interface RawSummary {
   improvedCount?: number;
 }
 
+interface RawComparisonSummary {
+  meta?: {
+    model?: string;
+    datasetVersion?: string;
+    split?: string;
+    budget?: number;
+    startedAt?: string;
+  };
+  casesTotal?: number;
+  casesCompared?: number;
+  fixedMeanComposite?: number;
+  agentMeanComposite?: number;
+  agentMinusFixed?: number;
+  agentWins?: number;
+  fixedWins?: number;
+  ties?: number;
+  verdict?: string;
+}
+
 interface DiscoveredRun {
   id: string;
   dir: string;
   summaryPath: string;
   summary: RawSummary;
+}
+
+interface DiscoveredComparison {
+  id: string;
+  comparisonPath: string;
+  summary: RawComparisonSummary;
 }
 
 const CASE_ARTIFACT_FILES = new Set(["trace.json", "best.tsx", "best.png"]);
@@ -69,9 +115,19 @@ function readJsonFile<T>(filePath: string): T {
   return JSON.parse(readFileSync(filePath, "utf8")) as T;
 }
 
-function compareRunsNewestFirst(a: DiscoveredRun, b: DiscoveredRun): number {
-  const timeA = Date.parse(a.summary.meta?.startedAt ?? "");
-  const timeB = Date.parse(b.summary.meta?.startedAt ?? "");
+function normalizeVerdict(raw: string | undefined): CompareVerdict {
+  if (raw === "agent_wins" || raw === "fixed_wins" || raw === "tie") {
+    return raw;
+  }
+  return "tie";
+}
+
+function compareByStartedAtNewestFirst(
+  a: { id: string; startedAt: string | undefined },
+  b: { id: string; startedAt: string | undefined },
+): number {
+  const timeA = Date.parse(a.startedAt ?? "");
+  const timeB = Date.parse(b.startedAt ?? "");
   const validA = Number.isFinite(timeA);
   const validB = Number.isFinite(timeB);
 
@@ -111,7 +167,7 @@ export function syncResultsData(opts: SyncOptions): SyncManifest {
   mkdirSync(opts.outDir, { recursive: true });
 
   if (!existsSync(opts.resultsDir)) {
-    const emptyManifest: SyncManifest = { generatedAt, runs: [] };
+    const emptyManifest: SyncManifest = { generatedAt, runs: [], comparisons: [] };
     writeFileSync(
       join(opts.outDir, "index.json"),
       `${JSON.stringify(emptyManifest, null, 2)}\n`,
@@ -120,31 +176,58 @@ export function syncResultsData(opts: SyncOptions): SyncManifest {
     return emptyManifest;
   }
 
-  const discovered: DiscoveredRun[] = [];
+  const discoveredRuns: DiscoveredRun[] = [];
+  const discoveredComparisons: DiscoveredComparison[] = [];
   const dirEntries = readdirSync(opts.resultsDir, { withFileTypes: true });
   for (const entry of dirEntries) {
     if (!entry.isDirectory()) continue;
     const runDir = join(opts.resultsDir, entry.name);
-    const summaryPath = join(runDir, "summary.json");
-    if (!existsSync(summaryPath)) continue;
 
-    try {
-      const summary = readJsonFile<RawSummary>(summaryPath);
-      discovered.push({
-        id: entry.name,
-        dir: runDir,
-        summaryPath,
-        summary,
-      });
-    } catch {
-      // Skip unreadable or malformed summary.json directories.
+    const summaryPath = join(runDir, "summary.json");
+    if (existsSync(summaryPath)) {
+      try {
+        const summary = readJsonFile<RawSummary>(summaryPath);
+        discoveredRuns.push({
+          id: entry.name,
+          dir: runDir,
+          summaryPath,
+          summary,
+        });
+      } catch {
+        // Skip unreadable or malformed summary.json directories.
+      }
+    }
+
+    const comparisonPath = join(runDir, "comparison.json");
+    if (existsSync(comparisonPath)) {
+      try {
+        const summary = readJsonFile<RawComparisonSummary>(comparisonPath);
+        discoveredComparisons.push({
+          id: entry.name,
+          comparisonPath,
+          summary,
+        });
+      } catch {
+        // Skip unreadable or malformed comparison.json directories.
+      }
     }
   }
 
-  discovered.sort(compareRunsNewestFirst);
+  discoveredRuns.sort((a, b) =>
+    compareByStartedAtNewestFirst(
+      { id: a.id, startedAt: a.summary.meta?.startedAt },
+      { id: b.id, startedAt: b.summary.meta?.startedAt },
+    ),
+  );
+  discoveredComparisons.sort((a, b) =>
+    compareByStartedAtNewestFirst(
+      { id: a.id, startedAt: a.summary.meta?.startedAt },
+      { id: b.id, startedAt: b.summary.meta?.startedAt },
+    ),
+  );
 
   const runs: SyncRunEntry[] = [];
-  for (const run of discovered) {
+  for (const run of discoveredRuns) {
     const meta = run.summary.meta ?? {};
     const model = meta.model ?? "unknown";
     const datasetVersion = meta.datasetVersion ?? "unknown";
@@ -197,7 +280,47 @@ export function syncResultsData(opts: SyncOptions): SyncManifest {
     });
   }
 
-  const manifest: SyncManifest = { generatedAt, runs };
+  const comparisons: SyncComparisonEntry[] = [];
+  for (const comp of discoveredComparisons) {
+    const meta = comp.summary.meta ?? {};
+    const model = meta.model ?? "unknown";
+    const datasetVersion = meta.datasetVersion ?? "unknown";
+    const split = meta.split ?? "dev";
+    const budget = meta.budget ?? 1;
+    const startedAt = meta.startedAt ?? "";
+    const casesCompared = comp.summary.casesCompared ?? 0;
+    const fixedMeanComposite = comp.summary.fixedMeanComposite ?? 0;
+    const agentMeanComposite = comp.summary.agentMeanComposite ?? 0;
+    const agentMinusFixed = comp.summary.agentMinusFixed ?? agentMeanComposite - fixedMeanComposite;
+    const agentWins = comp.summary.agentWins ?? 0;
+    const fixedWins = comp.summary.fixedWins ?? 0;
+    const ties = comp.summary.ties ?? 0;
+    const verdict = normalizeVerdict(comp.summary.verdict);
+
+    const destCompDir = join(opts.outDir, "comparisons", comp.id);
+    mkdirSync(destCompDir, { recursive: true });
+    copyFileSync(comp.comparisonPath, join(destCompDir, "comparison.json"));
+
+    comparisons.push({
+      id: comp.id,
+      label: `${model} · budget ${budget} (${casesCompared} cases)`,
+      model,
+      datasetVersion,
+      split,
+      budget,
+      startedAt,
+      casesCompared,
+      fixedMeanComposite,
+      agentMeanComposite,
+      agentMinusFixed,
+      agentWins,
+      fixedWins,
+      ties,
+      verdict,
+    });
+  }
+
+  const manifest: SyncManifest = { generatedAt, runs, comparisons };
   writeFileSync(join(opts.outDir, "index.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   return manifest;
 }
@@ -214,6 +337,6 @@ if (isMain) {
     outDir: join(webDir, "public", "data"),
   });
   console.log(
-    `Synced ${manifest.runs.length} FixpointBench run(s) to apps/web/public/data/index.json`,
+    `Synced ${manifest.runs.length} FixpointBench run(s) and ${manifest.comparisons.length} A/B comparison(s) to apps/web/public/data/index.json`,
   );
 }

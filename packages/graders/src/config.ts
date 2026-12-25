@@ -5,7 +5,7 @@
 import { HARNESS_VERSION } from "@fixpoint/render-harness";
 import type { WeightedGrader } from "./types.js";
 
-export const GRADERS_VERSION = "1.0.0";
+export const GRADERS_VERSION = "1.1.0";
 
 /**
  * `graderVersion` in every GradeReport. It includes the render harness version: a harness
@@ -41,10 +41,18 @@ export const A11Y_DIVISOR = 10;
 export const A11Y_BLOCKING_IMPACTS: ReadonlySet<string> = new Set(["critical", "serious"]);
 
 /**
- * Visual metric. M5 (E02) chooses the metric; until then it is SSIM at the case viewport.
+ * Visual metric (`ssim-fg-v1`): combines global SSIM with foreground-aware tile SSIM and
+ * foreground layout IoU over a uniform `VISUAL_TILE_SIZE`×`VISUAL_TILE_SIZE` grid so sparse
+ * light pages cannot pass with blank or plain-filler outputs.
  * ssim.js options are pinned here (they are v5's defaults: the authors' reference config).
  */
-export const VISUAL_METRIC = "ssim" as const;
+export const VISUAL_METRIC = "ssim-fg-v1" as const;
+export const VISUAL_WEIGHTS = Object.freeze({
+  globalSsim: 0.3,
+  foregroundSsim: 0.5,
+  layoutIoU: 0.2,
+} as const);
+export const VISUAL_TILE_SIZE = 16;
 export const SSIM_OPTIONS = Object.freeze({
   ssim: "gaussian",
   downsample: "wang",

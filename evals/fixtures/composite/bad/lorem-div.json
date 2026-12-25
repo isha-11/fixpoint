@@ -1,5 +1,5 @@
 {
-  "description": "One unstyled div of filler text: passes the content gate but stays under the reference bar when graded against a dense reference (the pricing page). Against light, sparse references it does not: see composite/limits/.",
+  "description": "One unstyled div of filler text: passes the content gate but stays under the reference bar when graded against a dense reference (the pricing page). Light/sparse reference cases are also covered by lorem-div-light-screen and lorem-div-sparse-reference.",
   "reference": "../../visual/refs/pricing.tsx",
   "expect": {
     "composite": {

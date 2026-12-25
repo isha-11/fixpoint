@@ -183,6 +183,33 @@ describe("runWorkflow", () => {
     expect(result.stoppedReason).toBe("max_iterations");
   });
 
+  it("resample strategy regenerates from scratch without grader feedback", async () => {
+    const calls: GenerateCallInput[] = [];
+    const caller: ModelCaller = async (call) => {
+      calls.push(call);
+      return { text: FLAWED_TSX };
+    };
+
+    const result = await runWorkflow(
+      {
+        description: "A welcome card with a Continue button.",
+        viewport: VIEWPORT,
+      },
+      {
+        grader,
+        caller,
+        maxIterations: 2,
+        targetScore: 0.99,
+        strategy: "resample",
+      },
+    );
+
+    expect(calls).toHaveLength(2);
+    expect(result.steps.map((s) => s.phase)).toEqual(["generate", "generate"]);
+    expect(calls[1]?.messages).toEqual(calls[0]?.messages);
+    expect(messageText(calls[1] as GenerateCallInput)).not.toContain("Grader Feedback");
+  });
+
   it("throws clear validation errors on invalid input or options", async () => {
     const noopCaller: ModelCaller = async () => ({ text: CLEAN_TSX });
 

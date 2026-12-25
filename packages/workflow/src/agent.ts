@@ -42,6 +42,11 @@ export interface AgentOptions {
   targetScore?: number;
   /** When `false`, omit image parts from prompts so text-only models work cleanly. Default `true`. */
   supportsVision?: boolean;
+  /**
+   * Return the rendered candidate screenshot from `evaluate_candidate` as an image part, matching
+   * the fixed workflow's `sendCandidateScreenshot`. Ignored when `supportsVision` is `false`. Default `true`.
+   */
+  sendCandidateScreenshot?: boolean;
   /** Sampling temperature passed to `generateText`. Default `0`. */
   temperature?: number;
   /** Maximum output tokens passed to `generateText`. */
@@ -80,7 +85,12 @@ function validateAgentArgs(input: WorkflowInput, opts: AgentOptions): void {
   }
 }
 
-function buildAgentSystemPrompt(basePrompt: string, maxCalls: number, targetScore: number): string {
+function buildAgentSystemPrompt(
+  basePrompt: string,
+  maxCalls: number,
+  targetScore: number,
+  returnsScreenshot: boolean,
+): string {
   return [
     basePrompt,
     "",
@@ -88,7 +98,7 @@ function buildAgentSystemPrompt(basePrompt: string, maxCalls: number, targetScor
     `You have a strict budget of at most ${maxCalls} total model turn(s).`,
     "Available tools:",
     "- `inspect_components`: Look up exact shadcn/ui component names, import paths, and prop signatures on demand (filter by `query` and/or `names`).",
-    "- `evaluate_candidate`: Compile, render, and grade a complete TSX module. Returns `{ composite, gatedBy, targetReached, feedback }`.",
+    `- \`evaluate_candidate\`: Compile, render, and grade a complete TSX module. Returns \`{ composite, gatedBy, targetReached, feedback }\`${returnsScreenshot ? " plus the rendered candidate screenshot to compare against the target" : ""}.`,
     "",
     "Strategy:",
     `- Use your ${maxCalls} turn(s) wisely: inspect components only when unsure of prop signatures, call \`evaluate_candidate\` with complete runnable TSX, and repair every reported issue within budget.`,
@@ -152,6 +162,7 @@ export async function runAgent(input: WorkflowInput, opts: AgentOptions): Promis
   const maxCalls = opts.maxCalls ?? DEFAULT_MAX_CALLS;
   const targetScore = opts.targetScore ?? DEFAULT_TARGET_SCORE;
   const supportsVision = opts.supportsVision ?? true;
+  const sendCandidateScreenshot = supportsVision && (opts.sendCandidateScreenshot ?? true);
   const temperature = opts.temperature ?? DEFAULT_TEMPERATURE;
   const caseId = input.caseId ?? DEFAULT_CASE_ID;
   const datasetVersion = input.datasetVersion ?? DEFAULT_DATASET_VERSION;
@@ -159,7 +170,7 @@ export async function runAgent(input: WorkflowInput, opts: AgentOptions): Promis
 
   const tStart = performance.now();
   const baseSystem = await buildSystemPrompt(opts.grader.adapter);
-  const system = buildAgentSystemPrompt(baseSystem, maxCalls, targetScore);
+  const system = buildAgentSystemPrompt(baseSystem, maxCalls, targetScore, sendCandidateScreenshot);
   const messages = buildGenerateMessages(input, { supportsVision });
 
   const steps: WorkflowStep[] = [];
@@ -289,6 +300,27 @@ export async function runAgent(input: WorkflowInput, opts: AgentOptions): Promis
           gatedBy: step.report.gatedBy ?? null,
           targetReached: reached,
           feedback,
+          ...(sendCandidateScreenshot && step.screenshot
+            ? { screenshotBase64: step.screenshot.toString("base64") }
+            : {}),
+        };
+      },
+      toModelOutput: ({ output }) => {
+        const { screenshotBase64, ...rest } = output;
+        if (!screenshotBase64) {
+          return { type: "json", value: rest };
+        }
+        return {
+          type: "content",
+          value: [
+            { type: "text", text: JSON.stringify(rest) },
+            { type: "text", text: "Current rendered candidate screenshot:" },
+            {
+              type: "file",
+              mediaType: "image/png",
+              data: { type: "data", data: screenshotBase64 },
+            },
+          ],
         };
       },
     }),

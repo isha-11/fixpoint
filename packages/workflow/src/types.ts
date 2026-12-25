@@ -56,6 +56,8 @@ export interface WorkflowStep {
 
 export type StoppedReason = "target_reached" | "max_iterations";
 
+export type WorkflowStrategy = "repair" | "resample";
+
 export interface WorkflowResult {
   best: WorkflowStep;
   steps: WorkflowStep[];
@@ -72,6 +74,12 @@ export interface WorkflowOptions {
   caller?: ModelCaller;
   /** Maximum total iterations (>= 1). Iteration 1 is generate; 2..N are repair. Default `3`. */
   maxIterations?: number;
+  /**
+   * `"repair"` feeds grader feedback into iterations 2..N. `"resample"` is the no-feedback control:
+   * every iteration is an independent generate call, so best-of-N selection is isolated from repair.
+   * Use a temperature > 0 with `"resample"`, otherwise samples are near-identical. Default `"repair"`.
+   */
+  strategy?: WorkflowStrategy;
   /** Stop early when `!report.gatedBy && report.composite >= targetScore`. Default `0.98`. */
   targetScore?: number;
   /** Include rendered candidate screenshot in repair prompts when available and vision is enabled. Default `true`. */

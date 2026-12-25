@@ -166,6 +166,50 @@ describe("runAgent", () => {
     expect(reportedUsage).toEqual(result.totalUsage);
   });
 
+  it("returns the rendered candidate screenshot from evaluate_candidate unless disabled", async () => {
+    const turns = () => [
+      {
+        content: [
+          {
+            type: "tool-call" as const,
+            toolCallId: "call-1",
+            toolName: "evaluate_candidate",
+            input: JSON.stringify({ tsx: FLAWED_TSX }),
+          },
+        ],
+        finishReason: { unified: "tool-calls" as const, raw: "tool_calls" },
+        usage: makeUsage(10, 10),
+        warnings: [],
+      },
+      {
+        content: [{ type: "text" as const, text: "done" }],
+        finishReason: { unified: "stop" as const, raw: "stop" },
+        usage: makeUsage(10, 10),
+        warnings: [],
+      },
+    ];
+    const input = { description: "A welcome card with a Continue button.", viewport: VIEWPORT };
+
+    const withShot = new MockLanguageModelV3({ doGenerate: turns() });
+    await runAgent(input, { grader, model: withShot, maxCalls: 2, targetScore: 0.99 });
+    const seen = JSON.stringify(withShot.doGenerateCalls[1]?.prompt ?? []);
+    expect(seen).toContain("Current rendered candidate screenshot:");
+    expect(seen).toContain("image/png");
+    expect(seen).toContain("replace raw <button> with Button");
+
+    const blind = new MockLanguageModelV3({ doGenerate: turns() });
+    await runAgent(input, {
+      grader,
+      model: blind,
+      maxCalls: 2,
+      targetScore: 0.99,
+      sendCandidateScreenshot: false,
+    });
+    const blindSeen = JSON.stringify(blind.doGenerateCalls[1]?.prompt ?? []);
+    expect(blindSeen).not.toContain("image/png");
+    expect(blindSeen).toContain("replace raw <button> with Button");
+  });
+
   it("grades final TSX text as fallback when the agent never calls evaluate_candidate", async () => {
     const model = new MockLanguageModelV3({
       doGenerate: {

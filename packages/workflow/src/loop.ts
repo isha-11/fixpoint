@@ -100,6 +100,7 @@ export async function runWorkflow(
   const targetScore = opts.targetScore ?? DEFAULT_TARGET_SCORE;
   const supportsVision = opts.supportsVision ?? true;
   const sendCandidateScreenshot = opts.sendCandidateScreenshot ?? true;
+  const strategy = opts.strategy ?? "repair";
   const caseId = input.caseId ?? DEFAULT_CASE_ID;
   const datasetVersion = input.datasetVersion ?? DEFAULT_DATASET_VERSION;
   const screenshotPath = input.screenshotPath ?? "";
@@ -125,7 +126,7 @@ export async function runWorkflow(
 
   for (let iteration = 1; iteration <= maxIterations; iteration++) {
     const tStep = performance.now();
-    const phase = iteration === 1 ? "generate" : "repair";
+    const phase = iteration === 1 || strategy === "resample" ? "generate" : "repair";
     const previous = steps[steps.length - 1];
 
     const messages =

@@ -1,7 +1,7 @@
 {
   "id": "syn-0051",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A meet-the-team section with a heading, a short paragraph, and a four-column grid of eight people, each with a large initials avatar, name and role.",

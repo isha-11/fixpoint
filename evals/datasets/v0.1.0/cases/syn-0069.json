@@ -1,7 +1,7 @@
 {
   "id": "syn-0069",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A mobile expense tracker showing this month's spending against the budget, then a list of spending categories, each with an amount and a progress bar of its share.",

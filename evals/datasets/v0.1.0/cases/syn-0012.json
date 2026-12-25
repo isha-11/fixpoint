@@ -1,7 +1,7 @@
 {
   "id": "syn-0012",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "form",
   "input": {
     "description": "A create-project panel with a project name, a description, a template dropdown, a choice between private and public visibility with descriptions, and cancel and create buttons.",

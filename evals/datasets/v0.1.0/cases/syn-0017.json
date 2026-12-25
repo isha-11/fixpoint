@@ -1,7 +1,7 @@
 {
   "id": "syn-0017",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "An invoice view with the company and client addresses at the top, a line-item table with description, quantity, unit price and amount, and subtotal, tax and total rows aligned to the right.",

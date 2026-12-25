@@ -1,7 +1,7 @@
 {
   "id": "syn-0032",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "An app shell with a collapsible left sidebar holding the workspace name, grouped navigation links with icons, and the signed-in user at the bottom, next to a main area with a page title and an empty state.",

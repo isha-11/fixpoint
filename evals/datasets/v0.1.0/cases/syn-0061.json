@@ -1,7 +1,7 @@
 {
   "id": "syn-0061",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A personal fitness dashboard with a greeting, three ring-style goal cards for steps, active minutes and sleep shown as progress bars with values, and a weekly activity chart.",

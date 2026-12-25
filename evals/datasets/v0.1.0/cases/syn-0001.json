@@ -1,7 +1,7 @@
 {
   "id": "syn-0001",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "form",
   "input": {
     "description": "A centred sign-up card with fields for full name, email and password, a checkbox to accept the terms, and a full-width create-account button. A link below the card lets existing users sign in.",

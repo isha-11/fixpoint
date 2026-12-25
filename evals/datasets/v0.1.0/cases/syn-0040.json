@@ -1,7 +1,7 @@
 {
   "id": "syn-0040",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "A mobile settings screen with a profile row at the top and grouped lists of rows for account, privacy, notifications and help, each with an icon, label and chevron.",

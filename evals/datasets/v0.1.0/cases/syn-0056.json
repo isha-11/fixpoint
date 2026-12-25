@@ -1,7 +1,7 @@
 {
   "id": "syn-0056",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "An analytics overview with four metric cards for revenue, subscriptions, sales and active users, each with a change versus last month, a monthly revenue bar chart, and a recent sales list beside it.",

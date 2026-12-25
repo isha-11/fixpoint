@@ -1,7 +1,7 @@
 {
   "id": "syn-0082",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "layout",
   "input": {
     "description": "A classic five-region page with a full-width header, a left navigation column, a main content area with two cards, a right column of related links, and a full-width footer.",

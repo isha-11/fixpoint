@@ -1,7 +1,7 @@
 {
   "id": "syn-0062",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A store admin dashboard with a slim left navigation, a top bar with search and a user avatar, three metric cards, and a recent orders table in the main area.",

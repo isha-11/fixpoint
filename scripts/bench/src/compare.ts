@@ -25,7 +25,7 @@ import {
   type WorkflowInput,
   type WorkflowTokenUsage,
 } from "@fixpoint/workflow";
-import { CATEGORIES, type Category, loadCases } from "./dataset.js";
+import { CATEGORIES, type Category, loadCases, loadSmokeDevIds } from "./dataset.js";
 import { loadCase, REPO_ROOT, repoRelative, resolveDatasetDir, userPath } from "./paths.js";
 import { type BenchSource, type BenchSplit, selectCases } from "./run.js";
 
@@ -45,6 +45,7 @@ export interface BenchCompareArgs {
   category?: Category;
   source?: BenchSource;
   caseIds?: string[];
+  smoke: boolean;
   limit?: number;
   budget: number;
   targetScore: number;
@@ -147,6 +148,7 @@ Options:
   --category <cat>             Filter by category (${CATEGORIES.join("|")})
   --source <synthetic|real>    Filter by case source
   --cases <id1,id2,...>        Explicit comma-separated case IDs
+  --smoke                      Run the fixed 8-case dev smoke set from manifest.json
   --limit <N>                  Positive integer cap on number of cases to run
   --budget <N>                 Shared LLM call budget >= 1 for both fixed & agent (default: 3)
   --target-score <0..1>        Early-stop target composite score (default: 0.98)
@@ -238,6 +240,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
       category: { type: "string" },
       source: { type: "string" },
       cases: { type: "string" },
+      smoke: { type: "boolean", default: false },
       limit: { type: "string" },
       budget: { type: "string", default: String(DEFAULT_BUDGET) },
       "target-score": { type: "string", default: String(DEFAULT_TARGET_SCORE) },
@@ -255,6 +258,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
       model: "",
       split: DEFAULT_SPLIT,
       final: false,
+      smoke: false,
       budget: DEFAULT_BUDGET,
       targetScore: DEFAULT_TARGET_SCORE,
       delayMs: DEFAULT_DELAY_MS,
@@ -272,6 +276,9 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
   const category = values.category !== undefined ? parseCategory(values.category) : undefined;
   const source = values.source !== undefined ? parseSource(values.source) : undefined;
   const caseIds = values.cases !== undefined ? parseCaseIds(values.cases) : undefined;
+  if (values.smoke && caseIds !== undefined) {
+    throw new Error("Cannot combine --smoke with --cases.");
+  }
   const limit = values.limit !== undefined ? parsePositiveInt("--limit", values.limit) : undefined;
   const budget = parsePositiveInt("--budget", values.budget);
   const targetScore = parseTargetScore(values["target-score"]);
@@ -288,6 +295,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
     ...(category !== undefined ? { category } : {}),
     ...(source !== undefined ? { source } : {}),
     ...(caseIds !== undefined ? { caseIds } : {}),
+    smoke: values.smoke,
     ...(limit !== undefined ? { limit } : {}),
     budget,
     targetScore,
@@ -410,12 +418,14 @@ async function main(argv: string[]): Promise<void> {
     console.error(`Warning: dataset had ${problems.length} case load problem(s).`);
   }
 
+  const caseIds = args.smoke ? loadSmokeDevIds(datasetDir) : args.caseIds;
+
   const selectedCases = selectCases(allCases, {
     split: args.split,
     final: args.final,
     ...(args.category !== undefined ? { category: args.category } : {}),
     ...(args.source !== undefined ? { source: args.source } : {}),
-    ...(args.caseIds !== undefined ? { caseIds: args.caseIds } : {}),
+    ...(caseIds !== undefined ? { caseIds } : {}),
     ...(args.limit !== undefined ? { limit: args.limit } : {}),
   });
 

@@ -1,7 +1,7 @@
 {
   "id": "syn-0083",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "layout",
   "input": {
     "description": "A photo gallery with a heading and filter buttons above a four-column grid of image placeholders in mixed heights, each with a caption underneath.",

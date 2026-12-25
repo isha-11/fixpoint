@@ -1,7 +1,7 @@
 {
   "id": "syn-0070",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A mobile smart home dashboard with a greeting and the indoor temperature, room filter tabs, and a grid of device tiles, each with an icon, the device name, its state and an on/off switch.",

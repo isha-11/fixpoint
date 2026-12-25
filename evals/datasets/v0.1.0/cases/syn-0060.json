@@ -1,7 +1,7 @@
 {
   "id": "syn-0060",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A finance dashboard with a grouped bar chart comparing revenue and expenses for six months and a budget card listing four departments with spent versus budget progress bars.",

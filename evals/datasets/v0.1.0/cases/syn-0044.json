@@ -1,7 +1,7 @@
 {
   "id": "syn-0044",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A testimonials section with a heading and three quote cards, each showing the quote, a five-star rating, and the person's initials avatar, name and job title.",

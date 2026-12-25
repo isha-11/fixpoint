@@ -14,6 +14,7 @@ describe("parseBenchCompareArgs", () => {
       model: "gemini:gemini-2.5-flash",
       split: "dev",
       final: false,
+      smoke: false,
       budget: 3,
       targetScore: 0.98,
       delayMs: 0,
@@ -60,6 +61,7 @@ describe("parseBenchCompareArgs", () => {
       category: "dashboard",
       source: "synthetic",
       caseIds: ["syn-0001", "syn-0002"],
+      smoke: false,
       limit: 5,
       budget: 4,
       targetScore: 0.95,
@@ -68,6 +70,22 @@ describe("parseBenchCompareArgs", () => {
       supportsVision: false,
       out: "evals/results/compare-custom",
     });
+  });
+
+  it("parses --smoke and rejects combining --smoke with --cases", () => {
+    const args = parseBenchCompareArgs(["--model", "gemini:gemini-2.5-flash", "--smoke"]);
+    expect(args.smoke).toBe(true);
+    expect(args.caseIds).toBeUndefined();
+
+    expect(() =>
+      parseBenchCompareArgs([
+        "--model",
+        "gemini:gemini-2.5-flash",
+        "--smoke",
+        "--cases",
+        "syn-0001",
+      ]),
+    ).toThrow(/Cannot combine --smoke with --cases/i);
   });
 
   it("handles --help and -h without requiring --model", () => {

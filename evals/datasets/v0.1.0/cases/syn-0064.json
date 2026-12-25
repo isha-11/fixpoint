@@ -1,7 +1,7 @@
 {
   "id": "syn-0064",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A marketing campaigns dashboard with tabs for active, scheduled and finished campaigns, and a table of active campaigns with channel badge, sent count, open rate and click rate.",

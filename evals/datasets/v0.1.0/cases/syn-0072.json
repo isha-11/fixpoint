@@ -1,7 +1,7 @@
 {
   "id": "syn-0072",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "feedback",
   "input": {
     "description": "A confirmation dialog open over a dimmed project list, asking whether to delete a project permanently, explaining that the action cannot be undone, with cancel and delete buttons.",

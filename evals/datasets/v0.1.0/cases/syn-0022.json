@@ -1,7 +1,7 @@
 {
   "id": "syn-0022",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "A weekly leaderboard card ranking ten people by points, each row showing the rank number, an initials avatar, the name, a team badge and the score, with the top three highlighted.",

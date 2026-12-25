@@ -1,7 +1,7 @@
 {
   "id": "syn-0037",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "A command palette panel centred over a dimmed page, with a search field, groups of suggestions and settings that list actions with icons and keyboard shortcuts.",

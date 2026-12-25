@@ -1,7 +1,7 @@
 {
   "id": "syn-0050",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A coming-soon page with the product name, a headline, a countdown showing days, hours, minutes and seconds in boxes, and a join-the-waitlist email form.",

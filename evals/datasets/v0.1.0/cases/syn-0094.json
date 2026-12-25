@@ -1,7 +1,7 @@
 {
   "id": "syn-0094",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dark",
   "input": {
     "description": "A dark-mode web analytics page with four metric cards for visitors, page views, bounce rate and session length, and an area chart of visitors over two weeks.",

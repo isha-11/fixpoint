@@ -1,7 +1,7 @@
 {
   "id": "syn-0042",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A pricing section with a monthly or yearly switch and three plan cards side by side, each with a price, a short description, a feature list with check marks and a button; the middle plan is highlighted as most popular.",

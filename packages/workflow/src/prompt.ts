@@ -1,6 +1,6 @@
 import type { DesignSystemAdapter } from "@fixpoint/ds-adapter";
 import type { GradeReport } from "@fixpoint/graders";
-import type { ImagePart, ModelMessage, TextPart } from "ai";
+import type { FilePart, ModelMessage, TextPart } from "ai";
 import { formatGradeFeedback } from "./feedback.js";
 import type { WorkflowInput } from "./types.js";
 
@@ -62,10 +62,10 @@ export async function buildSystemPrompt(adapter: DesignSystemAdapter): Promise<s
   ].join("\n");
 }
 
-function pngImagePart(png: Buffer): ImagePart {
+function pngImagePart(png: Buffer): FilePart {
   return {
-    type: "image",
-    image: png,
+    type: "file",
+    data: png,
     mediaType: "image/png",
   };
 }
@@ -98,7 +98,7 @@ export function buildGenerateMessages(
     return [{ role: "user", content: text }];
   }
 
-  const parts: (TextPart | ImagePart)[] = [{ type: "text", text }, pngImagePart(input.screenshot)];
+  const parts: (TextPart | FilePart)[] = [{ type: "text", text }, pngImagePart(input.screenshot)];
   return [{ role: "user", content: parts }];
 }
 
@@ -157,7 +157,7 @@ export function buildRepairMessages(params: BuildRepairMessagesParams): ModelMes
     return [{ role: "user", content: text }];
   }
 
-  const parts: (TextPart | ImagePart)[] = [{ type: "text", text }];
+  const parts: (TextPart | FilePart)[] = [{ type: "text", text }];
 
   if (includeTarget && input.screenshot) {
     parts.push({ type: "text", text: "Target reference screenshot:" });

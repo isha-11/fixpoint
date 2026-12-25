@@ -60,12 +60,37 @@ function sparseCardPage(cardX = 460, cardY = 270, copyEdit = false): Buffer {
   return PNG.sync.write(png);
 }
 
-describe("visual grader (ssim-fg-v1)", () => {
+/**
+ * A text-heavy page: lines of glyph-like blocks. `glyphW`/`gap` vary the "font" while keeping the
+ * same lines, line lengths and positions.
+ */
+function textPage(offsetX = 0, offsetY = 0, glyphW = 7, gap = 2): Buffer {
+  const png = createCanvas(1280, 800, WHITE);
+  const lines = [
+    { x: 240, y: 120, len: 620, h: 28 },
+    { x: 240, y: 170, len: 520, h: 28 },
+    { x: 240, y: 240, len: 700, h: 12 },
+    { x: 240, y: 262, len: 660, h: 12 },
+    { x: 240, y: 320, len: 120, h: 36 },
+  ];
+  for (const line of lines) {
+    if (line.h === 36) {
+      fillRect(png, line.x + offsetX, line.y + offsetY, line.len, line.h, TEXT_DARK);
+      continue;
+    }
+    for (let x = 0; x + glyphW <= line.len; x += glyphW + gap) {
+      fillRect(png, line.x + offsetX + x, line.y + offsetY, glyphW, line.h, TEXT_DARK);
+    }
+  }
+  return PNG.sync.write(png);
+}
+
+describe("visual grader (ssim-fg-v2)", () => {
   const refCard = sparseCardPage();
 
-  it("exports bumped version and ssim-fg-v1 metric", () => {
-    expect(GRADERS_VERSION).toBe("1.1.0");
-    expect(VISUAL_METRIC).toBe("ssim-fg-v1");
+  it("exports bumped version and ssim-fg-v2 metric", () => {
+    expect(GRADERS_VERSION).toBe("1.2.0");
+    expect(VISUAL_METRIC).toBe("ssim-fg-v2");
   });
 
   it("scores 1.0 for identical images and exposes foreground details", () => {
@@ -73,10 +98,10 @@ describe("visual grader (ssim-fg-v1)", () => {
     expect(res.score).toBe(1);
     expect(res.pass).toBe(true);
     expect(res.details).toMatchObject({
-      metric: "ssim-fg-v1",
+      metric: "ssim-fg-v2",
       ssim: 1,
       foregroundSsim: 1,
-      layoutIoU: 1,
+      layoutOverlap: 1,
       size: { w: 1280, h: 800 },
     });
     expect(res.details.activeTileRatio).toBeGreaterThan(0.05);
@@ -88,10 +113,10 @@ describe("visual grader (ssim-fg-v1)", () => {
     const blankRes = gradeVisual(blank, refCard);
     // Raw global SSIM is deceptively high on sparse light pages (>0.88)
     expect(blankRes.details.ssim).toBeGreaterThan(0.88);
-    // ssim-fg-v1 firmly fails blank output
+    // the foreground terms still firmly fail blank output
     expect(blankRes.score).toBeLessThan(0.55);
     expect(blankRes.pass).toBe(false);
-    expect(blankRes.details.layoutIoU).toBe(0);
+    expect(blankRes.details.layoutOverlap).toBe(0);
     expect(blankRes.details.foregroundSsim).toBe(0);
 
     // 1-line plain filler at top-left
@@ -117,9 +142,10 @@ describe("visual grader (ssim-fg-v1)", () => {
     expect(farRes.score).toBeLessThan(0.55);
     expect(farRes.pass).toBe(false);
 
+    // 160px is 5x the shift tolerance: intact content in the wrong place lands between blank and pass.
     const shiftedPartial = sparseCardPage(620, 270);
     const partialRes = gradeVisual(shiftedPartial, refCard);
-    expect(partialRes.score).toBeLessThan(0.65);
+    expect(partialRes.score).toBeLessThan(0.75);
     expect(partialRes.pass).toBe(false);
     expect(partialRes.score).toBeGreaterThan(farRes.score ?? 0);
   });
@@ -132,9 +158,48 @@ describe("visual grader (ssim-fg-v1)", () => {
     expect(res.details).toMatchObject({
       ssim: 1,
       foregroundSsim: 1,
-      layoutIoU: 1,
+      layoutOverlap: 1,
       activeTileRatio: 0,
     });
+  });
+
+  it("tolerates a small padding/max-width shift (v1 false negative)", () => {
+    const shifted = sparseCardPage(460 + 24, 270 + 16);
+    const res = gradeVisual(shifted, refCard);
+    expect(res.score).toBeGreaterThanOrEqual(0.85);
+    expect(res.pass).toBe(true);
+  });
+
+  it("tolerates a font swap on a text-heavy page and keeps blank far below it", () => {
+    const ref = textPage();
+    const otherFont = gradeVisual(textPage(0, 0, 9, 3), ref);
+    const otherFontShifted = gradeVisual(textPage(20, 12, 9, 3), ref);
+    const blank = gradeVisual(PNG.sync.write(createCanvas(1280, 800, WHITE)), ref);
+    expect(otherFont.score).toBeGreaterThanOrEqual(0.85);
+    expect(otherFontShifted.score).toBeGreaterThanOrEqual(0.8);
+    expect((otherFontShifted.score ?? 0) - (blank.score ?? 0)).toBeGreaterThan(0.4);
+  });
+
+  it("does not credit a blank page against a reference whose page background differs", () => {
+    const greyRef = createCanvas(1280, 800, CARD_BG);
+    fillRect(greyRef, 300, 40, 460, 280, WHITE);
+    fillRect(greyRef, 320, 60, 140, 18, TEXT_DARK);
+    fillRect(greyRef, 320, 200, 420, 10, TEXT_DARK);
+    const ref = PNG.sync.write(greyRef);
+    const blankRes = gradeVisual(PNG.sync.write(createCanvas(1280, 800, WHITE)), ref);
+    expect(blankRes.details.foregroundSsim).toBe(0);
+    expect(blankRes.score).toBeLessThan(0.4);
+  });
+
+  it("penalizes extra content the reference does not have", () => {
+    const cluttered = createCanvas(1280, 800, WHITE);
+    const base = PNG.sync.read(refCard);
+    cluttered.data.set(base.data);
+    fillRect(cluttered, 64, 64, 300, 600, TEXT_MUTED);
+    fillRect(cluttered, 900, 64, 300, 600, TEXT_MUTED);
+    const res = gradeVisual(PNG.sync.write(cluttered), refCard);
+    expect(res.score).toBeLessThan(0.75);
+    expect(res.pass).toBe(false);
   });
 
   it("is 100% deterministic across repeated runs", () => {

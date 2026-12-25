@@ -5,7 +5,7 @@
 import { HARNESS_VERSION } from "@fixpoint/render-harness";
 import type { WeightedGrader } from "./types.js";
 
-export const GRADERS_VERSION = "1.1.0";
+export const GRADERS_VERSION = "1.2.0";
 
 /**
  * `graderVersion` in every GradeReport. It includes the render harness version: a harness
@@ -41,18 +41,27 @@ export const A11Y_DIVISOR = 10;
 export const A11Y_BLOCKING_IMPACTS: ReadonlySet<string> = new Set(["critical", "serious"]);
 
 /**
- * Visual metric (`ssim-fg-v1`): combines global SSIM with foreground-aware tile SSIM and
- * foreground layout IoU over a uniform `VISUAL_TILE_SIZE`×`VISUAL_TILE_SIZE` grid so sparse
- * light pages cannot pass with blank or plain-filler outputs.
+ * Visual metric (`ssim-fg-v2`): global SSIM plus foreground tile SSIM and layout overlap, both
+ * computed on a grayscale image box-downsampled by `VISUAL_DOWNSAMPLE` so glyph and font
+ * differences blur into text bands, and both shift-tolerant up to `VISUAL_SHIFT_TOLERANCE_PX`.
+ * A foreground tile only earns credit from a foreground window in the other image, so blank and
+ * plain-filler outputs still score near zero on the foreground terms (the v1 loophole stays closed).
  * ssim.js options are pinned here (they are v5's defaults: the authors' reference config).
  */
-export const VISUAL_METRIC = "ssim-fg-v1" as const;
+export const VISUAL_METRIC = "ssim-fg-v2" as const;
 export const VISUAL_WEIGHTS = Object.freeze({
   globalSsim: 0.3,
   foregroundSsim: 0.5,
-  layoutIoU: 0.2,
+  layoutOverlap: 0.2,
 } as const);
-export const VISUAL_TILE_SIZE = 16;
+/** Box-downsampling factor applied before tile comparison. */
+export const VISUAL_DOWNSAMPLE = 4;
+/** Tile edge in full-resolution pixels (must be a multiple of `VISUAL_DOWNSAMPLE`). */
+export const VISUAL_TILE_SIZE = 32;
+/** Max offset searched per tile, and the layout-overlap neighbourhood, in full-resolution pixels. */
+export const VISUAL_SHIFT_TOLERANCE_PX = 32;
+/** Search step in full-resolution pixels (must be a multiple of `VISUAL_DOWNSAMPLE`). */
+export const VISUAL_SHIFT_STEP_PX = 4;
 export const SSIM_OPTIONS = Object.freeze({
   ssim: "gaussian",
   downsample: "wang",

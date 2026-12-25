@@ -88,7 +88,7 @@ describe("composite (A1 §4, ADR 0007)", () => {
       x.grader === "tokens" ? { ...x, applicable: true } : x,
     );
     expect(GradeReportSchema.safeParse({ ...report, results: badNull }).success).toBe(false);
-    expect(GRADER_VERSION).toMatch(/^1\.1\.0\+harness\.\d+\.\d+\.\d+$/);
+    expect(GRADER_VERSION).toMatch(/^1\.2\.0\+harness\.\d+\.\d+\.\d+$/);
   });
 });
 

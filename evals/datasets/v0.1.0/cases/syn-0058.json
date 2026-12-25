@@ -1,7 +1,7 @@
 {
   "id": "syn-0058",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A project board with four columns for backlog, in progress, review and done, each with a count and a stack of task cards showing a title, a label badge and an assignee's initials.",

@@ -1,7 +1,7 @@
 {
   "id": "syn-0088",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "layout",
   "input": {
     "description": "A team members page with a side sheet open on the right showing a member's details form, over a dimmed table of members.",

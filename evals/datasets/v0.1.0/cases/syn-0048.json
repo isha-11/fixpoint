@@ -1,7 +1,7 @@
 {
   "id": "syn-0048",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A social proof section with a row of four large statistics with labels, followed by a line of customer company names presented as a logo strip.",

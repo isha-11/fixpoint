@@ -1,7 +1,7 @@
 {
   "id": "syn-0034",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "A repository page with the project name and description, a row of tabs for overview, issues, pull requests and settings with counts on two of them, and the overview tab's readme summary below.",

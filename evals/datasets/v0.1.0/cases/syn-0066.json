@@ -1,7 +1,7 @@
 {
   "id": "syn-0066",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "A learning dashboard welcoming the student back, with a streak counter, a continue-learning card for the current course with a progress bar, and a grid of three enrolled courses with their progress.",

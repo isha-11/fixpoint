@@ -1,7 +1,7 @@
 {
   "id": "syn-0085",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "layout",
   "input": {
     "description": "An email client with three resizable panes: folders on the left, a message list with sender, subject and preview in the middle, and the open message on the right.",

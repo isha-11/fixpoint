@@ -1,7 +1,7 @@
 {
   "id": "syn-0038",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "A mobile home feed with a top bar showing the app name and a notifications button, a few post cards, and a fixed bottom tab bar with home, search, create, inbox and profile.",

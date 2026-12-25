@@ -1,7 +1,7 @@
 {
   "id": "syn-0046",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A newsletter call-to-action band in a rounded dark panel with a headline, a sentence about what subscribers get, an email field with a subscribe button, and a small privacy note.",

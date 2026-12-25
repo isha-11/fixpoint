@@ -1,7 +1,7 @@
 {
   "id": "syn-0097",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dark",
   "input": {
     "description": "A dark-mode notification settings card with switches for email, push and SMS per category, a quiet-hours time range, and a save button.",

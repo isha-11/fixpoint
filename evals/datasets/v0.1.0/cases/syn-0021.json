@@ -1,7 +1,7 @@
 {
   "id": "syn-0021",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "A file browser showing a breadcrumb path, a toolbar with new folder and upload buttons, and a table of folders and files with name, owner, last modified and size.",

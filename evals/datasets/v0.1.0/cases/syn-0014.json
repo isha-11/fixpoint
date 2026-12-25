@@ -1,7 +1,7 @@
 {
   "id": "syn-0014",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "form",
   "input": {
     "description": "A mobile payment form with a card number field, expiry and security code side by side, the name on the card, a save-card checkbox and a pay button showing the amount.",

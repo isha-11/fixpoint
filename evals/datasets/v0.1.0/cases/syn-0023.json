@@ -1,7 +1,7 @@
 {
   "id": "syn-0023",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "An API keys settings page with a short explanation, a create-key button, and a table of keys showing the name, a masked key, created date, last used date and a revoke button per row.",

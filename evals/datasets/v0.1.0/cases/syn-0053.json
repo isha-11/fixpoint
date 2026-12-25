@@ -1,7 +1,7 @@
 {
   "id": "syn-0053",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A mobile app landing screen with the app name, a short headline and subheading, a phone-shaped preview placeholder, and download buttons for the two app stores.",

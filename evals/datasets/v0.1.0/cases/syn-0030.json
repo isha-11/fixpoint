@@ -1,7 +1,7 @@
 {
   "id": "syn-0030",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "An orders page with a heading, a search field and an export button above a table of eight orders showing order number, customer, date, a status badge and amount, followed by pagination.",

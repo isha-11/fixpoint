@@ -1,7 +1,7 @@
 {
   "id": "syn-0071",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "feedback",
   "input": {
     "description": "A billing settings page showing a red error alert that the last payment failed with an update-card button, an informational alert about an upcoming price change, and the current plan card below.",

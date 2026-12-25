@@ -1,7 +1,7 @@
 {
   "id": "syn-0020",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "A transaction history list grouped under date headings, where each row shows a merchant icon, the merchant name and category, and a signed amount aligned to the right.",

@@ -1,7 +1,7 @@
 {
   "id": "syn-0004",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "form",
   "input": {
     "description": "Profile settings: a card with a round avatar showing initials, display name and username fields where the username has a fixed site prefix, a short bio box with a character hint, and cancel and save buttons.",

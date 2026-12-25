@@ -5,7 +5,7 @@
  *     cases/<id>.json      BenchmarkCase
  *     refs/<id>.tsx        reference solution (synthetic only)
  *     img/<id>.png         reference screenshot (synthetic) or input screenshot (real)
- *     manifest.json        { version, createdAt, heldout: [ids], files: { path: sha256 } }
+ *     manifest.json        { version, createdAt, seed, heldout: [ids], smokeDev: [ids], files: { path: sha256 } }
  *     render-refs.report.docker.json   evidence from `bench:render-refs` (not hashed)
  *
  * Pure functions here; the CLIs (`new-case`, `render-refs`, `check-dataset`, `freeze`) do the I/O.
@@ -43,7 +43,7 @@ export const TARGETS = {
   real: 20,
   /** Synthetic cases at the mobile viewport (the rest use the desktop one). */
   mobile: 20,
-  split: { dev: 80, heldout: 40 },
+  split: { dev: 40, heldout: 80 },
 } as const;
 
 export const DESKTOP_VIEWPORT = { w: 1280, h: 800 } as const;
@@ -58,8 +58,12 @@ export const DRAFTED_BY = /^drafted-by:[\w.:/-]+$/;
 export const ManifestSchema = z.object({
   version: z.string().min(1),
   createdAt: z.string().min(1),
+  /** PRNG seed used to generate the dev/heldout split. */
+  seed: z.number().int().optional(),
   /** Heldout case ids (A1 §7: the A2 runner refuses them unless `--final`). */
   heldout: z.array(z.string()).optional(),
+  /** Fixed 8-case dev smoke set (1 per category) for `--smoke`. */
+  smokeDev: z.array(z.string()).optional(),
   files: z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/)),
 });
 export type Manifest = z.infer<typeof ManifestSchema>;
@@ -171,39 +175,205 @@ function mulberry32(seed: number) {
 export const stratum = (c: BenchmarkCase) =>
   `${c.source}:${c.category}:${isMobile(c) ? "mobile" : "desktop"}`;
 
+export interface StratifiedHeldoutOptions {
+  /** Case IDs that should remain in `dev` (for real cases, pins the entire app group). */
+  pinnedDevIds?: ReadonlySet<string>;
+}
+
+/** Shuffle an array in-place using Fisher-Yates and the provided PRNG. */
+function shuffleInPlace<T>(arr: T[], rand: () => number): void {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [arr[i], arr[j]] = [arr[j] as T, arr[i] as T];
+  }
+}
+
 /**
- * Stratified split: each stratum (source × category × viewport) gets its share of heldout cases
- * by largest remainder, so the total is exactly `heldout`; members are chosen by a seeded shuffle.
- * Returns the heldout ids, sorted.
+ * Group-aware real heldout selection: all screens sharing `license.sourceUrl` stay on the same
+ * side of the split. Groups containing any pinned dev case stay in `dev`. Among the remaining
+ * groups, picks a deterministically seeded subset whose total case count is closest to
+ * `targetQuota` while leaving a valid synthetic quota (`0 <= totalHeldout - realCount <= synCount`).
  */
-export function stratifiedHeldout(cases: BenchmarkCase[], heldout: number, seed: number): string[] {
-  if (heldout > cases.length) throw new Error(`heldout ${heldout} > ${cases.length} cases`);
-  const groups = new Map<string, BenchmarkCase[]>();
-  for (const c of [...cases].sort((a, b) => a.id.localeCompare(b.id))) {
-    const k = stratum(c);
-    groups.set(k, [...(groups.get(k) ?? []), c]);
+function selectRealHeldoutGroups(
+  realCases: readonly BenchmarkCase[],
+  targetQuota: number,
+  totalHeldout: number,
+  synCount: number,
+  pinnedDevIds: ReadonlySet<string>,
+  rand: () => number,
+): string[] {
+  const byApp = new Map<string, BenchmarkCase[]>();
+  for (const c of realCases) {
+    const appKey = c.license.sourceUrl ?? c.id;
+    const bucket = byApp.get(appKey);
+    if (bucket) bucket.push(c);
+    else byApp.set(appKey, [c]);
   }
-  const keys = [...groups.keys()].sort();
-  const quota = keys.map((k) => {
-    const exact = ((groups.get(k)?.length ?? 0) * heldout) / cases.length;
-    return { k, n: Math.floor(exact), rem: exact - Math.floor(exact) };
-  });
-  let left = heldout - quota.reduce((s, q) => s + q.n, 0);
-  for (const q of [...quota].sort((a, b) => b.rem - a.rem || a.k.localeCompare(b.k))) {
-    if (left-- <= 0) break;
-    q.n++;
+
+  const freeGroups: BenchmarkCase[][] = [];
+  for (const appKey of [...byApp.keys()].sort()) {
+    const group = byApp.get(appKey) ?? [];
+    if (group.some((c) => pinnedDevIds.has(c.id))) continue;
+    freeGroups.push(group);
   }
-  const rand = mulberry32(seed);
-  const out: string[] = [];
-  for (const { k, n } of quota) {
-    const members = [...(groups.get(k) ?? [])];
-    for (let i = members.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [members[i], members[j]] = [members[j] as BenchmarkCase, members[i] as BenchmarkCase];
+
+  shuffleInPlace(freeGroups, rand);
+
+  const maxSum = freeGroups.reduce((s, g) => s + g.length, 0);
+  // dp[s] = index in freeGroups of the group used to first reach sum s (-2 for s=0, -1 unreachable)
+  const dp = new Int32Array(maxSum + 1).fill(-1);
+  dp[0] = -2;
+  for (let i = 0; i < freeGroups.length; i++) {
+    const w = (freeGroups[i] as BenchmarkCase[]).length;
+    for (let s = maxSum; s >= w; s--) {
+      if (dp[s] === -1 && dp[s - w] !== -1) {
+        dp[s] = i;
+      }
     }
-    out.push(...members.slice(0, n).map((c) => c.id));
   }
-  return out.sort();
+
+  let bestSum = -1;
+  let bestDist = Number.POSITIVE_INFINITY;
+  for (let s = 0; s <= maxSum; s++) {
+    if (dp[s] === -1) continue;
+    const synNeeded = totalHeldout - s;
+    if (synNeeded < 0 || synNeeded > synCount) continue;
+    const dist = Math.abs(s - targetQuota);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestSum = s;
+    }
+  }
+
+  if (bestSum < 0) {
+    throw new Error(
+      `Cannot satisfy heldout=${totalHeldout} with pinned real dev cases (max unpinned real=${maxSum}, synthetic=${synCount}).`,
+    );
+  }
+
+  const chosenIds: string[] = [];
+  let rem = bestSum;
+  while (rem > 0) {
+    const idx = dp[rem] as number;
+    const group = freeGroups[idx] as BenchmarkCase[];
+    for (const c of group) chosenIds.push(c.id);
+    rem -= group.length;
+  }
+  return chosenIds;
+}
+
+/**
+ * Stratified split:
+ * - Splits synthetic and real quotas proportionally using largest-remainder.
+ * - For real cases, groups by app (`license.sourceUrl ?? id`) so screens from the same app never
+ *   leak across dev and heldout; pinned dev apps stay in dev.
+ * - For synthetic cases, stratifies by `source:category:viewport` with largest-remainder quotas
+ *   and a seeded shuffle, keeping pinned dev cases in dev when quota allows.
+ * Returns the heldout ids, sorted, of exact length `heldout`.
+ */
+export function stratifiedHeldout(
+  cases: BenchmarkCase[],
+  heldout: number,
+  seed: number,
+  opts?: StratifiedHeldoutOptions,
+): string[] {
+  if (heldout < 0 || heldout > cases.length) {
+    throw new Error(`heldout ${heldout} out of range for ${cases.length} cases`);
+  }
+  if (heldout === 0 || cases.length === 0) return [];
+
+  const sorted = [...cases].sort((a, b) => a.id.localeCompare(b.id));
+  const synCases = sorted.filter((c) => c.source === "synthetic");
+  const realCases = sorted.filter((c) => c.source === "real");
+  const pinnedDevIds = opts?.pinnedDevIds ?? new Set<string>();
+  const rand = mulberry32(seed);
+
+  // Proportional synthetic vs real quotas via largest-remainder.
+  const synExact = (synCases.length * heldout) / sorted.length;
+  const realExact = (realCases.length * heldout) / sorted.length;
+  let realQuota = Math.floor(realExact);
+  const leftSource = heldout - Math.floor(synExact) - realQuota;
+  if (leftSource > 0 && realExact - realQuota > synExact - Math.floor(synExact)) {
+    realQuota += leftSource;
+  }
+
+  // 1. Real cases: group-aware split by app (`license.sourceUrl ?? id`).
+  const realHeldoutIds =
+    realCases.length > 0
+      ? selectRealHeldoutGroups(realCases, realQuota, heldout, synCases.length, pinnedDevIds, rand)
+      : [];
+
+  // 2. Synthetic cases: stratified by category × viewport with largest-remainder quotas.
+  const synQuota = heldout - realHeldoutIds.length;
+  const synHeldoutIds: string[] = [];
+  if (synQuota > 0 && synCases.length > 0) {
+    const groups = new Map<string, BenchmarkCase[]>();
+    for (const c of synCases) {
+      const k = stratum(c);
+      const bucket = groups.get(k);
+      if (bucket) bucket.push(c);
+      else groups.set(k, [c]);
+    }
+    const keys = [...groups.keys()].sort();
+    const quota = keys.map((k) => {
+      const exact = ((groups.get(k)?.length ?? 0) * synQuota) / synCases.length;
+      return { k, n: Math.floor(exact), rem: exact - Math.floor(exact) };
+    });
+    let left = synQuota - quota.reduce((s, q) => s + q.n, 0);
+    for (const q of [...quota].sort((a, b) => b.rem - a.rem || a.k.localeCompare(b.k))) {
+      if (left-- <= 0) break;
+      q.n++;
+    }
+    for (const { k, n } of quota) {
+      const members = groups.get(k) ?? [];
+      const freeMembers = members.filter((c) => !pinnedDevIds.has(c.id));
+      const pinnedMembers = members.filter((c) => pinnedDevIds.has(c.id));
+      shuffleInPlace(freeMembers, rand);
+      shuffleInPlace(pinnedMembers, rand);
+      const ordered = [...freeMembers, ...pinnedMembers];
+      synHeldoutIds.push(...ordered.slice(0, n).map((c) => c.id));
+    }
+  }
+
+  return [...realHeldoutIds, ...synHeldoutIds].sort();
+}
+
+/**
+ * Selects a fixed dev smoke set: 1 dev case per category in `CATEGORIES`, preferring a `real` dev
+ * case when a category has one, otherwise the first sorted `dev` case in that category.
+ * Returns case IDs sorted lexicographically.
+ */
+export function selectSmokeDev(
+  cases: readonly BenchmarkCase[],
+  heldout: ReadonlySet<string>,
+): string[] {
+  const devCases = cases.filter((c) => !heldout.has(c.id));
+  const picked: string[] = [];
+  for (const cat of CATEGORIES) {
+    const inCat = devCases
+      .filter((c) => c.category === cat)
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const preferred = inCat.find((c) => c.source === "real") ?? inCat[0];
+    if (preferred) picked.push(preferred.id);
+  }
+  return picked.sort();
+}
+
+/** Reads `manifest.json` from `datasetDir` and returns its `smokeDev` case IDs. */
+export function loadSmokeDevIds(datasetDir: string): string[] {
+  const manifestPath = join(datasetDir, "manifest.json");
+  if (!existsSync(manifestPath)) {
+    throw new Error(
+      `Cannot use --smoke: manifest.json not found in ${datasetDir}. Run "pnpm bench:freeze" first.`,
+    );
+  }
+  const manifest = ManifestSchema.parse(JSON.parse(readFileSync(manifestPath, "utf8")));
+  if (!manifest.smokeDev || manifest.smokeDev.length === 0) {
+    throw new Error(
+      `Cannot use --smoke: manifest.json in ${datasetDir} has no smokeDev case IDs. Re-run "pnpm bench:freeze".`,
+    );
+  }
+  return manifest.smokeDev;
 }
 
 /** Stable JSON for case files: two-space indent, trailing newline. */

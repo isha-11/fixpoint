@@ -1,7 +1,7 @@
 {
   "id": "real-0009",
   "source": "real",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "screenshotPath": "img/real-0009.png",

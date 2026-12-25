@@ -1,7 +1,7 @@
 {
   "id": "syn-0065",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dashboard",
   "input": {
     "description": "An HR overview with headcount and open roles metrics, a hiring pipeline card showing candidates at each stage with bars, and a list of people on leave this week.",

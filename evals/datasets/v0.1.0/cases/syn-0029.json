@@ -1,7 +1,7 @@
 {
   "id": "syn-0029",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "A mobile banking home screen with the account balance at the top, send and request buttons, and a list of recent transactions with merchant, date and signed amount.",

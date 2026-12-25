@@ -1,7 +1,7 @@
 {
   "id": "syn-0005",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "form",
   "input": {
     "description": "A minimal forgot-password card with one email field, an explanation that a reset link will be sent, a send-link button and a back-to-sign-in link.",

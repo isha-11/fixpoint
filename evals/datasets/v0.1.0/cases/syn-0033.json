@@ -1,7 +1,7 @@
 {
   "id": "syn-0033",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "navigation",
   "input": {
     "description": "An account settings page with a vertical list of section links on the left (profile, account, notifications, billing, security) with one marked active, and the profile form on the right.",

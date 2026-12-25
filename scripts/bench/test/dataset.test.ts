@@ -9,8 +9,10 @@ import {
   hashFiles,
   lintDescription,
   loadCases,
+  loadSmokeDevIds,
   MOBILE_VIEWPORT,
   nextId,
+  selectSmokeDev,
   sha256,
   stratifiedHeldout,
   stratum,
@@ -56,8 +58,25 @@ function fullDataset(): BenchmarkCase[] {
       );
     }
   }
-  for (let i = 1; i <= TARGETS.real; i++) {
-    out.push(mk(`real-${String(i).padStart(4, "0")}`, { category: CATEGORIES[i % 8] as Category }));
+  const realApps: [string, number][] = [
+    ["https://github.com/go-gitea/gitea/tree/abc", 4],
+    ["https://github.com/louislam/uptime-kuma/tree/def", 3],
+    ["https://github.com/actualbudget/actual/tree/ghi", 4],
+    ["https://github.com/umami-software/umami/tree/jkl", 5],
+    ["https://github.com/Lissy93/dashy/tree/mno", 1],
+    ["https://github.com/excalidraw/excalidraw/tree/pqr", 3],
+  ];
+  let r = 1;
+  for (const [sourceUrl, count] of realApps) {
+    for (let i = 0; i < count; i++) {
+      out.push(
+        mk(`real-${String(r).padStart(4, "0")}`, {
+          category: CATEGORIES[r % 8] as Category,
+          license: { spdx: "MIT", sourceUrl },
+        }),
+      );
+      r++;
+    }
   }
   return out;
 }
@@ -106,29 +125,109 @@ describe("nextId", () => {
 });
 
 describe("stratifiedHeldout", () => {
-  it("picks exactly 40 of 120, proportionally per stratum, deterministically", () => {
+  it("picks exactly 80 of 120 (67 syn + 13 real), proportionally per synthetic stratum, deterministically", () => {
     const cases = fullDataset();
     expect(cases).toHaveLength(120);
+    expect(TARGETS.split).toEqual({ dev: 40, heldout: 80 });
+
     const a = stratifiedHeldout(cases, TARGETS.split.heldout, 7);
-    expect(a).toHaveLength(40);
-    expect(new Set(a).size).toBe(40);
+    expect(a).toHaveLength(80);
+    expect(new Set(a).size).toBe(80);
     expect(stratifiedHeldout(cases, TARGETS.split.heldout, 7)).toEqual(a);
     expect(stratifiedHeldout(cases, TARGETS.split.heldout, 8)).not.toEqual(a);
 
-    // Each stratum's heldout share is within one case of a third.
     const held = new Set(a);
+    const heldSyn = cases.filter((c) => c.source === "synthetic" && held.has(c.id));
+    const heldReal = cases.filter((c) => c.source === "real" && held.has(c.id));
+    expect(heldSyn).toHaveLength(67);
+    expect(heldReal).toHaveLength(13);
+
+    // Each synthetic stratum's heldout share is within one case of 67/100.
     const groups = new Map<string, { n: number; h: number }>();
-    for (const c of cases) {
+    for (const c of cases.filter((x) => x.source === "synthetic")) {
       const g = groups.get(stratum(c)) ?? { n: 0, h: 0 };
       g.n++;
       if (held.has(c.id)) g.h++;
       groups.set(stratum(c), g);
     }
-    for (const [k, g] of groups) expect(Math.abs(g.h - g.n / 3), k).toBeLessThan(1);
+    for (const [k, g] of groups) {
+      expect(Math.abs(g.h - (g.n * 67) / 100), k).toBeLessThan(1);
+    }
+  });
+
+  it("keeps real app groups intact with zero sourceUrl overlap and respects pinnedDevIds", () => {
+    const cases = fullDataset();
+    const pinnedDevIds = new Set(["real-0001", "real-0005"]);
+    const heldIds = stratifiedHeldout(cases, TARGETS.split.heldout, 20261207, { pinnedDevIds });
+    const held = new Set(heldIds);
+
+    const devReal = cases.filter((c) => c.source === "real" && !held.has(c.id));
+    const heldReal = cases.filter((c) => c.source === "real" && held.has(c.id));
+    expect(devReal).toHaveLength(7);
+    expect(heldReal).toHaveLength(13);
+
+    const devApps = new Set(devReal.map((c) => c.license.sourceUrl));
+    const heldApps = new Set(heldReal.map((c) => c.license.sourceUrl));
+    for (const app of devApps) {
+      expect(heldApps.has(app)).toBe(false);
+    }
+    expect(devApps).toEqual(
+      new Set([
+        "https://github.com/go-gitea/gitea/tree/abc",
+        "https://github.com/louislam/uptime-kuma/tree/def",
+      ]),
+    );
   });
 
   it("refuses more heldout cases than there are cases", () => {
     expect(() => stratifiedHeldout([mk("syn-0001")], 2, 1)).toThrow();
+  });
+});
+
+describe("selectSmokeDev and loadSmokeDevIds", () => {
+  it("picks 8 dev cases covering all 8 categories, preferring real dev cases when available", () => {
+    const cases = fullDataset();
+    const heldIds = stratifiedHeldout(cases, TARGETS.split.heldout, 20261207, {
+      pinnedDevIds: new Set(["real-0001", "real-0005"]),
+    });
+    const held = new Set(heldIds);
+    const smoke = selectSmokeDev(cases, held);
+
+    expect(smoke).toHaveLength(8);
+    expect(smoke).toEqual([...smoke].sort());
+
+    const byId = new Map(cases.map((c) => [c.id, c] as const));
+    const cats = new Set<Category>();
+    for (const id of smoke) {
+      expect(held.has(id)).toBe(false);
+      const c = byId.get(id);
+      expect(c).toBeDefined();
+      if (c) cats.add(c.category);
+    }
+    expect(cats).toEqual(new Set(CATEGORIES));
+  });
+
+  it("reads smokeDev from manifest.json and throws clear errors when missing", () => {
+    const dir = mkdtempSync(join(tmpdir(), "fixpoint-smoke-"));
+    dirs.push(dir);
+    expect(() => loadSmokeDevIds(dir)).toThrow(/manifest\.json not found/i);
+
+    writeFileSync(
+      join(dir, "manifest.json"),
+      JSON.stringify({ version: "v0.1.0", createdAt: "2026-12-25", files: {} }),
+    );
+    expect(() => loadSmokeDevIds(dir)).toThrow(/no smokeDev/i);
+
+    writeFileSync(
+      join(dir, "manifest.json"),
+      JSON.stringify({
+        version: "v0.1.0",
+        createdAt: "2026-12-25",
+        smokeDev: ["real-0001", "syn-0001"],
+        files: {},
+      }),
+    );
+    expect(loadSmokeDevIds(dir)).toEqual(["real-0001", "syn-0001"]);
   });
 });
 

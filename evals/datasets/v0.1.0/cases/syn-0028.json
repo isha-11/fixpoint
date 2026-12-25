@@ -1,7 +1,7 @@
 {
   "id": "syn-0028",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "data",
   "input": {
     "description": "A mobile order details screen with an order number and status badge, a list of three items with quantity and price, delivery address, and a cost breakdown ending in the total.",

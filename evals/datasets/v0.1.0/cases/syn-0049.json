@@ -1,7 +1,7 @@
 {
   "id": "syn-0049",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "A blog index with a page heading, category filter tabs, and a three-column grid of article cards with an image placeholder, category badge, title, excerpt, date and reading time.",

@@ -1,7 +1,7 @@
 {
   "id": "syn-0098",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "dark",
   "input": {
     "description": "A dark-mode video streaming home with a featured banner placeholder showing a title, description and play and more-info buttons, followed by a row of thumbnail placeholders under a section title.",

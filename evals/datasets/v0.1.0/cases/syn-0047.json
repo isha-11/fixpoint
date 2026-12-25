@@ -1,7 +1,7 @@
 {
   "id": "syn-0047",
   "source": "synthetic",
-  "split": "dev",
+  "split": "heldout",
   "category": "marketing",
   "input": {
     "description": "An online shop product page with a large image placeholder and thumbnails on the left, and on the right the product name, rating, price, size choices as toggle buttons, a quantity field and an add-to-cart button.",

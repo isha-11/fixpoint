@@ -1,0 +1,204 @@
+import { createGrader, type Grader } from "@fixpoint/graders";
+import { beforeAll, describe, expect, it } from "vitest";
+import { runWorkflow } from "../src/loop.js";
+import type { GenerateCallInput, ModelCaller, WorkflowStep } from "../src/types.js";
+
+const VIEWPORT = { w: 1280, h: 800 };
+
+const FLAWED_TSX = [
+  "```tsx",
+  "export default function FlawedCard() {",
+  "  return (",
+  '    <main className="p-6 bg-[#ff0000]">',
+  "      <h1>Welcome</h1>",
+  '      <button type="button" className="px-4 py-2 text-[#ffffff]">',
+  "        Continue",
+  "      </button>",
+  "    </main>",
+  "  );",
+  "}",
+  "```",
+].join("\n");
+
+const CLEAN_TSX = [
+  "```tsx",
+  'import { Button } from "@/components/ui/button";',
+  'import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";',
+  "",
+  "export default function CleanCard() {",
+  "  return (",
+  '    <main className="min-h-screen bg-background p-6 text-foreground">',
+  '      <Card className="mx-auto max-w-md">',
+  "        <CardHeader>",
+  "          <CardTitle>Welcome</CardTitle>",
+  "        </CardHeader>",
+  "        <CardContent>",
+  "          <Button>Continue</Button>",
+  "        </CardContent>",
+  "      </Card>",
+  "    </main>",
+  "  );",
+  "}",
+  "```",
+].join("\n");
+
+const BROKEN_COMPILE_TSX = [
+  "```tsx",
+  'import { readFileSync } from "node:fs";',
+  "export default function Broken() {",
+  "  const x: number = readFileSync('x', 'utf8');",
+  "  return <main>{x}</main>;",
+  "}",
+  "```",
+].join("\n");
+
+function messageText(call: GenerateCallInput): string {
+  return call.messages
+    .map((m) => {
+      if (typeof m.content === "string") return m.content;
+      return m.content.map((p) => (p.type === "text" ? p.text : `[${p.type}]`)).join("\n");
+    })
+    .join("\n");
+}
+
+describe("runWorkflow", () => {
+  let grader: Grader;
+
+  beforeAll(async () => {
+    grader = await createGrader({ render: { mode: "local" } });
+  });
+
+  it("repairs a flawed candidate on iteration 2, improves score, and passes exact violations in repair prompt", async () => {
+    const calls: GenerateCallInput[] = [];
+    const seenSteps: WorkflowStep[] = [];
+
+    const caller: ModelCaller = async (call) => {
+      calls.push(call);
+      if (calls.length === 1) {
+        return {
+          text: FLAWED_TSX,
+          usage: { inputTokens: 100, outputTokens: 50, totalTokens: 150 },
+        };
+      }
+      return {
+        text: CLEAN_TSX,
+        usage: { inputTokens: 200, outputTokens: 80, totalTokens: 280 },
+      };
+    };
+
+    const result = await runWorkflow(
+      {
+        caseId: "repair-test",
+        description: "A welcome card with a Continue button.",
+        viewport: VIEWPORT,
+      },
+      {
+        grader,
+        caller,
+        maxIterations: 3,
+        targetScore: 0.98,
+        onStep: (step) => {
+          seenSteps.push(step);
+        },
+      },
+    );
+
+    expect(calls).toHaveLength(2);
+    expect(result.steps).toHaveLength(2);
+    expect(seenSteps).toHaveLength(2);
+    expect(result.steps[0]?.phase).toBe("generate");
+    expect(result.steps[1]?.phase).toBe("repair");
+
+    // Repair prompt must contain exact violations from iteration 1
+    const repairPrompt = messageText(calls[1] as GenerateCallInput);
+    expect(repairPrompt).toContain("replace raw <button> with Button");
+    expect(repairPrompt).toContain('replace hardcoded "bg-[#ff0000]"');
+
+    // Iteration 2 must improve score and be chosen as best
+    expect(result.steps[1]?.report.composite).toBeGreaterThan(
+      result.steps[0]?.report.composite ?? 0,
+    );
+    expect(result.best.iteration).toBe(2);
+    expect(result.stoppedReason).toBe("target_reached");
+    expect(result.totalUsage).toEqual({
+      inputTokens: 300,
+      outputTokens: 130,
+      totalTokens: 430,
+    });
+  });
+
+  it("stops early on iteration 1 when targetScore is already reached", async () => {
+    let callCount = 0;
+    const caller: ModelCaller = async () => {
+      callCount++;
+      return { text: CLEAN_TSX };
+    };
+
+    const result = await runWorkflow(
+      {
+        description: "A welcome card with a Continue button.",
+        viewport: VIEWPORT,
+      },
+      {
+        grader,
+        caller,
+        maxIterations: 3,
+        targetScore: 0.95,
+      },
+    );
+
+    expect(callCount).toBe(1);
+    expect(result.steps).toHaveLength(1);
+    expect(result.best.iteration).toBe(1);
+    expect(result.stoppedReason).toBe("target_reached");
+  });
+
+  it("preserves the best-scoring candidate when a later repair iteration regresses", async () => {
+    let callCount = 0;
+    const caller: ModelCaller = async () => {
+      callCount++;
+      if (callCount === 1) return { text: FLAWED_TSX };
+      return { text: BROKEN_COMPILE_TSX };
+    };
+
+    const result = await runWorkflow(
+      {
+        description: "A welcome card with a Continue button.",
+        viewport: VIEWPORT,
+      },
+      {
+        grader,
+        caller,
+        maxIterations: 2,
+        targetScore: 0.99,
+      },
+    );
+
+    expect(callCount).toBe(2);
+    expect(result.steps).toHaveLength(2);
+    expect(result.steps[0]?.report.composite).toBeGreaterThan(0);
+    expect(result.steps[1]?.report.gatedBy).toBe("compile");
+    expect(result.steps[1]?.report.composite).toBe(0);
+    expect(result.best.iteration).toBe(1);
+    expect(result.stoppedReason).toBe("max_iterations");
+  });
+
+  it("throws clear validation errors on invalid input or options", async () => {
+    const noopCaller: ModelCaller = async () => ({ text: CLEAN_TSX });
+
+    await expect(
+      runWorkflow({ viewport: VIEWPORT }, { grader, caller: noopCaller }),
+    ).rejects.toThrow(/description.*screenshot/i);
+
+    await expect(
+      runWorkflow({ description: "Hello", viewport: VIEWPORT }, { grader }),
+    ).rejects.toThrow(/caller.*model/i);
+
+    await expect(
+      runWorkflow(
+        { description: "Hello", viewport: VIEWPORT },
+        { grader, caller: noopCaller, maxIterations: 0 },
+      ),
+    ).rejects.toThrow(/maxIterations/i);
+  });
+});

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0087",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A documentation page with a left sidebar of grouped section links, a centre column with a breadcrumb, title, text and a code block, and a right on-this-page list of anchors.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0087.tsx",
+    "screenshotPath": "img/syn-0087.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

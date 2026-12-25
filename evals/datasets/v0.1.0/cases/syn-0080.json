@@ -1,0 +1,25 @@
+{
+  "id": "syn-0080",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A mobile payment failed screen with a warning icon, an explanation that the card was declined, the amount, and buttons to try again or use another payment method.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0080.tsx",
+    "screenshotPath": "img/syn-0080.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

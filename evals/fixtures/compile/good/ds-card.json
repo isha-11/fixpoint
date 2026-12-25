@@ -1,0 +1,12 @@
+{
+  "description": "Valid DS usage (Card, Badge, Button with real variants) type-checks with zero errors.",
+  "expect": {
+    "checks": [
+      {
+        "path": "compile.details.errors",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

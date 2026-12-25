@@ -1,0 +1,25 @@
+{
+  "id": "syn-0049",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A blog index with a page heading, category filter tabs, and a three-column grid of article cards with an image placeholder, category badge, title, excerpt, date and reading time.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0049.tsx",
+    "screenshotPath": "img/syn-0049.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

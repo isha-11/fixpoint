@@ -1,0 +1,25 @@
+{
+  "id": "syn-0025",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "description": "A schedule view with a month calendar on the left and, on the right, the selected day's appointments as a list showing time, title, location and attendee count.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0025.tsx",
+    "screenshotPath": "img/syn-0025.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

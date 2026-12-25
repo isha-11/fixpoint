@@ -1,0 +1,26 @@
+{
+  "id": "syn-0095",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode team chat with a channel list on the left, the channel header with member count, a stream of messages with names, times and text, and a message composer at the bottom.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0095.tsx",
+    "screenshotPath": "img/syn-0095.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0052",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A conference landing page with the event name, dates and city, a register button, and a schedule of the first day as a list of time slots with talk titles and speaker names.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0052.tsx",
+    "screenshotPath": "img/syn-0052.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

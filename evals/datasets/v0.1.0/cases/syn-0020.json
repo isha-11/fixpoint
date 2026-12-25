@@ -1,0 +1,25 @@
+{
+  "id": "syn-0020",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "description": "A transaction history list grouped under date headings, where each row shows a merchant icon, the merchant name and category, and a signed amount aligned to the right.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0020.tsx",
+    "screenshotPath": "img/syn-0020.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

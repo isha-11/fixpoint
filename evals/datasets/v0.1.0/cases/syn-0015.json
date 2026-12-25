@@ -1,0 +1,25 @@
+{
+  "id": "syn-0015",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "A mobile delivery address form with a back arrow and title in a top bar, stacked fields for name, phone, street, apartment, city and postcode, and a sticky save-address button at the bottom.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0015.tsx",
+    "screenshotPath": "img/syn-0015.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

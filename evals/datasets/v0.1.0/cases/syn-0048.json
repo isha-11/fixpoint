@@ -1,0 +1,25 @@
+{
+  "id": "syn-0048",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A social proof section with a row of four large statistics with labels, followed by a line of customer company names presented as a logo strip.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0048.tsx",
+    "screenshotPath": "img/syn-0048.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

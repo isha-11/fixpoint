@@ -1,0 +1,25 @@
+{
+  "id": "syn-0057",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A sales dashboard with a date-range label and a filled area chart of daily orders over the last thirty days on top, and a table of the five best-selling products with units and revenue below.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0057.tsx",
+    "screenshotPath": "img/syn-0057.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

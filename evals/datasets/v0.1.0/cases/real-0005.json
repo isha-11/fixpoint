@@ -1,0 +1,23 @@
+{
+  "id": "real-0005",
+  "source": "real",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "screenshotPath": "img/real-0005.png",
+    "description": "An uptime monitoring dashboard with a list of seven monitored services on the left, each with an uptime percentage pill and a row of status bars. The main area shows counts for up, down, maintenance, unknown and paused, then a table of recent status events with coloured up and down badges.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Uptime Kuma contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/louislam/uptime-kuma/tree/949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:uptime-kuma@2.5.13"
+  ]
+}

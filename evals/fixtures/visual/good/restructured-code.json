@@ -1,0 +1,13 @@
+{
+  "description": "Different code (components, reordered classes) that renders the same page.",
+  "reference": "../refs/pricing.tsx",
+  "expect": {
+    "graders": {
+      "visual": {
+        "score": {
+          "min": 0.99
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0054",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A mobile pricing page with a plan switch between monthly and yearly and two stacked plan cards, the second marked as recommended, each with a price, features and a button.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0054.tsx",
+    "screenshotPath": "img/syn-0054.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

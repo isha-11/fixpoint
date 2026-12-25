@@ -1,0 +1,17 @@
+{
+  "description": "An external image is blocked by the sandbox. The CSP console error is not counted; the attempt is reported in networkAttempts.",
+  "expect": {
+    "checks": [
+      {
+        "path": "render.details.networkAttempts.length",
+        "op": ">=",
+        "value": 1
+      },
+      {
+        "path": "render.details.consoleErrors.length",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

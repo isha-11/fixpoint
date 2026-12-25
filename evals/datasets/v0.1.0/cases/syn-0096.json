@@ -1,0 +1,26 @@
+{
+  "id": "syn-0096",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode pricing page with two plan cards, free and pro, the pro card outlined and labelled best value, each with a price, feature list and button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0096.tsx",
+    "screenshotPath": "img/syn-0096.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

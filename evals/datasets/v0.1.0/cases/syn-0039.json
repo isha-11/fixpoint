@@ -1,0 +1,25 @@
+{
+  "id": "syn-0039",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A mobile site with an open navigation menu under the header, listing large links to the main sections, a get-started button, and a close button in the header.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0039.tsx",
+    "screenshotPath": "img/syn-0039.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0037",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A command palette panel centred over a dimmed page, with a search field, groups of suggestions and settings that list actions with icons and keyboard shortcuts.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0037.tsx",
+    "screenshotPath": "img/syn-0037.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0001",
+  "source": "real",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "screenshotPath": "img/real-0001.png",
+    "description": "An issue tracker for a code repository showing nine open issues, each with a title, a coloured label and who opened it. Above the list sit repository tabs, a search bar, filter dropdowns and a New Issue button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Gitea contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/go-gitea/gitea/tree/0b5dfdeeeaadf6350314246c5936b53cce38170c"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:gitea@v28.4.0"
+  ]
+}

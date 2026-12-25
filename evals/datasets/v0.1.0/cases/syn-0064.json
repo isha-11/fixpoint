@@ -1,0 +1,25 @@
+{
+  "id": "syn-0064",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A marketing campaigns dashboard with tabs for active, scheduled and finished campaigns, and a table of active campaigns with channel badge, sent count, open rate and click rate.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0064.tsx",
+    "screenshotPath": "img/syn-0064.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

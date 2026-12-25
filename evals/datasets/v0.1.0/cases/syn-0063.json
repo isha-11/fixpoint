@@ -1,0 +1,25 @@
+{
+  "id": "syn-0063",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A server monitoring view with a line chart of request latency over twenty-four hours and a grid of four host cards showing CPU, memory and disk usage as labelled progress bars.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0063.tsx",
+    "screenshotPath": "img/syn-0063.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

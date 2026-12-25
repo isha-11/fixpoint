@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.vercel/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests & eval scratch
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+evals/results/**/*.partial.jsonl
+evals/.cache/
+evals/tmp/
+evals/fixtures/validate.report.*.json
+packages/render-harness/.scratch/
+packages/render-harness/acceptance/
+
+# Local data & logs
+*.sqlite
+*.db
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

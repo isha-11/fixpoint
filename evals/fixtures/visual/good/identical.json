@@ -1,0 +1,11 @@
+{
+  "description": "The reference itself: SSIM 1.",
+  "reference": "../refs/pricing.tsx",
+  "expect": {
+    "graders": {
+      "visual": {
+        "score": 1
+      }
+    }
+  }
+}

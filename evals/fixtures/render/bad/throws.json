@@ -1,0 +1,13 @@
+{
+  "description": "A TypeError during render: nothing mounts and a page error is recorded.",
+  "expect": {
+    "gatedBy": "render",
+    "checks": [
+      {
+        "path": "render.details.mounted",
+        "op": "==",
+        "value": false
+      }
+    ]
+  }
+}

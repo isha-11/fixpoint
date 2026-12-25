@@ -1,0 +1,21 @@
+{
+  "description": "An h1/p hero with no DS components: components not applicable, composite still ≥ 0.95 (ADR 0007).",
+  "reference": "no-components.tsx",
+  "expect": {
+    "graders": {
+      "components": {
+        "applicable": false
+      }
+    },
+    "composite": {
+      "min": 0.95
+    },
+    "checks": [
+      {
+        "path": "report.weights.components",
+        "op": "==",
+        "value": 0
+      }
+    ]
+  }
+}

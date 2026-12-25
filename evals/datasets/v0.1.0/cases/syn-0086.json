@@ -1,0 +1,25 @@
+{
+  "id": "syn-0086",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A bento-style feature grid with tiles of different sizes: one large tile spanning two columns and two rows, two wide tiles and three small tiles, each with a title and a short line.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0086.tsx",
+    "screenshotPath": "img/syn-0086.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

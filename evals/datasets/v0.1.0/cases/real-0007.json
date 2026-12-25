@@ -1,0 +1,23 @@
+{
+  "id": "real-0007",
+  "source": "real",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "screenshotPath": "img/real-0007.png",
+    "description": "A mobile uptime dashboard with a quick stats card counting up, down, maintenance, unknown and paused monitors. Below is a list of recent events as cards with a service name, an up or down badge and a timestamp, and a bottom tab bar.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Uptime Kuma contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/louislam/uptime-kuma/tree/949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:uptime-kuma@2.5.13"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0015",
+  "source": "real",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "screenshotPath": "img/real-0015.png",
+    "description": "A modal dialog asking the user to replace the default password, over a dimmed analytics dashboard. The dialog has a title, a short explanation, current, new and confirm password fields with show toggles, and a Save button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Umami Software contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/umami-software/umami/tree/4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:umami@v3.5.1"
+  ]
+}

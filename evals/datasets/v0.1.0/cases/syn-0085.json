@@ -1,0 +1,25 @@
+{
+  "id": "syn-0085",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "An email client with three resizable panes: folders on the left, a message list with sender, subject and preview in the middle, and the open message on the right.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0085.tsx",
+    "screenshotPath": "img/syn-0085.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

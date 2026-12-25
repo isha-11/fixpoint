@@ -1,0 +1,25 @@
+{
+  "id": "syn-0083",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A photo gallery with a heading and filter buttons above a four-column grid of image placeholders in mixed heights, each with a caption underneath.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0083.tsx",
+    "screenshotPath": "img/syn-0083.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

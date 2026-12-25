@@ -1,0 +1,9 @@
+{
+  "description": "A reference-quality DS screen graded against itself: composite ≥ 0.95.",
+  "reference": "login-card.tsx",
+  "expect": {
+    "composite": {
+      "min": 0.95
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0004",
+  "source": "real",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "screenshotPath": "img/real-0004.png",
+    "description": "A mobile code repository page with a header, watch, star and fork buttons, and tabs for code, issues and pull requests. Below are the repository description and stats, a branch selector, a file finder and a short list of files with their last commit.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Gitea contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/go-gitea/gitea/tree/0b5dfdeeeaadf6350314246c5936b53cce38170c"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:gitea@v28.4.0"
+  ]
+}

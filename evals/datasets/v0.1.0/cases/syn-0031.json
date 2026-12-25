@@ -1,0 +1,25 @@
+{
+  "id": "syn-0031",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A marketing site header with a logo on the left, a horizontal menu of Product, Solutions, Pricing and Docs in the middle, and sign-in and get-started buttons on the right, above a short centred hero headline.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0031.tsx",
+    "screenshotPath": "img/syn-0031.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

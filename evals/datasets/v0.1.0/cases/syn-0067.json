@@ -1,0 +1,26 @@
+{
+  "id": "syn-0067",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A dark-mode investment portfolio dashboard with the total value and daily change, a line chart of value over a year, and a holdings table with asset, allocation bar, price and change.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0067.tsx",
+    "screenshotPath": "img/syn-0067.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

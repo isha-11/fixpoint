@@ -1,0 +1,17 @@
+{
+  "description": "DS Button and Label, but a raw checkbox, select and hr: ratio below 0.9.",
+  "expect": {
+    "checks": [
+      {
+        "path": "components.details.rawElements[].suggested",
+        "op": "includes",
+        "value": "Checkbox"
+      },
+      {
+        "path": "components.details.rawElements[].suggested",
+        "op": "includes",
+        "value": "NativeSelect"
+      }
+    ]
+  }
+}

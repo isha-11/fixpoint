@@ -1,0 +1,23 @@
+{
+  "id": "real-0011",
+  "source": "real",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "screenshotPath": "img/real-0011.png",
+    "description": "A first-run welcome screen on a soft wavy background with a large purple heading and two short paragraphs. Below are password and confirm password fields, a show password checkbox, a demo link and an OK button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Actual Budget contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/actualbudget/actual/tree/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:actual@v26.12.0"
+  ]
+}

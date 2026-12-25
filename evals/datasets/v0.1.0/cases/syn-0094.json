@@ -1,0 +1,26 @@
+{
+  "id": "syn-0094",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode web analytics page with four metric cards for visitors, page views, bounce rate and session length, and an area chart of visitors over two weeks.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0094.tsx",
+    "screenshotPath": "img/syn-0094.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

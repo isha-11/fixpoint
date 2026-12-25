@@ -1,0 +1,12 @@
+{
+  "description": "Mounts, then a state update at 2 s (inside the 3 s window) makes render throw.",
+  "expect": {
+    "checks": [
+      {
+        "path": "render.details.pageErrors.length",
+        "op": ">=",
+        "value": 1
+      }
+    ]
+  }
+}

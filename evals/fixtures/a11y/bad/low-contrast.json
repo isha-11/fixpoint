@@ -1,0 +1,12 @@
+{
+  "description": "Light grey text on white fails color-contrast (serious).",
+  "expect": {
+    "checks": [
+      {
+        "path": "a11y.details.violations[].id",
+        "op": "includes",
+        "value": "color-contrast"
+      }
+    ]
+  }
+}

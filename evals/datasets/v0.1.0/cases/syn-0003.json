@@ -1,0 +1,25 @@
+{
+  "id": "syn-0003",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "A checkout shipping step with a two-column address form on the left (name, street, city, postcode, country) and a choice of standard or express delivery, next to an order summary card listing three items and a total.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0003.tsx",
+    "screenshotPath": "img/syn-0003.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

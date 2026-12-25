@@ -1,0 +1,10 @@
+{
+  "description": "Inline style literals: React numbers are pixels, hex colors are hardcoded.",
+  "expect": {
+    "graders": {
+      "tokens": {
+        "score": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "syn-0100",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode mobile now-playing screen with a square artwork placeholder, the song and artist, a playback progress bar with elapsed and total time, and previous, play/pause and next buttons.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0100.tsx",
+    "screenshotPath": "img/syn-0100.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

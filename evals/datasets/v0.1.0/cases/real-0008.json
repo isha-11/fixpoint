@@ -1,0 +1,23 @@
+{
+  "id": "real-0008",
+  "source": "real",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "screenshotPath": "img/real-0008.png",
+    "description": "A monthly budget screen with a dark sidebar listing navigation and account balances. The main area has a month picker, a summary card with available funds and the amount left to budget, and a table of spending categories with budgeted, spent and balance columns.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Actual Budget contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/actualbudget/actual/tree/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:actual@v26.12.0"
+  ]
+}

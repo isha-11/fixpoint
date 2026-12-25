@@ -1,0 +1,25 @@
+{
+  "id": "syn-0090",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A mobile chat conversation with the contact's name and status in a top bar, alternating sent and received message bubbles with times, and a message field with a send button at the bottom.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0090.tsx",
+    "screenshotPath": "img/syn-0090.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

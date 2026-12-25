@@ -1,0 +1,17 @@
+{
+  "description": "Raw label/input/textarea/button where DS components exist.",
+  "expect": {
+    "graders": {
+      "components": {
+        "score": 0
+      }
+    },
+    "checks": [
+      {
+        "path": "components.details.rawElements[].suggested",
+        "op": "includes",
+        "value": "Textarea"
+      }
+    ]
+  }
+}

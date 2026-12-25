@@ -1,0 +1,25 @@
+{
+  "id": "syn-0007",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "Event registration: three selectable ticket options shown as bordered cards with prices, an attendee name and email, a quantity field, and a summary line with the total and a register button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0007.tsx",
+    "screenshotPath": "img/syn-0007.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

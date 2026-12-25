@@ -1,0 +1,23 @@
+{
+  "id": "real-0002",
+  "source": "real",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "screenshotPath": "img/real-0002.png",
+    "description": "An organisation profile page with an avatar, name and tagline above a row of tabs. The left column lists four repositories with descriptions and star, pull request and fork counts; the right column has New Repository and New Migration buttons plus Members and Teams panels.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Gitea contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/go-gitea/gitea/tree/0b5dfdeeeaadf6350314246c5936b53cce38170c"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:gitea@v28.4.0"
+  ]
+}

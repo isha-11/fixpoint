@@ -1,0 +1,25 @@
+{
+  "id": "syn-0055",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A mobile product page for a pair of headphones with an image placeholder, name, rating, price, colour choices, a short description and a full-width add-to-bag button.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0055.tsx",
+    "screenshotPath": "img/syn-0055.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

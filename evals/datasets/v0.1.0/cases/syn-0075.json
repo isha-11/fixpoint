@@ -1,0 +1,25 @@
+{
+  "id": "syn-0075",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A sign-up form after a failed submit, with an error summary at the top and inline error messages under the email and password fields, which are outlined as invalid.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0075.tsx",
+    "screenshotPath": "img/syn-0075.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

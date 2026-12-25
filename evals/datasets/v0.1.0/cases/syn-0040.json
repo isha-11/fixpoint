@@ -1,0 +1,25 @@
+{
+  "id": "syn-0040",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A mobile settings screen with a profile row at the top and grouped lists of rows for account, privacy, notifications and help, each with an icon, label and chevron.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0040.tsx",
+    "screenshotPath": "img/syn-0040.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

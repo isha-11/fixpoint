@@ -1,0 +1,8 @@
+{
+  "description": "Content exists in the DOM but nothing is visible: the content gate closes.",
+  "reference": "../good/no-components.tsx",
+  "expect": {
+    "composite": 0,
+    "gatedBy": "content"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0045",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A frequently asked questions page with a heading and intro on the left and an accordion of six questions on the right, with the first question expanded to show its answer.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0045.tsx",
+    "screenshotPath": "img/syn-0045.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

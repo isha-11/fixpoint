@@ -1,0 +1,25 @@
+{
+  "id": "syn-0074",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A file upload panel listing four files, two finished with check marks, one uploading with a progress bar and percentage, and one failed with an error message and a retry button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0074.tsx",
+    "screenshotPath": "img/syn-0074.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

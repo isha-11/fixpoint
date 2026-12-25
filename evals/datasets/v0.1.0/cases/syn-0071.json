@@ -1,0 +1,25 @@
+{
+  "id": "syn-0071",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A billing settings page showing a red error alert that the last payment failed with an update-card button, an informational alert about an upcoming price change, and the current plan card below.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0071.tsx",
+    "screenshotPath": "img/syn-0071.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

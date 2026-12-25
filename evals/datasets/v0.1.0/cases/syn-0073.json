@@ -1,0 +1,25 @@
+{
+  "id": "syn-0073",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A search results page where nothing matched: the search field still shows the query, and an empty state with an icon, a no-results message, suggestions and a clear-search button fills the area.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0073.tsx",
+    "screenshotPath": "img/syn-0073.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

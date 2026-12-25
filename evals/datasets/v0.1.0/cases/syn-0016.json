@@ -1,0 +1,25 @@
+{
+  "id": "syn-0016",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "description": "A team members table with a select-all checkbox, a row checkbox, initials avatar, name and email, a role badge and a last-active column, with an invite button and a search box above it.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0016.tsx",
+    "screenshotPath": "img/syn-0016.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

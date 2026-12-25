@@ -1,0 +1,23 @@
+{
+  "id": "real-0014",
+  "source": "real",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "screenshotPath": "img/real-0014.png",
+    "description": "A web analytics breakdown table listing site paths with visitors, visits, views, bounce rate and visit duration columns. It sits beside a sidebar of grouped navigation links, under filter, fields and date range controls.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Umami Software contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/umami-software/umami/tree/4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:umami@v3.5.1"
+  ]
+}

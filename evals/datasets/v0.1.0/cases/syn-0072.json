@@ -1,0 +1,25 @@
+{
+  "id": "syn-0072",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A confirmation dialog open over a dimmed project list, asking whether to delete a project permanently, explaining that the action cannot be undone, with cancel and delete buttons.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0072.tsx",
+    "screenshotPath": "img/syn-0072.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

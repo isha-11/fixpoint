@@ -1,0 +1,24 @@
+{
+  "id": "real-0013",
+  "source": "real",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "screenshotPath": "img/real-0013.png",
+    "description": "The same web analytics overview in a dark theme: sidebar navigation, a header with the site name and online count, five metric cards with trend badges and a daily bar chart.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Umami Software contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/umami-software/umami/tree/4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:umami@v3.5.1"
+  ]
+}

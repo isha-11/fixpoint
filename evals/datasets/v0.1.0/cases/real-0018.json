@@ -1,0 +1,24 @@
+{
+  "id": "real-0018",
+  "source": "real",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "screenshotPath": "img/real-0018.png",
+    "description": "A drawing app with a floating toolbar of drawing tools at the top and its main menu open on the left. The menu lists file and help actions with shortcuts, community links, and preferences for theme, language and canvas background.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Excalidraw contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/excalidraw/excalidraw/tree/b2b2815954f6561f0980bef8997750dabec16e87"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:excalidraw",
+    "image:excalidraw/excalidraw@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
+  ]
+}

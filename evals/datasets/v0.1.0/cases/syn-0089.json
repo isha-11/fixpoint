@@ -1,0 +1,25 @@
+{
+  "id": "syn-0089",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A mobile article page with a compact top bar, a category label, title, author and date, a wide image placeholder and several paragraphs with one subheading.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0089.tsx",
+    "screenshotPath": "img/syn-0089.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

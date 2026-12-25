@@ -1,0 +1,13 @@
+{
+  "description": "Renders fine (types are erased) but fails tsc: the compile gate sets composite 0.",
+  "reference": "../good/no-components.tsx",
+  "expect": {
+    "composite": 0,
+    "gatedBy": "compile",
+    "graders": {
+      "render": {
+        "pass": true
+      }
+    }
+  }
+}

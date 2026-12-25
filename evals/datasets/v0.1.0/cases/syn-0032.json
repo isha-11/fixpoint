@@ -1,0 +1,25 @@
+{
+  "id": "syn-0032",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "An app shell with a collapsible left sidebar holding the workspace name, grouped navigation links with icons, and the signed-in user at the bottom, next to a main area with a page title and an empty state.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0032.tsx",
+    "screenshotPath": "img/syn-0032.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0069",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A mobile expense tracker showing this month's spending against the budget, then a list of spending categories, each with an amount and a progress bar of its share.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0069.tsx",
+    "screenshotPath": "img/syn-0069.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0016",
+  "source": "real",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "screenshotPath": "img/real-0016.png",
+    "description": "A mobile web analytics overview with a menu button, account and site selectors, and the site name with an online count. Below are filter and date range controls and a two-column grid of metric cards with trend badges.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Umami Software contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/umami-software/umami/tree/4ec811d74d063710dc8f1785b629e8f02fe2c92b"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:umami@v3.5.1"
+  ]
+}

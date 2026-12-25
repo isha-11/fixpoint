@@ -1,0 +1,25 @@
+{
+  "id": "syn-0012",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "A create-project panel with a project name, a description, a template dropdown, a choice between private and public visibility with descriptions, and cancel and create buttons.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0012.tsx",
+    "screenshotPath": "img/syn-0012.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

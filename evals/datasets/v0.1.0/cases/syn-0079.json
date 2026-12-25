@@ -1,0 +1,25 @@
+{
+  "id": "syn-0079",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "feedback",
+  "input": {
+    "description": "A mobile permission prompt asking the user to turn on notifications, with a bell illustration in a circle, a heading, a short reason, and allow and not-now buttons.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0079.tsx",
+    "screenshotPath": "img/syn-0079.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

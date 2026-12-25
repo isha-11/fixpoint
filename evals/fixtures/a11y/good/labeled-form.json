@@ -1,0 +1,10 @@
+{
+  "description": "Labelled inputs and a named button: no WCAG violations.",
+  "expect": {
+    "graders": {
+      "a11y": {
+        "score": 1
+      }
+    }
+  }
+}

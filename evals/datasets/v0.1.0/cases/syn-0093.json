@@ -1,0 +1,26 @@
+{
+  "id": "syn-0093",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode sign-in card centred on the page with the product logo, email and password fields, a remember-me checkbox, a sign-in button and a single sign-on button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0093.tsx",
+    "screenshotPath": "img/syn-0093.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

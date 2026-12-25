@@ -1,0 +1,12 @@
+{
+  "description": "An icon-only button without a name fails button-name (critical).",
+  "expect": {
+    "checks": [
+      {
+        "path": "a11y.details.violations[].id",
+        "op": "includes",
+        "value": "button-name"
+      }
+    ]
+  }
+}

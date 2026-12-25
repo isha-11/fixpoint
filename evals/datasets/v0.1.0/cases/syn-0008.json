@@ -1,0 +1,25 @@
+{
+  "id": "syn-0008",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "Email preferences with a master on/off switch, a list of topic checkboxes with one-line explanations, a radio choice between daily and weekly digests, and a save button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0008.tsx",
+    "screenshotPath": "img/syn-0008.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

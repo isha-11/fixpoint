@@ -1,0 +1,25 @@
+{
+  "id": "syn-0038",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A mobile home feed with a top bar showing the app name and a notifications button, a few post cards, and a fixed bottom tab bar with home, search, create, inbox and profile.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0038.tsx",
+    "screenshotPath": "img/syn-0038.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "syn-0036",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "navigation",
+  "input": {
+    "description": "A page footer with the brand and a one-line tagline, four columns of links for product, company, resources and legal, a newsletter email field with a subscribe button, and a copyright line.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0036.tsx",
+    "screenshotPath": "img/syn-0036.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "description": "A dark-scheme DS screen graded against itself: composite ≥ 0.95.",
+  "colorScheme": "dark",
+  "reference": "settings-dark.tsx",
+  "expect": {
+    "composite": {
+      "min": 0.95
+    }
+  }
+}

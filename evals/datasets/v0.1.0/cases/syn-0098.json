@@ -1,0 +1,26 @@
+{
+  "id": "syn-0098",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode video streaming home with a featured banner placeholder showing a title, description and play and more-info buttons, followed by a row of thumbnail placeholders under a section title.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0098.tsx",
+    "screenshotPath": "img/syn-0098.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

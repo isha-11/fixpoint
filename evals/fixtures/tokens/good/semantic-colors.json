@@ -1,0 +1,10 @@
+{
+  "description": "Only semantic colors and scale values: every counted value is a token.",
+  "expect": {
+    "graders": {
+      "tokens": {
+        "score": 1
+      }
+    }
+  }
+}

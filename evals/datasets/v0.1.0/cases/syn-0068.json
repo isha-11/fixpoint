@@ -1,0 +1,25 @@
+{
+  "id": "syn-0068",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "A mobile fitness summary with today's date, a large step count with a progress bar towards the goal, and cards for calories, distance and active minutes.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0068.tsx",
+    "screenshotPath": "img/syn-0068.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

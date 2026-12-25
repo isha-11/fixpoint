@@ -1,0 +1,10 @@
+{
+  "version": "sample-0",
+  "createdAt": "2026-12-07",
+  "note": "One-case sample for bench:grade before dataset v0.1.0 (M4). Not part of FixpointBench.",
+  "files": {
+    "cases/syn-0000.json": "43510bce7cca2f1e12841a05a1c38f81a7aed52adbc39a2c03c81740aa0dffac",
+    "refs/syn-0000.tsx": "18fb1602f43958162e16cc340efe718f7054ec2467a23cf1f839ec5e6c704667",
+    "img/syn-0000.png": "a580c89bd48b2b9ff5cce7a5e84554b5ad03c205fd863469835539656369cd32"
+  }
+}

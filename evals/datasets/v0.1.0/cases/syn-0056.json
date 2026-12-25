@@ -1,0 +1,25 @@
+{
+  "id": "syn-0056",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dashboard",
+  "input": {
+    "description": "An analytics overview with four metric cards for revenue, subscriptions, sales and active users, each with a change versus last month, a monthly revenue bar chart, and a recent sales list beside it.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0056.tsx",
+    "screenshotPath": "img/syn-0056.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

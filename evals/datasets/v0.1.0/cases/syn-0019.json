@@ -1,0 +1,25 @@
+{
+  "id": "syn-0019",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "description": "An inventory table listing products with SKU, category, a stock level progress bar with the unit count, and a low-stock badge on items running out, under a title with a total item count.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0019.tsx",
+    "screenshotPath": "img/syn-0019.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

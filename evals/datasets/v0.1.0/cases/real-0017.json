@@ -1,0 +1,24 @@
+{
+  "id": "real-0017",
+  "source": "real",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "screenshotPath": "img/real-0017.png",
+    "description": "A dark start page for internal tools titled Northwind Ops, with a search box and two link buttons in the header. Below are four sections, Monitoring, Development, Operations and Finance, each holding tiles with a label and an icon.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Dashy contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/Lissy93/dashy/tree/ea81d6cbdcb56b81fc20e2b466f6af6a8ad42293"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:dashy@4.10.0"
+  ]
+}

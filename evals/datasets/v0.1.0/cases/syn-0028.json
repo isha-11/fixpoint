@@ -1,0 +1,25 @@
+{
+  "id": "syn-0028",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "description": "A mobile order details screen with an order number and status badge, a list of three items with quantity and price, delivery address, and a cost breakdown ending in the total.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0028.tsx",
+    "screenshotPath": "img/syn-0028.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

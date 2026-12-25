@@ -1,0 +1,24 @@
+{
+  "id": "real-0020",
+  "source": "real",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "screenshotPath": "img/real-0020.png",
+    "description": "A mobile drawing app welcome screen with menu and sidebar buttons at the top, a centred logo, a note about browser storage and a list of actions. A toolbar of drawing tools runs along the bottom with undo and redo above it.",
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Excalidraw contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/excalidraw/excalidraw/tree/b2b2815954f6561f0980bef8997750dabec16e87"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:excalidraw",
+    "image:excalidraw/excalidraw@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
+  ]
+}

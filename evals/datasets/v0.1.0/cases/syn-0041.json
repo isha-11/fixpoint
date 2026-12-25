@@ -1,0 +1,25 @@
+{
+  "id": "syn-0041",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A product landing hero with a small announcement badge, a large two-line headline, a supporting sentence, primary and secondary call-to-action buttons, and a framed preview of the app below.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0041.tsx",
+    "screenshotPath": "img/syn-0041.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

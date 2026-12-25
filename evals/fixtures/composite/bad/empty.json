@@ -1,0 +1,18 @@
+{
+  "description": "The do-nothing answer: compiles and renders, but the content gate closes (ADR 0007).",
+  "reference": "../good/no-components.tsx",
+  "expect": {
+    "composite": {
+      "max": 0.1
+    },
+    "gatedBy": "content",
+    "graders": {
+      "compile": {
+        "pass": true
+      },
+      "render": {
+        "pass": true
+      }
+    }
+  }
+}

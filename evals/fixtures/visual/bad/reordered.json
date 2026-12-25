@@ -1,0 +1,4 @@
+{
+  "description": "Same content, different layout: the banner moves to the bottom and cards become rows.",
+  "reference": "../refs/pricing.tsx"
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Layout elements (div, section, span) have no DS equivalent and are not penalized.",
+  "expect": {
+    "graders": {
+      "components": {
+        "score": 1
+      }
+    }
+  }
+}

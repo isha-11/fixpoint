@@ -1,0 +1,25 @@
+{
+  "id": "syn-0046",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A newsletter call-to-action band in a rounded dark panel with a headline, a sentence about what subscribers get, an email field with a subscribe button, and a small privacy note.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0046.tsx",
+    "screenshotPath": "img/syn-0046.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

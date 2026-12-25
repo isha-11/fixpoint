@@ -1,0 +1,25 @@
+{
+  "id": "syn-0002",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "description": "A contact page split into two columns: on the left a short heading with the support email and office hours, on the right a card with name and email fields side by side, a topic dropdown, a message box and a send button.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0002.tsx",
+    "screenshotPath": "img/syn-0002.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

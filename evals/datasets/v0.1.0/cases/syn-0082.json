@@ -1,0 +1,25 @@
+{
+  "id": "syn-0082",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "layout",
+  "input": {
+    "description": "A classic five-region page with a full-width header, a left navigation column, a main content area with two cards, a right column of related links, and a full-width footer.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0082.tsx",
+    "screenshotPath": "img/syn-0082.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

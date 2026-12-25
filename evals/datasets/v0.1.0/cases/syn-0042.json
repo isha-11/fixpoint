@@ -1,0 +1,25 @@
+{
+  "id": "syn-0042",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "marketing",
+  "input": {
+    "description": "A pricing section with a monthly or yearly switch and three plan cards side by side, each with a price, a short description, a feature list with check marks and a button; the middle plan is highlighted as most popular.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0042.tsx",
+    "screenshotPath": "img/syn-0042.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

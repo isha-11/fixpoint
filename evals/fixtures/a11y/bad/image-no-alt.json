@@ -1,0 +1,12 @@
+{
+  "description": "An image without alt fails image-alt (critical).",
+  "expect": {
+    "checks": [
+      {
+        "path": "a11y.details.violations[].id",
+        "op": "includes",
+        "value": "image-alt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0006",
+  "source": "real",
+  "split": "dev",
+  "category": "form",
+  "input": {
+    "screenshotPath": "img/real-0006.png",
+    "description": "A form for adding a new uptime monitor, beside the list of existing monitors. The left form column has monitor type, name, URL, interval and retry fields; the right column has notification and proxy setup buttons and HTTP method and body encoding selects.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Uptime Kuma contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/louislam/uptime-kuma/tree/949f45d0deb5a2d16631e8b4cf1c3e0ac25a8b05"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:uptime-kuma@2.5.13"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "real-0009",
+  "source": "real",
+  "split": "dev",
+  "category": "data",
+  "input": {
+    "screenshotPath": "img/real-0009.png",
+    "description": "A transactions ledger with a dark sidebar of accounts and balances. The table lists dated transactions with account, payee, coloured tag notes, category, payment and deposit columns, with scheduled items shown first with status badges.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    }
+  },
+  "license": {
+    "spdx": "MIT",
+    "attribution": "Actual Budget contributors. Screenshot of a local instance with made-up demo data.",
+    "sourceUrl": "https://github.com/actualbudget/actual/tree/50f3cd0c43cf728ea6d3902bc0b71db97b7cd237"
+  },
+  "reviewed": false,
+  "tags": [
+    "app:actual@v26.12.0"
+  ]
+}

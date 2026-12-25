@@ -1,0 +1,26 @@
+{
+  "id": "syn-0099",
+  "source": "synthetic",
+  "split": "dev",
+  "category": "dark",
+  "input": {
+    "description": "A dark-mode deployments list for a project, showing each deployment's commit message, branch, author, status badge, duration and age, with a redeploy button on the newest failed one.",
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "colorScheme": "dark"
+  },
+  "reference": {
+    "tsxPath": "refs/syn-0099.tsx",
+    "screenshotPath": "img/syn-0099.png"
+  },
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "attribution": "FixpointBench contributors"
+  },
+  "reviewed": false,
+  "tags": [
+    "drafted-by:claude-opus-5-5"
+  ]
+}

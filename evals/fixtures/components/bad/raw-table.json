@@ -1,0 +1,10 @@
+{
+  "description": "A raw HTML table: every table element has a DS equivalent.",
+  "expect": {
+    "graders": {
+      "components": {
+        "score": 0
+      }
+    }
+  }
+}

@@ -10,6 +10,8 @@
   --text-muted: #a1a1aa;
   --text-dim: #71717a;
   --accent: #38bdf8;
+  --accent-bg: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.3);
   --emerald: #34d399;
   --emerald-bg: rgba(16, 185, 129, 0.12);
   --emerald-border: rgba(52, 211, 153, 0.28);
@@ -130,6 +132,67 @@ pre {
   margin: 0;
   font-size: 12px;
   color: var(--text-dim);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.view-tab:hover {
+  color: var(--text);
+}
+
+.view-tab.active {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.view-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald);
 }
 
 .run-selector-group {
@@ -280,6 +343,12 @@ pre {
   color: var(--emerald);
   background: var(--emerald-bg);
   border-color: var(--emerald-border);
+}
+
+.pill-sky {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }
 
 .pill-amber {
@@ -840,6 +909,133 @@ pre {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+/* Fixed vs. Agent A/B comparison */
+.compare-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.verdict-banner {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verdict-fixed {
+  border-color: var(--emerald-border);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, var(--bg-elevated) 60%);
+}
+
+.verdict-agent {
+  border-color: var(--accent-border);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, var(--bg-elevated) 60%);
+}
+
+.verdict-tie {
+  border-color: var(--amber-border);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, var(--bg-elevated) 60%);
+}
+
+.verdict-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verdict-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.verdict-takeaway {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.compare-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  white-space: nowrap;
+}
+
+.compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.compare-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-cell-main {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.compare-cell-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-diff-fixed {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.compare-diff-agent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.compare-diff-tie {
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .empty-state h2 {

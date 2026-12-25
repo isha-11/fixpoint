@@ -16,6 +16,10 @@ export type Category =
   | "layout"
   | "dark";
 
+export type CompareVerdict = "agent_wins" | "fixed_wins" | "tie";
+
+export type CaseWinner = "agent" | "fixed" | "tie";
+
 export interface SyncRunEntry {
   id: string;
   label: string;
@@ -33,9 +37,28 @@ export interface SyncRunEntry {
   improvedCount: number;
 }
 
+export interface SyncComparisonEntry {
+  id: string;
+  label: string;
+  model: string;
+  datasetVersion: string;
+  split: string;
+  budget: number;
+  startedAt: string;
+  casesCompared: number;
+  fixedMeanComposite: number;
+  agentMeanComposite: number;
+  agentMinusFixed: number;
+  agentWins: number;
+  fixedWins: number;
+  ties: number;
+  verdict: CompareVerdict;
+}
+
 export interface SyncManifest {
   generatedAt: string;
   runs: SyncRunEntry[];
+  comparisons?: SyncComparisonEntry[];
 }
 
 export interface WorkflowTokenUsage {
@@ -163,4 +186,83 @@ export interface CaseTrace {
   totalUsage: WorkflowTokenUsage;
   totalDurationMs: number;
   steps: TraceStep[];
+}
+
+export interface CompareMeta {
+  model: string;
+  datasetVersion: string;
+  split: BenchSplit;
+  final: boolean;
+  budget: number;
+  targetScore: number;
+  renderMode: "docker" | "local";
+  supportsVision: boolean;
+  delayMs: number;
+  startedAt: string;
+  finishedAt: string;
+  paidSpendUsd?: number;
+}
+
+export type CompareFixedOutcome =
+  | {
+      status: "ok";
+      composite: number;
+      initialComposite: number;
+      iterations: number;
+      gatedBy?: string;
+      stoppedReason: string;
+      usage: WorkflowTokenUsage;
+      durationMs: number;
+    }
+  | {
+      status: "error";
+      error: string;
+      durationMs: number;
+    };
+
+export type CompareAgentOutcome =
+  | {
+      status: "ok";
+      composite: number;
+      evaluations: number;
+      llmCalls: number;
+      toolCalls: number;
+      gatedBy?: string;
+      stoppedReason: string;
+      usage: WorkflowTokenUsage;
+      durationMs: number;
+    }
+  | {
+      status: "error";
+      error: string;
+      durationMs: number;
+    };
+
+export interface CompareCaseRow {
+  caseId: string;
+  category: Category;
+  source: BenchSource;
+  split: "dev" | "heldout";
+  fixed: CompareFixedOutcome;
+  agent: CompareAgentOutcome;
+  diff?: number;
+  winner?: CaseWinner;
+}
+
+export interface CompareSummary {
+  meta: CompareMeta;
+  casesTotal: number;
+  casesCompared: number;
+  fixedMeanComposite: number;
+  agentMeanComposite: number;
+  agentMinusFixed: number;
+  agentWins: number;
+  fixedWins: number;
+  ties: number;
+  fixedTotalTokens: number;
+  agentTotalTokens: number;
+  fixedTotalDurationMs: number;
+  agentTotalDurationMs: number;
+  verdict: CompareVerdict;
+  cases: CompareCaseRow[];
 }

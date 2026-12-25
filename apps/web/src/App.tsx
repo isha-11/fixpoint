@@ -1,10 +1,12 @@
-import { FolderSearch, Sparkles } from "lucide-react";
+import { FolderSearch, Scale, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CaseDetail } from "./components/CaseDetail.js";
+import { ComparePanel } from "./components/ComparePanel.js";
 import { SummaryPanel } from "./components/SummaryPanel.js";
 import { TryItSection } from "./components/TryItSection.js";
 import type { BenchCaseOutcome, BenchRunSummary, Category, SyncManifest } from "./types.js";
 
+type ActiveView = "playback" | "compare";
 type SourceFilter = "all" | "real" | "synthetic";
 type SortBy = "gain" | "best" | "id";
 
@@ -17,6 +19,7 @@ function getCaseBest(c: BenchCaseOutcome): number {
 }
 
 export function App() {
+  const [activeView, setActiveView] = useState<ActiveView>("playback");
   const [manifest, setManifest] = useState<SyncManifest | null>(null);
   const [manifestLoading, setManifestLoading] = useState<boolean>(true);
   const [selectedRunId, setSelectedRunId] = useState<string>("");
@@ -37,7 +40,7 @@ export function App() {
     fetch("./data/index.json")
       .then((res) => {
         if (!res.ok) {
-          return { generatedAt: "", runs: [] } satisfies SyncManifest;
+          return { generatedAt: "", runs: [], comparisons: [] } satisfies SyncManifest;
         }
         return res.json() as Promise<SyncManifest>;
       })
@@ -52,7 +55,7 @@ export function App() {
       })
       .catch(() => {
         if (cancelled) return;
-        setManifest({ generatedAt: "", runs: [] });
+        setManifest({ generatedAt: "", runs: [], comparisons: [] });
         setManifestLoading(false);
       });
 
@@ -147,6 +150,7 @@ export function App() {
     filteredCases.find((c) => c.caseId === selectedCaseId) ?? filteredCases[0] ?? null;
 
   const hasRuns = (manifest?.runs.length ?? 0) > 0;
+  const comparisons = manifest?.comparisons ?? [];
 
   return (
     <div className="app-shell">
@@ -167,26 +171,52 @@ export function App() {
             </div>
           </div>
 
-          {hasRuns && manifest && (
-            <div className="run-selector-group">
-              <label htmlFor="run-select" className="run-selector-label">
-                Benchmark Run
-              </label>
-              <select
-                id="run-select"
-                className="select-input"
-                value={selectedRunId}
-                onChange={(e) => setSelectedRunId(e.target.value)}
+          <div className="topbar-actions">
+            <nav className="view-switcher" aria-label="Showcase views">
+              <button
+                type="button"
+                className={`view-tab${activeView === "playback" ? " active" : ""}`}
+                aria-pressed={activeView === "playback"}
+                onClick={() => setActiveView("playback")}
               >
-                {manifest.runs.map((run) => (
-                  <option key={run.id} value={run.id}>
-                    {run.label} ({(run.meanInitialComposite * 100).toFixed(1)}% →{" "}
-                    {(run.meanBestComposite * 100).toFixed(1)}%)
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+                <Sparkles size={14} />
+                <span>Repair Playback</span>
+              </button>
+              <button
+                type="button"
+                className={`view-tab${activeView === "compare" ? " active" : ""}`}
+                aria-pressed={activeView === "compare"}
+                onClick={() => setActiveView("compare")}
+              >
+                <Scale size={14} />
+                <span>Fixed vs. Agent</span>
+                {comparisons.length > 0 && (
+                  <span className="view-tab-badge">{comparisons.length}</span>
+                )}
+              </button>
+            </nav>
+
+            {activeView === "playback" && hasRuns && manifest && (
+              <div className="run-selector-group">
+                <label htmlFor="run-select" className="run-selector-label">
+                  Benchmark Run
+                </label>
+                <select
+                  id="run-select"
+                  className="select-input"
+                  value={selectedRunId}
+                  onChange={(e) => setSelectedRunId(e.target.value)}
+                >
+                  {manifest.runs.map((run) => (
+                    <option key={run.id} value={run.id}>
+                      {run.label} ({(run.meanInitialComposite * 100).toFixed(1)}% →{" "}
+                      {(run.meanBestComposite * 100).toFixed(1)}%)
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -195,6 +225,8 @@ export function App() {
           <section className="panel empty-state">
             <p>Loading benchmark runs…</p>
           </section>
+        ) : activeView === "compare" ? (
+          <ComparePanel comparisons={comparisons} />
         ) : !hasRuns ? (
           <section className="panel empty-state">
             <FolderSearch size={32} color="var(--text-muted)" />

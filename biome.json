@@ -13,6 +13,7 @@
       "!**/generated",
       "!evals/fixtures",
       "!evals/datasets/**/*.json",
+      "!evals/results",
       "!**/*.md",
       "!pnpm-lock.yaml"
     ]

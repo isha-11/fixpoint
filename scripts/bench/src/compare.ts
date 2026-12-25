@@ -10,7 +10,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { type BenchmarkCase, createGrader } from "@fixpoint/graders";
+import { type BenchmarkCase, createGrader, GRADER_VERSION } from "@fixpoint/graders";
 import {
   BudgetExceededError,
   createProviderRegistry,
@@ -27,7 +27,7 @@ import {
 } from "@fixpoint/workflow";
 import { CATEGORIES, type Category, loadCases, loadSmokeDevIds } from "./dataset.js";
 import { loadCase, REPO_ROOT, repoRelative, resolveDatasetDir, userPath } from "./paths.js";
-import { type BenchSource, type BenchSplit, selectCases } from "./run.js";
+import { type BenchSource, type BenchSplit, selectCases, UNOFFICIAL_WARNING } from "./run.js";
 
 const DEFAULT_SPLIT = "dev" as const;
 const DEFAULT_BUDGET = 3;
@@ -52,6 +52,7 @@ export interface BenchCompareArgs {
   delayMs: number;
   local: boolean;
   supportsVision: boolean;
+  agentScreenshot: boolean;
   out?: string;
 }
 
@@ -63,7 +64,12 @@ export interface CompareMeta {
   budget: number;
   targetScore: number;
   renderMode: "docker" | "local";
+  /** Only Docker renders (pinned fonts, sandbox) count as benchmark results; `--local` runs are dev-only. */
+  official: boolean;
+  graderVersion: string;
   supportsVision: boolean;
+  /** Whether `evaluate_candidate` returned the candidate screenshot to the agent (the fixed loop always gets it). */
+  agentScreenshot: boolean;
   delayMs: number;
   startedAt: string;
   finishedAt: string;
@@ -132,6 +138,9 @@ export interface CompareSummary {
   ties: number;
   fixedTotalTokens: number;
   agentTotalTokens: number;
+  /** Graded candidates across compared cases. Equal LLM calls do not imply equal evaluations. */
+  fixedTotalEvaluations: number;
+  agentTotalEvaluations: number;
   fixedTotalDurationMs: number;
   agentTotalDurationMs: number;
   verdict: CompareVerdict;
@@ -153,8 +162,9 @@ Options:
   --budget <N>                 Shared LLM call budget >= 1 for both fixed & agent (default: 3)
   --target-score <0..1>        Early-stop target composite score (default: 0.98)
   --delay-ms <N>               Pause in milliseconds between runs >= 0 (default: 0)
-  --local                      Use local host Chromium render mode instead of Docker
+  --local                      Use local host Chromium render mode instead of Docker (dev only: results are marked unofficial)
   --no-vision                  Disable image inputs for text-only models
+  --no-agent-screenshot        Do not return candidate screenshots from evaluate_candidate (reproduces the pre-fix agent)
   --out <dir>                  Output directory (default: evals/results/compare-<timestamp>-<model>)
   -h, --help                   Show this help message
 `;
@@ -247,6 +257,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
       "delay-ms": { type: "string", default: String(DEFAULT_DELAY_MS) },
       local: { type: "boolean", default: false },
       "no-vision": { type: "boolean", default: false },
+      "no-agent-screenshot": { type: "boolean", default: false },
       out: { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -264,6 +275,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
       delayMs: DEFAULT_DELAY_MS,
       local: false,
       supportsVision: true,
+      agentScreenshot: true,
     };
   }
 
@@ -302,6 +314,7 @@ export function parseBenchCompareArgs(argv: string[]): BenchCompareArgs {
     delayMs,
     local: values.local,
     supportsVision: !values["no-vision"],
+    agentScreenshot: !values["no-agent-screenshot"],
     ...(out ? { out } : {}),
   };
 }
@@ -323,6 +336,8 @@ export function summarizeComparison(
   let ties = 0;
   let fixedTotalTokens = 0;
   let agentTotalTokens = 0;
+  let fixedTotalEvaluations = 0;
+  let agentTotalEvaluations = 0;
   let fixedTotalDurationMs = 0;
   let agentTotalDurationMs = 0;
 
@@ -341,6 +356,8 @@ export function summarizeComparison(
       casesCompared += 1;
       fixedScoreSum += row.fixed.composite;
       agentScoreSum += row.agent.composite;
+      fixedTotalEvaluations += row.fixed.iterations;
+      agentTotalEvaluations += row.agent.evaluations;
       const diff = row.agent.composite - row.fixed.composite;
       const winner = classifyCaseDiff(diff);
       if (winner === "agent") agentWins += 1;
@@ -372,6 +389,8 @@ export function summarizeComparison(
     ties,
     fixedTotalTokens,
     agentTotalTokens,
+    fixedTotalEvaluations,
+    agentTotalEvaluations,
     fixedTotalDurationMs,
     agentTotalDurationMs,
     verdict,
@@ -460,6 +479,9 @@ async function main(argv: string[]): Promise<void> {
     `Running A/B comparison (fixed vs agent): model=${args.model} | cases=${selectedCases.length} | split=${args.split} | budget=${args.budget} | render=${renderMode}`,
   );
   console.log(`Output: ${repoRelative(outDir)}`);
+  if (renderMode === "local") {
+    console.warn(UNOFFICIAL_WARNING);
+  }
 
   for (let i = 0; i < selectedCases.length; i++) {
     const c = selectedCases[i] as BenchmarkCase;
@@ -522,6 +544,7 @@ async function main(argv: string[]): Promise<void> {
         maxCalls: args.budget,
         targetScore: args.targetScore,
         supportsVision: args.supportsVision,
+        sendCandidateScreenshot: args.agentScreenshot,
         onUsage: (usage) => {
           if (resolved.isPaid) {
             registry.budgetTracker.record(resolved.spec.raw, usage, resolved.pricing);
@@ -598,7 +621,10 @@ async function main(argv: string[]): Promise<void> {
     budget: args.budget,
     targetScore: args.targetScore,
     renderMode,
+    official: renderMode === "docker",
+    graderVersion: GRADER_VERSION,
     supportsVision: args.supportsVision,
+    agentScreenshot: args.agentScreenshot,
     delayMs: args.delayMs,
     startedAt: startedAtDate.toISOString(),
     finishedAt: finishedAtDate.toISOString(),
@@ -625,11 +651,17 @@ async function main(argv: string[]): Promise<void> {
     `Total tokens:   fixed=${formatTokens(summary.fixedTotalTokens)} | agent=${formatTokens(summary.agentTotalTokens)}`,
   );
   console.log(
+    `Evaluations:    fixed=${summary.fixedTotalEvaluations} | agent=${summary.agentTotalEvaluations} (graded candidates; agent screenshot=${meta.agentScreenshot ? "on" : "off"})`,
+  );
+  console.log(
     `Total duration: fixed=${(summary.fixedTotalDurationMs / 1000).toFixed(1)}s | agent=${(summary.agentTotalDurationMs / 1000).toFixed(1)}s`,
   );
   console.log(`Verdict:        ${summary.verdict.toUpperCase()}`);
   if (meta.paidSpendUsd !== undefined) {
     console.log(`Paid spend:     $${meta.paidSpendUsd.toFixed(6)}`);
+  }
+  if (!meta.official) {
+    console.warn(UNOFFICIAL_WARNING);
   }
   console.log(`Saved comparison to ${repoRelative(outFile)}`);
 }

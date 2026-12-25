@@ -20,6 +20,7 @@ describe("parseBenchCompareArgs", () => {
       delayMs: 0,
       local: false,
       supportsVision: true,
+      agentScreenshot: true,
     });
   });
 
@@ -48,6 +49,7 @@ describe("parseBenchCompareArgs", () => {
       "2000",
       "--local",
       "--no-vision",
+      "--no-agent-screenshot",
       "--out",
       "evals/results/compare-custom",
     ]);
@@ -68,6 +70,7 @@ describe("parseBenchCompareArgs", () => {
       delayMs: 2000,
       local: true,
       supportsVision: false,
+      agentScreenshot: false,
       out: "evals/results/compare-custom",
     });
   });
@@ -143,7 +146,10 @@ describe("summarizeComparison", () => {
     budget: 3,
     targetScore: 0.98,
     renderMode: "local",
+    official: false,
+    graderVersion: "test",
     supportsVision: true,
+    agentScreenshot: true,
     delayMs: 0,
     startedAt: "2026-01-01T00:00:00.000Z",
     finishedAt: "2026-01-01T00:01:00.000Z",
@@ -215,6 +221,8 @@ describe("summarizeComparison", () => {
     expect(summary.fixedWins).toBe(1);
     expect(summary.fixedTotalTokens).toBe(3000);
     expect(summary.agentTotalTokens).toBe(4000);
+    expect(summary.fixedTotalEvaluations).toBe(6);
+    expect(summary.agentTotalEvaluations).toBe(6);
     expect(summary.fixedTotalDurationMs).toBe(6000);
     expect(summary.agentTotalDurationMs).toBe(8000);
     expect(summary.verdict).toBe("agent_wins");

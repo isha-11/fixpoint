@@ -12,7 +12,14 @@ import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { type BenchmarkCase, createGrader } from "@fixpoint/graders";
+import {
+  type BenchmarkCase,
+  createGrader,
+  GRADER_VERSION,
+  type GradeReport,
+  WEIGHTED_GRADERS,
+  type WeightedGrader,
+} from "@fixpoint/graders";
 import {
   BudgetExceededError,
   createProviderRegistry,
@@ -23,6 +30,7 @@ import {
   runWorkflow,
   type StoppedReason,
   type WorkflowInput,
+  type WorkflowStrategy,
   type WorkflowTokenUsage,
 } from "@fixpoint/workflow";
 import { CATEGORIES, type Category, loadCases, loadSmokeDevIds } from "./dataset.js";
@@ -30,8 +38,12 @@ import { loadCase, REPO_ROOT, repoRelative, resolveDatasetDir, userPath } from "
 
 const DEFAULT_SPLIT = "dev" as const;
 const DEFAULT_MAX_ITERATIONS = 3;
+const DEFAULT_STRATEGY: WorkflowStrategy = "repair";
 const DEFAULT_TARGET_SCORE = 0.98;
 const DEFAULT_DELAY_MS = 0;
+
+export const UNOFFICIAL_WARNING =
+  "Warning: --local renders use host fonts and no sandbox; results are marked official=false and are not benchmark results.";
 
 export type BenchSplit = "dev" | "heldout" | "all";
 export type BenchSource = "synthetic" | "real";
@@ -48,6 +60,8 @@ export interface BenchRunArgs {
   smoke: boolean;
   limit?: number;
   maxIterations: number;
+  strategy: WorkflowStrategy;
+  temperature?: number;
   targetScore: number;
   delayMs: number;
   local: boolean;
@@ -70,13 +84,28 @@ export interface BenchRunMeta {
   split: BenchSplit;
   final: boolean;
   maxIterations: number;
+  strategy: WorkflowStrategy;
+  temperature?: number;
   targetScore: number;
   renderMode: "docker" | "local";
+  /** Only Docker renders (pinned fonts, sandbox) count as benchmark results; `--local` runs are dev-only. */
+  official: boolean;
+  graderVersion: string;
   supportsVision: boolean;
   delayMs: number;
   startedAt: string;
   finishedAt: string;
   paidSpendUsd?: number;
+}
+
+export type GraderScores = Partial<Record<WeightedGrader, number | null>>;
+
+export interface GraderDelta {
+  /** Cases where the grader was applicable on both the initial and best candidate. */
+  count: number;
+  meanInitial: number;
+  meanBest: number;
+  meanDelta: number;
 }
 
 export interface BenchCaseSuccess {
@@ -87,12 +116,16 @@ export interface BenchCaseSuccess {
   status: "ok";
   initialComposite: number;
   bestComposite: number;
+  /** Composite of the final iteration: what an unselected loop would return. */
+  lastComposite?: number;
   delta: number;
   bestIteration: number;
   iterations: number;
   stoppedReason: StoppedReason;
   initialGatedBy?: string;
   bestGatedBy?: string;
+  initialGraders?: GraderScores;
+  bestGraders?: GraderScores;
   usage: WorkflowTokenUsage;
   durationMs: number;
 }
@@ -125,9 +158,13 @@ export interface BenchRunSummary {
   casesFailed: number;
   meanInitialComposite: number;
   meanBestComposite: number;
+  /** Mean final-iteration composite over cases that report it; `best - last` is the selection effect. */
+  meanLastComposite?: number;
   meanDelta: number;
   improvedCount: number;
   targetReachedCount: number;
+  /** Initial-vs-best change per weighted grader, so composite gains can be attributed. */
+  graderDeltas: Partial<Record<WeightedGrader, GraderDelta>>;
   byCategory: Partial<Record<Category, CategorySummary>>;
   totalUsage: WorkflowTokenUsage;
   totalDurationMs: number;
@@ -147,9 +184,11 @@ Options:
   --smoke                      Run the fixed 8-case dev smoke set from manifest.json
   --limit <N>                  Positive integer cap on number of cases to run
   --max-iterations <N>         Maximum iterations >= 1 (default: 3)
+  --strategy <repair|resample> repair = grader feedback loop; resample = no-feedback best-of-N control (default: repair)
+  --temperature <0..2>         Sampling temperature (default: 0; use > 0 with --strategy resample)
   --target-score <0..1>        Early-stop target composite score (default: 0.98)
   --delay-ms <N>               Pause in milliseconds between cases >= 0 (default: 0)
-  --local                      Use local host Chromium render mode instead of Docker
+  --local                      Use local host Chromium render mode instead of Docker (dev only: results are marked unofficial)
   --no-vision                  Disable image inputs for text-only models
   --out <dir>                  Output directory (default: evals/results/<timestamp>-<model>)
   -h, --help                   Show this help message
@@ -212,6 +251,31 @@ function parseTargetScore(raw: string): number {
   return value;
 }
 
+export function parseStrategy(raw: string): WorkflowStrategy {
+  if (raw === "repair" || raw === "resample") {
+    return raw;
+  }
+  throw new Error(`Invalid --strategy "${raw}": expected "repair" or "resample".`);
+}
+
+export function parseTemperature(raw: string): number {
+  const trimmed = raw.trim();
+  const value = Number(trimmed);
+  if (trimmed.length === 0 || !Number.isFinite(value) || value < 0 || value > 2) {
+    throw new Error(`Invalid --temperature "${raw}": expected a number in [0, 2].`);
+  }
+  return value;
+}
+
+export function graderScores(report: GradeReport): GraderScores {
+  const scores: GraderScores = {};
+  for (const id of WEIGHTED_GRADERS) {
+    const result = report.results.find((r) => r.grader === id);
+    if (result) scores[id] = result.applicable ? result.score : null;
+  }
+  return scores;
+}
+
 function parseCaseIds(raw: string): string[] {
   const ids = raw
     .split(",")
@@ -239,6 +303,8 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
       smoke: { type: "boolean", default: false },
       limit: { type: "string" },
       "max-iterations": { type: "string", default: String(DEFAULT_MAX_ITERATIONS) },
+      strategy: { type: "string", default: DEFAULT_STRATEGY },
+      temperature: { type: "string" },
       "target-score": { type: "string", default: String(DEFAULT_TARGET_SCORE) },
       "delay-ms": { type: "string", default: String(DEFAULT_DELAY_MS) },
       local: { type: "boolean", default: false },
@@ -256,6 +322,7 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
       final: false,
       smoke: false,
       maxIterations: DEFAULT_MAX_ITERATIONS,
+      strategy: DEFAULT_STRATEGY,
       targetScore: DEFAULT_TARGET_SCORE,
       delayMs: DEFAULT_DELAY_MS,
       local: false,
@@ -277,6 +344,9 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
   }
   const limit = values.limit !== undefined ? parsePositiveInt("--limit", values.limit) : undefined;
   const maxIterations = parsePositiveInt("--max-iterations", values["max-iterations"]);
+  const strategy = parseStrategy(values.strategy);
+  const temperature =
+    values.temperature !== undefined ? parseTemperature(values.temperature) : undefined;
   const targetScore = parseTargetScore(values["target-score"]);
   const delayMs = parseNonNegativeInt("--delay-ms", values["delay-ms"]);
   const dataset = values.dataset?.trim();
@@ -294,6 +364,8 @@ export function parseBenchRunArgs(argv: string[]): BenchRunArgs {
     smoke: values.smoke,
     ...(limit !== undefined ? { limit } : {}),
     maxIterations,
+    strategy,
+    ...(temperature !== undefined ? { temperature } : {}),
     targetScore,
     delayMs,
     local: values.local,
@@ -366,7 +438,34 @@ export function summarizeRun(
       ? succeeded.reduce((sum, r) => sum + r.bestComposite, 0) / succeeded.length
       : 0;
   const meanDelta = meanBestComposite - meanInitialComposite;
+  const withLast = succeeded.filter((r) => r.lastComposite !== undefined);
+  const meanLastComposite =
+    withLast.length > 0
+      ? withLast.reduce((sum, r) => sum + (r.lastComposite ?? 0), 0) / withLast.length
+      : undefined;
   const improvedCount = succeeded.filter((r) => r.bestComposite > r.initialComposite).length;
+
+  const graderDeltas: Partial<Record<WeightedGrader, GraderDelta>> = {};
+  for (const id of WEIGHTED_GRADERS) {
+    let count = 0;
+    let sumInitial = 0;
+    let sumBest = 0;
+    for (const r of succeeded) {
+      const initial = r.initialGraders?.[id];
+      const best = r.bestGraders?.[id];
+      if (typeof initial !== "number" || typeof best !== "number") continue;
+      count++;
+      sumInitial += initial;
+      sumBest += best;
+    }
+    if (count === 0) continue;
+    graderDeltas[id] = {
+      count,
+      meanInitial: sumInitial / count,
+      meanBest: sumBest / count,
+      meanDelta: (sumBest - sumInitial) / count,
+    };
+  }
   const targetReachedCount = succeeded.filter((r) => r.stoppedReason === "target_reached").length;
 
   const totalUsage: WorkflowTokenUsage = {
@@ -418,9 +517,11 @@ export function summarizeRun(
     casesFailed: failed.length,
     meanInitialComposite,
     meanBestComposite,
+    ...(meanLastComposite !== undefined ? { meanLastComposite } : {}),
     meanDelta,
     improvedCount,
     targetReachedCount,
+    graderDeltas,
     byCategory,
     totalUsage,
     totalDurationMs,
@@ -520,14 +621,21 @@ async function main(argv: string[]): Promise<void> {
     specs: [args.model],
     mode: "benchmark",
     registry,
+    ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
   });
 
   let datasetVersion = datasetDir.split(/[\\/]/).filter(Boolean).pop() ?? "unknown";
   const outcomes: BenchCaseOutcome[] = [];
 
   console.log(
-    `Running FixpointBench: model=${args.model} | cases=${selectedCases.length} | split=${args.split} | maxIterations=${args.maxIterations} | render=${renderMode}`,
+    `Running FixpointBench: model=${args.model} | cases=${selectedCases.length} | split=${args.split} | maxIterations=${args.maxIterations} | strategy=${args.strategy} | render=${renderMode}`,
   );
+  if (renderMode === "local") {
+    console.warn(UNOFFICIAL_WARNING);
+  }
+  if (args.strategy === "resample" && (args.temperature ?? 0) === 0) {
+    console.warn("Warning: --strategy resample at temperature 0 yields near-identical samples.");
+  }
   console.log(`Output: ${repoRelative(outDir)}`);
 
   for (let i = 0; i < selectedCases.length; i++) {
@@ -553,6 +661,7 @@ async function main(argv: string[]): Promise<void> {
         grader,
         caller,
         maxIterations: args.maxIterations,
+        strategy: args.strategy,
         targetScore: args.targetScore,
         supportsVision: args.supportsVision,
       });
@@ -598,6 +707,7 @@ async function main(argv: string[]): Promise<void> {
       writeFileSync(join(caseOutDir, "trace.json"), `${JSON.stringify(trace, null, 2)}\n`, "utf8");
 
       const initialStep = result.steps[0];
+      const lastStep = result.steps[result.steps.length - 1];
       const initialComposite = initialStep?.report.composite ?? 0;
       const bestComposite = result.best.report.composite;
       const delta = bestComposite - initialComposite;
@@ -610,12 +720,15 @@ async function main(argv: string[]): Promise<void> {
         status: "ok",
         initialComposite,
         bestComposite,
+        ...(lastStep ? { lastComposite: lastStep.report.composite } : {}),
         delta,
         bestIteration: result.best.iteration,
         iterations: result.steps.length,
         stoppedReason: result.stoppedReason,
         ...(initialStep?.report.gatedBy ? { initialGatedBy: initialStep.report.gatedBy } : {}),
         ...(result.best.report.gatedBy ? { bestGatedBy: result.best.report.gatedBy } : {}),
+        ...(initialStep ? { initialGraders: graderScores(initialStep.report) } : {}),
+        bestGraders: graderScores(result.best.report),
         usage: result.totalUsage,
         durationMs: result.totalDurationMs,
       };
@@ -656,8 +769,12 @@ async function main(argv: string[]): Promise<void> {
     split: args.split,
     final: args.final,
     maxIterations: args.maxIterations,
+    strategy: args.strategy,
+    ...(args.temperature !== undefined ? { temperature: args.temperature } : {}),
     targetScore: args.targetScore,
     renderMode,
+    official: renderMode === "docker",
+    graderVersion: GRADER_VERSION,
     supportsVision: args.supportsVision,
     delayMs: args.delayMs,
     startedAt: startedAtDate.toISOString(),
@@ -678,6 +795,19 @@ async function main(argv: string[]): Promise<void> {
   console.log(
     `1-shot (iter 1) mean composite: ${summary.meanInitialComposite.toFixed(4)} | Repair loop (best) mean composite: ${summary.meanBestComposite.toFixed(4)} (${formatDelta(summary.meanDelta)})`,
   );
+  if (summary.meanLastComposite !== undefined) {
+    console.log(
+      `Last iteration mean composite: ${summary.meanLastComposite.toFixed(4)} (best - last selection effect: ${formatDelta(summary.meanBestComposite - summary.meanLastComposite)})`,
+    );
+  }
+  const graderChanges = WEIGHTED_GRADERS.flatMap((id) => {
+    const d = summary.graderDeltas[id];
+    if (!d) return [];
+    return [
+      `${id} ${d.meanInitial.toFixed(3)}->${d.meanBest.toFixed(3)} (${formatDelta(d.meanDelta)})`,
+    ];
+  });
+  console.log(`Per-grader change (iter 1 -> best): ${graderChanges.join(" | ")}`);
   console.log(
     `Improved: ${summary.improvedCount}/${summary.casesSucceeded} | Target reached: ${summary.targetReachedCount}/${summary.casesSucceeded}`,
   );
@@ -686,6 +816,9 @@ async function main(argv: string[]): Promise<void> {
   );
   if (meta.paidSpendUsd !== undefined) {
     console.log(`Paid reference spend: $${meta.paidSpendUsd.toFixed(6)}`);
+  }
+  if (!meta.official) {
+    console.warn(UNOFFICIAL_WARNING);
   }
   console.log(`Saved summary to ${repoRelative(join(outDir, "summary.json"))}`);
 }

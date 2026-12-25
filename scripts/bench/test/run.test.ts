@@ -32,11 +32,32 @@ describe("parseBenchRunArgs", () => {
       final: false,
       smoke: false,
       maxIterations: 3,
+      strategy: "repair",
       targetScore: 0.98,
       delayMs: 0,
       local: false,
       supportsVision: true,
     });
+  });
+
+  it("parses --strategy resample with --temperature and rejects invalid values", () => {
+    const args = parseBenchRunArgs([
+      "--model",
+      "gemini:gemini-2.5-flash",
+      "--strategy",
+      "resample",
+      "--temperature",
+      "0.8",
+    ]);
+    expect(args.strategy).toBe("resample");
+    expect(args.temperature).toBe(0.8);
+
+    expect(() =>
+      parseBenchRunArgs(["--model", "gemini:gemini-2.5-flash", "--strategy", "agent"]),
+    ).toThrow(/Invalid --strategy/i);
+    expect(() =>
+      parseBenchRunArgs(["--model", "gemini:gemini-2.5-flash", "--temperature", "3"]),
+    ).toThrow(/Invalid --temperature/i);
   });
 
   it("parses all flags", () => {
@@ -80,6 +101,7 @@ describe("parseBenchRunArgs", () => {
       smoke: false,
       limit: 5,
       maxIterations: 4,
+      strategy: "repair",
       targetScore: 0.95,
       delayMs: 4000,
       local: true,
@@ -246,8 +268,11 @@ describe("summarizeRun", () => {
     split: "dev",
     final: false,
     maxIterations: 3,
+    strategy: "repair",
     targetScore: 0.98,
     renderMode: "local",
+    official: false,
+    graderVersion: "test",
     supportsVision: true,
     delayMs: 1000,
     startedAt: "2026-01-01T00:00:00.000Z",
@@ -349,6 +374,75 @@ describe("summarizeRun", () => {
     expect(summary.byCategory.dashboard?.meanBestComposite).toBeCloseTo(0.8, 6);
     expect(summary.byCategory.dashboard?.meanDelta).toBeCloseTo(0.3, 6);
     expect(summary.byCategory.dark).toBeUndefined();
+  });
+
+  it("reports last-iteration composite and per-grader deltas over applicable graders", () => {
+    const base = {
+      category: "form",
+      source: "synthetic",
+      split: "dev",
+      status: "ok",
+      delta: 0,
+      bestIteration: 2,
+      iterations: 3,
+      stoppedReason: "max_iterations",
+      usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0 },
+      durationMs: 0,
+    } as const;
+    const outcomes: BenchCaseOutcome[] = [
+      {
+        ...base,
+        caseId: "syn-0001",
+        initialComposite: 0.6,
+        bestComposite: 0.8,
+        lastComposite: 0.7,
+        initialGraders: { visual: 0.3, a11y: 0.3, tokens: 1, components: 1 },
+        bestGraders: { visual: 0.31, a11y: 1, tokens: 1, components: 1 },
+      },
+      {
+        ...base,
+        caseId: "syn-0002",
+        initialComposite: 0.7,
+        bestComposite: 0.9,
+        lastComposite: 0.9,
+        initialGraders: { visual: null, a11y: 0.7, tokens: 0.9, components: 1 },
+        bestGraders: { visual: null, a11y: 1, tokens: 1, components: 1 },
+      },
+    ];
+
+    const summary = summarizeRun(meta, outcomes);
+    expect(summary.meanLastComposite).toBeCloseTo(0.8, 6);
+    expect(summary.graderDeltas.visual).toEqual({
+      count: 1,
+      meanInitial: 0.3,
+      meanBest: 0.31,
+      meanDelta: expect.closeTo(0.01, 6),
+    });
+    expect(summary.graderDeltas.a11y?.count).toBe(2);
+    expect(summary.graderDeltas.a11y?.meanDelta).toBeCloseTo(0.5, 6);
+    expect(summary.graderDeltas.tokens?.meanDelta).toBeCloseTo(0.05, 6);
+  });
+
+  it("omits last-iteration mean and grader deltas for legacy outcomes", () => {
+    const summary = summarizeRun(meta, [
+      {
+        caseId: "syn-0001",
+        category: "form",
+        source: "synthetic",
+        split: "dev",
+        status: "ok",
+        initialComposite: 0.6,
+        bestComposite: 0.8,
+        delta: 0.2,
+        bestIteration: 2,
+        iterations: 2,
+        stoppedReason: "max_iterations",
+        usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0 },
+        durationMs: 0,
+      },
+    ]);
+    expect(summary.meanLastComposite).toBeUndefined();
+    expect(summary.graderDeltas).toEqual({});
   });
 
   it("returns zero means when all cases fail", () => {

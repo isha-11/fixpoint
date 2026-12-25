@@ -70,7 +70,12 @@ describe("prompt builders", () => {
     const visionContent = withVision[0]?.content;
     expect(Array.isArray(visionContent)).toBe(true);
     if (Array.isArray(visionContent)) {
-      expect(visionContent.some((p) => p.type === "image")).toBe(true);
+      const filePart = visionContent.find((p) => p.type === "file");
+      expect(filePart).toBeDefined();
+      if (filePart && filePart.type === "file") {
+        expect(filePart.mediaType).toBe("image/png");
+        expect(filePart.data).toEqual(FAKE_PNG);
+      }
       expect(visionContent.some((p) => p.type === "text" && p.text.includes("1280x800"))).toBe(
         true,
       );
@@ -105,8 +110,14 @@ describe("prompt builders", () => {
     const bothContent = withBothImages[0]?.content;
     expect(Array.isArray(bothContent)).toBe(true);
     if (Array.isArray(bothContent)) {
-      const images = bothContent.filter((p) => p.type === "image");
-      expect(images).toHaveLength(2);
+      const files = bothContent.filter((p) => p.type === "file");
+      expect(files).toHaveLength(2);
+      for (const file of files) {
+        if (file.type === "file") {
+          expect(file.mediaType).toBe("image/png");
+          expect(file.data).toEqual(FAKE_PNG);
+        }
+      }
       const text = bothContent
         .filter((p) => p.type === "text")
         .map((p) => p.text)
@@ -127,7 +138,13 @@ describe("prompt builders", () => {
     const targetOnlyContent = withoutCandidateImage[0]?.content;
     expect(Array.isArray(targetOnlyContent)).toBe(true);
     if (Array.isArray(targetOnlyContent)) {
-      expect(targetOnlyContent.filter((p) => p.type === "image")).toHaveLength(1);
+      const files = targetOnlyContent.filter((p) => p.type === "file");
+      expect(files).toHaveLength(1);
+      const firstFile = files[0];
+      if (firstFile && firstFile.type === "file") {
+        expect(firstFile.mediaType).toBe("image/png");
+        expect(firstFile.data).toEqual(FAKE_PNG);
+      }
     }
 
     const noVision = buildRepairMessages({

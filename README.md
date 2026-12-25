@@ -42,6 +42,7 @@ pnpm harness:acceptance                                  # verify sandbox isolat
 pnpm bench:validate --local                              # run grader fixtures (omit --local for Docker)
 pnpm bench:grade --case syn-0001 --file candidate.tsx    # grade one candidate TSX file
 pnpm bench:freeze                                        # create dev/heldout split + sha256 manifest
+pnpm bench:run --model gemini:gemini-2.5-flash --limit 5 --delay-ms 4000 --local  # run FixpointBench slice
 pnpm workflow:run --model gemini:gemini-2.5-flash --description "Login card" --out ./out  # run the generate-grade-repair loop
 ```
 

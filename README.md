@@ -1,71 +1,86 @@
 # Fixpoint
 
-A design-system-aware UI generator and benchmark (**FixpointBench**).
+Fixpoint checks UI code written by AI. It renders a React page in a sandbox, then scores whether it compiles, passes automated accessibility rules, sticks to a design system (shadcn/ui), and looks like the target screenshot. It can also send the problems back to the model and ask for a repair.
 
-- **Agent:** takes a screenshot and/or description and produces React/TSX using shadcn/ui via a `generate → render → grade → repair` loop.
-- **FixpointBench:** deterministic evaluation suite measuring whether generated UI compiles, renders, meets WCAG accessibility rules, uses design-system components and tokens, and matches the target visually.
+This is a finished experiment, shared as it is. It is not a maintained product.
 
-## Layout
+## What I found
 
-```text
-packages/
-  ds-adapter/       shadcn/ui registry snapshot, DTCG tokens, CSS/theme adapter
-  render-harness/   TSX bundler + Playwright/Docker sandbox renderer
-  graders/          compile, render, a11y, components, tokens, visual, composite
-  providers/        provider registry, fallback policy, paid-reference budget cap
-  workflow/         fixed generate -> render -> grade -> repair loop + CLI
-apps/
-  web/              static FixpointBench showcase & repair playback UI
-scripts/
-  bench/            CLI: grade, validate, freeze
-evals/
-  datasets/v0.1.0/  120 benchmark cases (100 synthetic + 20 real) + screenshots + refs
-  fixtures/         known-good / known-bad grader test fixtures
-```
+**Feedback helped one small model.** I gave `gemini-3.5-flash-lite` 8 screens. From the same first drafts, it either got Fixpoint's feedback or simply tried again, with the same number of attempts. "Clean" means the page compiles, renders and has no serious or critical accessibility errors.
 
-## Results & Key Findings
+| | Clean screens |
+|---|---|
+| First draft | 3 of 8 |
+| Best of 3 attempts, no feedback | 3 of 8 |
+| Best of 3 attempts, with Fixpoint's feedback | 6 of 8 |
 
-> **Status: dev smoke test, not a benchmark result.** Every number below is one model
-> (`gemini:gemini-3.5-flash-lite`), the 8-case `--smoke` dev set, one run per configuration, and
-> `--local` rendering on host fonts. DECISIONS.md makes Docker the only valid mode for benchmark
-> results, and runners now stamp `official: false` on `--local` output. Earlier headline numbers
-> (`+0.20` to `+0.29` from the repair loop) were measured with grader `1.0.0`, whose raw-SSIM
-> loophole is documented below, and are withdrawn.
+That is one model, 8 screens and one run. The repair route also used more tokens (about 247,000 against 168,000).
 
-- **What the repair loop fixes is code, not looks.** On the smoke set (grader `1.1.0`), mean composite went from `0.578` (iteration 1) to `0.741` (best of 3). Per grader, accessibility rose from `0.75` to `0.93`, tokens and components reached about `1.0`, and one case was rescued from a compile failure. Visual similarity barely moved (`0.29 -> 0.32` mean; flat on 6 of 8 cases). Rescoring the same screenshots with `ssim-fg-v2` gives the same picture. About `0.02` of the gain is best-of-3 selection: the final iteration averages `0.723`.
-- **Fixed workflow vs. autonomous agent: no detectable difference.** A 4-case run favoured the fixed loop (`0.739` vs `0.645`), but the 8-case run an hour later was a tie (`0.728` fixed vs `0.732` agent; agent 4 wins, fixed 1, 3 ties). Run-to-run noise is larger than either gap: the same case (`real-0001`) scored `0.743`, `0.664` and `0.699` for the fixed loop across three runs with identical settings. That comparison was also not like-for-like: the agent got no candidate screenshot and graded 19 candidates to the fixed loop's 24. Both are now fixed in `bench:compare`. The fixed loop stays the default because the agent has not beaten it, not because it lost.
-- **The visual grader overcorrected, and was fixed again.** `ssim-fg-v1` (`1.1.0`) closed raw SSIM's loophole (blank pages scoring `0.94`), but its exact 16×16 tile matching scored near-perfect renders like a blank page: syn-0041's near-match got `0.39`, blank `0.28`. `ssim-fg-v2` (`1.2.0`) compares 4× downsampled grayscale tiles, searches ±32px offsets, and segments each image against its own background. On the same stored screenshots, blank pages now score `0.02-0.27` and model outputs `0.39-0.78`, with `50/50` grader fixtures passing. Whether v2 ranks screens the way a person does is still unchecked: run `pnpm bench:review`.
+**A strong model didn't need it.** Claude Opus 5.6, given a [one-page UI skill](./evals/reported/opus-skill/ui-skill.md), built three of those screens with no accessibility violations and without any Fixpoint feedback. The small model never got two of the three clean, even with repair. It didn't get the skill, so this doesn't show whether the skill or the model made the difference. These three were scored outside Docker.
 
-## Quick start
+**Passing the checks didn't mean the page was finished.** On those same Opus screens, Fixpoint missed that:
 
-Requires Node >= 22, pnpm 12, and Docker (for sandboxed renders).
+- one page scrolls sideways on a phone and cuts off the account menu ([screenshot](./evals/reported/opus-skill/mobile-375px.png), middle)
+- buttons such as Star and Fork do nothing
+
+The saved numbers and pages are in [`evals/reported`](./evals/reported).
+
+## Run it
+
+You need Node 22 or newer, pnpm 12, and Docker for sandboxed rendering.
 
 ```bash
 pnpm install
+pnpm --filter @fixpoint/render-harness exec playwright install chromium-headless-shell
 pnpm build
-pnpm typecheck
 pnpm test
-pnpm lint
 ```
 
-### Common commands
+Score a page (no API key needed):
 
 ```bash
-pnpm ds:inspect                                          # inspect shadcn/ui adapter counts
-pnpm harness:image                                       # build the Docker render sandbox
-pnpm harness:acceptance                                  # verify sandbox isolation & determinism
-pnpm bench:validate --local                              # run grader fixtures (omit --local for Docker)
-pnpm bench:grade --case syn-0001 --file candidate.tsx    # grade one candidate TSX file
-pnpm bench:freeze                                        # create dev/heldout split + sha256 manifest
-pnpm bench:run --model gemini:gemini-3.5-flash-lite --smoke --delay-ms 4000            # run the 8-case smoke set (Docker; add --local for dev-only runs)
-pnpm bench:run --model gemini:gemini-3.5-flash-lite --smoke --strategy resample --temperature 0.8  # no-feedback best-of-N control
-pnpm bench:compare --model gemini:gemini-3.5-flash-lite --budget 3 --smoke             # A/B compare fixed workflow vs. autonomous agent
-pnpm bench:review --run evals/results/<run>                                            # write a blind side-by-side rating sheet (review.html)
-pnpm bench:review --run evals/results/<run> --ratings ratings.json                     # Spearman agreement: human ratings vs. visual/composite
-pnpm workflow:run --model gemini:gemini-3.5-flash-lite --description "Login card" --out ./out  # run the generate-grade-repair loop
-pnpm web:sync                                            # bundle evals/results + ref PNGs into apps/web/public/data
-pnpm web:dev                                             # start the local FixpointBench showcase dev server
-pnpm web:build                                           # build the static FixpointBench showcase into apps/web/dist
+pnpm harness:image                                                     # build the Docker sandbox once
+pnpm bench:grade --case real-0001 --file evals/reported/opus-skill/real-0001.tsx
 ```
 
-See [DECISIONS.md](./DECISIONS.md) for architecture constraints, grader contracts, and known gotchas.
+Generate and repair a page. Copy `.env.example` to `.env.local` and add a Gemini key first:
+
+```bash
+pnpm workflow:run --model gemini:gemini-3.5-flash-lite --description "Login card" --out ./out
+```
+
+Repeat the 8-screen comparison:
+
+```bash
+pnpm bench:run --model gemini:gemini-3.5-flash-lite --smoke --paired --delay-ms 4000
+```
+
+`--local` skips Docker. It runs generated code in your own browser install without the sandbox, and its scores don't count as benchmark results.
+
+## What's inside
+
+| Folder | Contents |
+|---|---|
+| `packages/render-harness` | Builds a page and renders it in the Docker sandbox |
+| `packages/graders` | The checks and the combined score |
+| `packages/workflow` | The generate, check and repair loop |
+| `packages/providers` | Model providers and budget limits |
+| `packages/ds-adapter` | shadcn/ui components and design tokens |
+| `scripts/bench` | Command-line tools for scoring and comparisons |
+| `apps/web` | A viewer for your own runs (`pnpm web:sync`, then `pnpm web:dev`). It is empty until you have some |
+| `evals/datasets` | 120 test screens: 100 synthetic and 20 from real open-source apps |
+
+## Known limits
+
+- It doesn't test phone layouts, clicks, or loading and error states.
+- Automated accessibility rules catch only some accessibility problems.
+- The visual score hasn't been checked against human judgement. Blocks that move more than about 32px score like a wrong layout.
+- The token check rewards using design-system colours even when they are the wrong colours.
+- The 80 held-back test screens have not been used for any result here.
+- I haven't compared it with other tools.
+
+Earlier versions of this README claimed that the repair loop added 0.20 to 0.29 to scores and that it beat an autonomous agent. Both claims are withdrawn: the scoring was flawed and the runs were too small. [DECISIONS.md](./DECISIONS.md) has the details and the design notes.
+
+## Licence
+
+[MIT](./LICENSE). The app screenshots and shadcn/ui components come from other projects, listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

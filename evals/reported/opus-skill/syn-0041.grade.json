@@ -1,0 +1,145 @@
+{
+  "caseId": "syn-0041",
+  "datasetVersion": "v0.1.0",
+  "graderVersion": "1.2.0+harness.0.2.0",
+  "results": [
+    {
+      "grader": "compile",
+      "applicable": true,
+      "pass": true,
+      "score": 1,
+      "details": {
+        "typescript": "7.0.2",
+        "errors": 0,
+        "diagnostics": []
+      },
+      "durationMs": 284
+    },
+    {
+      "grader": "render",
+      "applicable": true,
+      "pass": true,
+      "score": 1,
+      "details": {
+        "status": "ok",
+        "mounted": true,
+        "pageErrors": [],
+        "consoleErrors": [],
+        "ignoredConsoleErrors": 0,
+        "networkAttempts": [],
+        "timings": {
+          "totalMs": 1043,
+          "buildMs": 467,
+          "browserMs": 575,
+          "probeMs": 301
+        },
+        "content": {
+          "ok": true,
+          "visibleTextLength": 461,
+          "interactiveCount": 3
+        }
+      },
+      "durationMs": 742
+    },
+    {
+      "grader": "a11y",
+      "applicable": true,
+      "pass": true,
+      "score": 1,
+      "details": {
+        "engine": "4.14.1",
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag22aa"
+        ],
+        "violations": [],
+        "byImpact": {},
+        "passes": 18,
+        "incomplete": 0
+      },
+      "durationMs": 299
+    },
+    {
+      "grader": "visual",
+      "applicable": true,
+      "pass": false,
+      "score": 0.702948,
+      "details": {
+        "metric": "ssim-fg-v2",
+        "ssim": 0.758503,
+        "foregroundSsim": 0.59776,
+        "layoutOverlap": 0.882583,
+        "activeTileRatio": 0.355,
+        "size": {
+          "w": 1280,
+          "h": 800
+        }
+      },
+      "durationMs": 159
+    },
+    {
+      "grader": "tokens",
+      "applicable": true,
+      "pass": true,
+      "score": 1,
+      "details": {
+        "tokenized": 60,
+        "hardcoded": 0,
+        "byKind": {
+          "space": {
+            "tokenized": 32,
+            "hardcoded": 0
+          },
+          "radius": {
+            "tokenized": 5,
+            "hardcoded": 0
+          },
+          "color": {
+            "tokenized": 9,
+            "hardcoded": 0
+          },
+          "shadow": {
+            "tokenized": 2,
+            "hardcoded": 0
+          },
+          "font": {
+            "tokenized": 12,
+            "hardcoded": 0
+          }
+        },
+        "hardcodedValues": []
+      },
+      "durationMs": 2
+    },
+    {
+      "grader": "components",
+      "applicable": true,
+      "pass": true,
+      "score": 1,
+      "details": {
+        "dsUsed": 8,
+        "raw": 0,
+        "used": {
+          "Card": 1,
+          "CardHeader": 1,
+          "CardTitle": 1,
+          "CardContent": 1,
+          "Badge": 2,
+          "Button": 2
+        },
+        "rawElements": []
+      },
+      "durationMs": 0
+    }
+  ],
+  "composite": 0.896,
+  "screenshotPath": "../work/graded1/syn-0041.png",
+  "weights": {
+    "visual": 0.35,
+    "a11y": 0.25,
+    "tokens": 0.2,
+    "components": 0.2
+  }
+}

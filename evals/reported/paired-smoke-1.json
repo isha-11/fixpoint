@@ -1,0 +1,167 @@
+{
+  "note": "Compact copy of evals/results/paired-smoke-1/summary.json, which is not committed. 'clean' means the page compiles, renders and passes the a11y grader.",
+  "startedAt": "2026-12-25T21:36:54.156Z",
+  "gitCommit": "2b4066c6b2dcd8ae27e9239cff676c6e32cfeac6",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "datasetVersion": "v0.1.0",
+  "split": "dev (8-case smoke set)",
+  "repeats": 1,
+  "attemptsPerArm": 3,
+  "temperature": 0.8,
+  "renderMode": "docker",
+  "graderVersion": "1.2.0+harness.0.2.0",
+  "clean": {
+    "firstDraft": 3,
+    "bestAfterRetries": 3,
+    "bestAfterRepair": 6,
+    "of": 8
+  },
+  "meanComposite": {
+    "firstDraft": 0.6665,
+    "bestAfterRetries": 0.7737,
+    "bestAfterRepair": 0.8246
+  },
+  "totalTokens": {
+    "sharedFirstDraft": 56395,
+    "repairArm": 247083,
+    "retryArm": 168232
+  },
+  "cases": [
+    {
+      "caseId": "real-0001",
+      "firstDraft": {
+        "composite": 0,
+        "clean": false
+      },
+      "retry": {
+        "composite": 0.6587,
+        "bestAttempt": 2,
+        "clean": false
+      },
+      "repair": {
+        "composite": 0.7152,
+        "bestAttempt": 3,
+        "clean": false
+      }
+    },
+    {
+      "caseId": "real-0002",
+      "firstDraft": {
+        "composite": 0.6142,
+        "clean": false
+      },
+      "retry": {
+        "composite": 0.6525,
+        "bestAttempt": 3,
+        "clean": false
+      },
+      "repair": {
+        "composite": 0.8528,
+        "bestAttempt": 3,
+        "clean": true
+      }
+    },
+    {
+      "caseId": "real-0003",
+      "firstDraft": {
+        "composite": 0.6996,
+        "clean": false
+      },
+      "retry": {
+        "composite": 0.7378,
+        "bestAttempt": 2,
+        "clean": false
+      },
+      "repair": {
+        "composite": 0.8306,
+        "bestAttempt": 2,
+        "clean": true
+      }
+    },
+    {
+      "caseId": "real-0005",
+      "firstDraft": {
+        "composite": 0.7529,
+        "clean": false
+      },
+      "retry": {
+        "composite": 0.7529,
+        "bestAttempt": 1,
+        "clean": false
+      },
+      "repair": {
+        "composite": 0.7916,
+        "bestAttempt": 2,
+        "clean": false
+      }
+    },
+    {
+      "caseId": "syn-0041",
+      "firstDraft": {
+        "composite": 0.82,
+        "clean": true
+      },
+      "retry": {
+        "composite": 0.9241,
+        "bestAttempt": 2,
+        "clean": true
+      },
+      "repair": {
+        "composite": 0.8318,
+        "bestAttempt": 3,
+        "clean": true
+      }
+    },
+    {
+      "caseId": "syn-0074",
+      "firstDraft": {
+        "composite": 0.7127,
+        "clean": false
+      },
+      "retry": {
+        "composite": 0.7193,
+        "bestAttempt": 2,
+        "clean": false
+      },
+      "repair": {
+        "composite": 0.7898,
+        "bestAttempt": 2,
+        "clean": true
+      }
+    },
+    {
+      "caseId": "syn-0081",
+      "firstDraft": {
+        "composite": 0.7815,
+        "clean": true
+      },
+      "retry": {
+        "composite": 0.793,
+        "bestAttempt": 2,
+        "clean": true
+      },
+      "repair": {
+        "composite": 0.8335,
+        "bestAttempt": 3,
+        "clean": true
+      }
+    },
+    {
+      "caseId": "syn-0092",
+      "firstDraft": {
+        "composite": 0.9512,
+        "clean": true
+      },
+      "retry": {
+        "composite": 0.9512,
+        "bestAttempt": 1,
+        "clean": true
+      },
+      "repair": {
+        "composite": 0.9512,
+        "bestAttempt": 1,
+        "clean": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Declared done 2026-12-26T08:04:13Z by claude-opus-5-6, before any Fixpoint grader or axe run
+a3a1d54156b479a49706f10cbfab1a01dae5f86d8a0824e5d7a15b23ebbf1e6c  real-0001.tsx
+15a1b2dcf019d55f72b008117c832eb9fec486390c1765c411cc3be2eccde639  real-0005.tsx
+5c6759ce1a25378ff5b0c8c17f67aa12234c3375840c5b7cafee7dcbeaafcfc4  syn-0041.tsx

@@ -25,6 +25,16 @@ That is one model, 8 screens and one run. The repair route also used more tokens
 
 The saved numbers and pages are in [`evals/reported`](./evals/reported).
 
+## FixpointBench
+
+FixpointBench is the test set and scorer behind these results. You can use it to test your own model or a page you've made.
+
+- **120 screens** in [`evals/datasets`](./evals/datasets): 100 synthetic and 20 from real open-source apps. 40 are for development and 80 are held back for a final test.
+- **The checks and scoring** in [`packages/graders`](./packages/graders).
+- **The commands** in [`scripts/bench`](./scripts/bench): `pnpm bench:grade` scores one page, and `pnpm bench:run` runs a model on the screens.
+
+**The full benchmark was never run.** Only the 8-screen comparison above ran in its final form, so there are no full results and no model rankings.
+
 ## Run it
 
 You need Node 22 or newer, pnpm 12, and Docker for sandboxed rendering.

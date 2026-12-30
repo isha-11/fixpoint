@@ -32,3 +32,15 @@ Load-bearing choices and gotchas carried forward so we don't re-litigate or re-d
 - **Known visual-grader limits (v2).** Whole blocks moved more than ~32px are still penalized like layout errors (syn-0074: the right card placed 100px lower scores `0.41`). Page-background tint differences only affect the global SSIM term. Real-case references are not shadcn-styled, so a faithful design-system conversion (e.g. Gitea's blue buttons becoming neutral primary) loses visual points the tokens/components graders reward.
 - **shadcn neutral contrast.** `text-muted-foreground` on `bg-muted` fails WCAG AA color-contrast in axe.
 - **Dataset v0.1.0 status.** Frozen with `evals/datasets/v0.1.0/manifest.json` (`seed: 20261207`, sha256 hashes over all 340 dataset files). Contains 100 synthetic cases (verified 0 pixel drift over 5 Docker renders, composite 1.0) and 20 real cases (MIT-licensed open-source app screenshots) split **40 dev / 80 heldout** (`33 syn + 7 real` dev, `67 syn + 13 real` heldout) to narrow heldout 95% CIs (`±15 pts → ±11 pts`). Real cases are group-split by app (`license.sourceUrl`) with zero cross-split leakage: `gitea` (4) + `uptime-kuma` (3) in `dev`, and `actual` (4) + `umami` (5) + `dashy` (1) + `excalidraw` (3) untouched in `heldout` (`heldout` by protocol in the public repo — runners refuse heldout cases without `--final`). Includes a fixed 8-case dev smoke set (`smokeDev` in `manifest.json`, 1 per category) runnable via `--smoke` in `bench:run` and `bench:compare`.
+
+## Limits of the reported results
+
+- The 8-screen comparison is one small model and one run. The route with feedback used about 247,000 tokens, against 168,000 without.
+- The three Claude Opus 5.6 pages were scored outside Docker. None of them passed the visual check. The small model didn't get the UI skill, so the result doesn't show whether the skill or the model made the difference.
+- On those pages, Fixpoint missed a page that scrolls sideways on a phone and cuts off the account menu, and buttons such as Star and Fork that do nothing.
+- It doesn't test phone layouts, clicks, or loading and error states.
+- Automated accessibility rules catch only some accessibility problems.
+- The visual score hasn't been checked against human judgement.
+- The token check rewards using design-system colours even when they are the wrong colours.
+- The 80 held-back screens have not been used for any result.
+- Fixpoint hasn't been compared with other tools.
